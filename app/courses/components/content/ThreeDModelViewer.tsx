@@ -175,7 +175,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         const radius = Math.max(sphere.radius, 0.001);
         const verticalFov = THREE.MathUtils.degToRad(camera.fov);
         const horizontalFov = 2 * Math.atan(
-          Math.tan(verticalFov / 2) * Math.max(camera.aspect, 0.01)
+          Math.tan(verticalFov / 2) * Math.max(camera.aspect, 0.0001)
         );
         const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
         const fitDistance = (radius / Math.sin(limitingHalfFov)) * 1.2;
