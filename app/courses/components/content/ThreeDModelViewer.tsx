@@ -79,13 +79,26 @@ function disposeObject3D(root: THREE.Object3D): void {
 const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
+  const backgroundColorRef = useRef<BackgroundColorKey>("white");
   const [backgroundColor, setBackgroundColor] =
     useState<BackgroundColorKey>("white");
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [loadFailure, setLoadFailure] = useState<{
+    url: string;
+    message: string;
+  } | null>(null);
+  const extension = getFileExtension(model.url);
+  const supportedFormat = ["glb", "gltf", "obj", "fbx"].includes(extension ?? "");
+  const formatError = supportedFormat
+    ? null
+    : extension
+      ? `Unsupported model format: .${extension}`
+      : "The model URL does not contain a supported file extension.";
+  const error = loadFailure?.url === model.url ? loadFailure.message : formatError;
 
   useEffect(() => {
+    backgroundColorRef.current = backgroundColor;
     if (sceneRef.current) {
       sceneRef.current.background = new THREE.Color(
         backgroundColors[backgroundColor]
@@ -103,10 +116,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
 
     setLoading(true);
     setProgress(0);
-    setError(null);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(backgroundColors[backgroundColor]);
+    scene.background = new THREE.Color(backgroundColors[backgroundColorRef.current]);
     sceneRef.current = scene;
 
     const width = Math.max(container.clientWidth, 1);
@@ -150,7 +162,6 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     });
     resizeObserver.observe(container);
 
-    const extension = getFileExtension(model.url);
     const onLoad = (object: THREE.Object3D) => {
       if (disposed) {
         disposeObject3D(object);
@@ -169,7 +180,10 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     const onError = (loadError: unknown) => {
       if (disposed) return;
       console.error("An error occurred while loading the 3D model:", loadError);
-      setError("The model could not be loaded. Check the file URL and format, then try again.");
+      setLoadFailure({
+        url: model.url,
+        message: "The model could not be loaded. Check the file URL and format, then try again.",
+      });
       setLoading(false);
     };
 
@@ -190,12 +204,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         new FBXLoader().load(model.url, onLoad, onProgress, onError);
         break;
       default:
-        setError(
-          extension
-            ? `Unsupported model format: .${extension}`
-            : "The model URL does not contain a supported file extension."
-        );
-        setLoading(false);
+        // Unsupported formats are reported by the render-time formatError.
     }
 
     return () => {
@@ -227,7 +236,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   return (
     <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200">
       <div className="relative h-full w-full" ref={containerRef}>
-        {loading && (
+        {loading && !error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gray-800/75">
             <div className="animate-pulse text-white">Loading Model...</div>
             <div
