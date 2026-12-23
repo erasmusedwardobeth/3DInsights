@@ -42,4 +42,27 @@ export default function CourseCreationComponents() {
                   key={component.name}
                   draggableId={component.name}
                   index={index}
-               ¶»§q«^
+                >
+                  {(provided) => (
+                    <div
+                      ref={provided.innerRef}
+                      {...provided.draggableProps}
+                      {...provided.dragHandleProps}
+                      className="bg-white p-4 rounded-lg shadow hover:bg-gray-100 cursor-pointer mb-4 flex gap-2 items-center"
+                    >
+                      <span className="mr-2">{component.icon}</span>
+                      <p className="text-gray-700 text-center">
+                        {component.name}
+                      </p>
+                    </div>
+                  )}
+                </Draggable>
+              ))}
+              {provided.placeholder}
+            </div>
+          )}
+        </Droppable>
+      </DragDropContext>
+    </div>
+  );
+}
