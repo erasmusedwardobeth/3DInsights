@@ -1,6 +1,17 @@
+"use client";
+
+import dynamic from "next/dynamic";
 import React, { useState } from "react";
-import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
+
+const ReactQuill = dynamic(() => import("react-quill-new"), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-[50vh] p-4 text-gray-500">
+      Loading editor...
+    </div>
+  ),
+});
 
 const CourseEditor: React.FC = () => {
   const [content, setContent] = useState("");
@@ -10,7 +21,7 @@ const CourseEditor: React.FC = () => {
   };
 
   return (
-    <div className="flex-grow min-h-[50vh]  p-4  border border-dashed border-gray-300 rounded-lg">
+    <div className="flex-grow min-h-[50vh] p-4 border border-dashed border-gray-300 rounded-lg">
       <ReactQuill
         value={content}
         onChange={handleContentChange}
