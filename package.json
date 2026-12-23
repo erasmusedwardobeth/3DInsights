@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "assets:validate": "node scripts/validate-asset-manifest.mjs",
+    "assets:validate:commercial": "node scripts/validate-asset-manifest.mjs --commercial"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
