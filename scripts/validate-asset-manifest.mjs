@@ -9,6 +9,7 @@ const manifestPath = join(root, "public/models/asset-manifest.json");
 const commercialMode = process.argv.includes("--commercial");
 const errors = [];
 const warnings = [];
+let manifest;
 
 const licences = {
   "CC-BY-4.0": { commercialUse: true, shareAlike: false },
@@ -58,7 +59,6 @@ function walkFiles(directory) {
 if (!existsSync(manifestPath)) {
   fail("Asset manifest is missing: public/models/asset-manifest.json");
 } else {
-  let manifest;
   try {
     manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   } catch (error) {
