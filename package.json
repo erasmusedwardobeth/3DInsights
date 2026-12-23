@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "assets:validate": "node scripts/validate-asset-manifest.mjs",
     "assets:validate:commercial": "node scripts/validate-asset-manifest.mjs --commercial"
   },
