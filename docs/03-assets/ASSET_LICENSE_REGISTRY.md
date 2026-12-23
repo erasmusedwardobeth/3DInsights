@@ -16,22 +16,33 @@ A licence permitting commercial use does not remove the obligation to provide at
 
 | Repository path | Model title | Author | Source | Licence | Use |
 |---|---|---|---|---|---|
-| `public/models/atom/` | Atom | LucasPresoto | [Sketchfab](https://sketchfab.com/3d-models/atom-8ea2315dc6ae40a4b7c1d2eb75305d2c) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/car1/` | Sci - Fi Buggy | TiyaMakes | [Sketchfab](https://sketchfab.com/3d-models/sci-fi-buggy-085bd97876a64eacbc041299ac945e9c) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/digestive1/` | Sistem Pencernaan ismail smpn1baleendah | ismailfadlurrohman | [Sketchfab](https://sketchfab.com/3d-models/sistem-pencernaan-ismail-smpn1baleendah-940ecd6ac06347ef9cb645bf3e41200e) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/atom/` | Atom | [LucasPresoto](https://sketchfab.com/LucasPresoto) | [Sketchfab](https://sketchfab.com/3d-models/atom-8ea2315dc6ae40a4b7c1d2eb75305d2c) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/car1/` | Sci - Fi Buggy | [TiyaMakes](https://sketchfab.com/tiyamakes) | [Sketchfab](https://sketchfab.com/3d-models/sci-fi-buggy-085bd97876a64eacbc041299ac945e9c) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/digestive1/` | Sistem Pencernaan ismail smpn1baleendah | [ismailfadlurrohman](https://sketchfab.com/ismailfadlurrohman665) | [Sketchfab](https://sketchfab.com/3d-models/sistem-pencernaan-ismail-smpn1baleendah-940ecd6ac06347ef9cb645bf3e41200e) | CC-BY-4.0 | Commercial with attribution |
 | `public/models/dna/` | DNA | LucasPresoto | [Sketchfab](https://sketchfab.com/3d-models/dna-547d42f6c0184232a945051b6952a39e) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/dna2/` | Dna | DFS studio | [Sketchfab](https://sketchfab.com/3d-models/dna-9e7146afeb414e5893bfec6401831141) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/dna3/` | B-DNA ribbon (backbone) + sticks (bases) | gvsuchem | [Sketchfab](https://sketchfab.com/3d-models/b-dna-ribbon-backbone-sticks-bases-84919dbce27b46309e71e75ad9c64c90) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/engine1/` | 3d Printable Radial Pneumatic Engine | Slava Z. | [Sketchfab](https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/engine3/` | Blown 454 cid V8 | Jorma Rysky | [Sketchfab](https://sketchfab.com/3d-models/blown-454-cid-v8-b7a63eeaa12d4c1d93324a4c09fc79c7) | CC-BY-4.0 | Commercial with attribution |
-| `public/models/enginev8/` | V8 Engine | little.bucket | [Sketchfab](https://sketchfab.com/3d-models/v8-engine-90c115119767433fbf6f33dda1302893) | CC-BY-NC-4.0 | **Non-commercial only** |
-| `public/models/m1/` | Maquette fleur de vignes | Tavernier Amaury | [Sketchfab](https://sketchfab.com/3d-models/maquette-fleur-de-vignes-3307683570e74d11983fd2aaf5e244cd) | CC-BY-NC-SA-4.0 | **Non-commercial only; share-alike** |
-| `public/models/molecule1/` | Cortisol Hormone Molecule | S.Duce | [Sketchfab](https://sketchfab.com/3d-models/cortisol-hormone-molecule-0c5b17a0d8334b1b8ae8230cca143cbb) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/dna2/` | Dna | [DFS studio](https://sketchfab.com/DFS_studio) | [Sketchfab](https://sketchfab.com/3d-models/dna-9e7146afeb414e5893bfec6401831141) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/dna3/` | B-DNA ribbon (backbone) + sticks (bases) | [gvsuchem](https://sketchfab.com/gvsu-chem) | [Sketchfab](https://sketchfab.com/3d-models/b-dna-ribbon-backbone-sticks-bases-84919dbce27b46309e71e75ad9c64c90) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/engine1/` | 3d Printable Radial Pneumatic Engine | [Slava Z.](https://sketchfab.com/slava) | [Sketchfab](https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/engine3/` | Blown 454 cid V8 | [Jorma Rysky](https://sketchfab.com/Rysky) | [Sketchfab](https://sketchfab.com/3d-models/blown-454-cid-v8-b7a63eeaa12d4c1d93324a4c09fc79c7) | CC-BY-4.0 | Commercial with attribution |
+| `public/models/enginev8/` | V8 Engine | [little.bucket](https://sketchfab.com/little.bucket) | [Sketchfab](https://sketchfab.com/3d-models/v8-engine-90c115119767433fbf6f33dda1302893) | CC-BY-NC-4.0 | **Non-commercial only** |
+| `public/models/m1/` | Maquette fleur de vignes | [Tavernier Amaury](https://sketchfab.com/svtavernier) | [Sketchfab](https://sketchfab.com/3d-models/maquette-fleur-de-vignes-3307683570e74d11983fd2aaf5e244cd) | CC-BY-NC-SA-4.0 | **Non-commercial only; share-alike** |
+| `public/models/molecule1/` | Cortisol Hormone Molecule | [S.Duce](https://sketchfab.com/sduce) | [Sketchfab](https://sketchfab.com/3d-models/cortisol-hormone-molecule-0c5b17a0d8334b1b8ae8230cca143cbb) | CC-BY-4.0 | Commercial with attribution |
 | `public/models/molecule2/` | Modèle cœur | Tavernier Amaury | [Sketchfab](https://sketchfab.com/3d-models/modele-cur-a10478aec11d46bdabeb63b0c602b955) | CC-BY-NC-SA-4.0 | **Non-commercial only; share-alike** |
 
 ### Attribution records
 
 The source `license.txt` files contain the attribution statements required by their respective authors. Retain those files alongside the model assets. For display in an in-app credits page, use the model title, author, source link and exact licence identifier from the table above. Do not replace the original attribution with a generic 3DInsights credit.
+
+### Attribution statement format
+
+The original licence records use the following credit structure. Populate it with the exact model title, source URL, author profile, and licence for each model; preserve the original wording when reproducing the credit in the product:
+
+> This work is based on "[model title]" ([model source URL]) by [author] ([author profile URL]) licensed under [licence identifier] ([licence URL]).
+
+Licence URLs:
+- [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+- [CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 ## Restricted assets
 
