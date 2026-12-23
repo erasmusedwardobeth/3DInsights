@@ -70,10 +70,23 @@ The following source models must be excluded from commercial distribution, paid 
 
 The repository audit has identified root-level alternate GLB files associated with some of these model sources. Their exact file-to-source mapping must be verified from the embedded glTF `asset.extras` metadata before any packaging or deduplication. Do not assume an alternate filename changes the underlying licence.
 
+## Video inventory
+
+The four MP4 files under `public/videos/` were inspected at the container/metadata level. Their source, creator and licence are still unknown.
+
+| File | Size (bytes) | Duration | Video dimensions | Encoding metadata | Application reference |
+|---|---:|---:|---:|---|---|
+| `lmsv1.mp4` | 249,048 | 1.813 s | 1280 × 1280 | MP4 / H.264; Lavf 58.20.100; x264 core 157 | Referenced as "Course Overview" in `app/data/courseData.ts` |
+| `lmsv2.mp4` | 245,778 | 1.813 s | 1280 × 1280 | MP4 / H.264; Lavf 58.20.100; x264 core 157 | No reference found in the scanned course data |
+| `lmsv3.mp4` | 255,923 | 1.813 s | 1280 × 1280 | MP4 / H.264; Lavf 58.20.100; x264 core 157 | No reference found in the scanned course data |
+| `lmsv4.mp4` | 266,598 | 1.813 s | 1280 × 1280 | MP4 / H.264; Lavf 58.20.100; x264 core 157 | No reference found in the scanned course data |
+
+**Combined size:** 1,017,347 bytes (approximately 0.97 MiB). The encoder strings identify encoding software, not the original creator or rights holder. Treat all four videos as **provenance unknown** and do not redistribute them until their source and licence are established.
+
 ## Unresolved asset records
 
 - The seven top-level GLB metadata records have now been extracted and cross-checked. Six map to folder-level source records; `molecule5.glb` is an additional root-only CC-BY-4.0 model.
-- Four MP4 files under `public/videos/` currently have no source, author or licence records identified. Treat them as **provenance unknown** and do not redistribute them until their rights are established.
+- Video source, author and licence records remain unresolved for all four MP4 files.
 - Physical dimensions, units, coordinate frames, file sizes, external dependencies, mesh integrity and visual equivalence have not yet been verified for every model.
 - Six root-level GLBs are alternate representations of folder-level sources. Do not delete or deduplicate them until application references, file differences and rendered equivalence have been checked.
 
