@@ -10,6 +10,7 @@ import { Filter } from "lucide-react";
 export default function Page() {
   const [filteredCourses, setFilteredCourses] = useState(courses);
   const [showSidebar, setShowSidebar] = useState(true);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Filter courses based on selected filters
   const filterCourses = (filters: { [key: string]: string[] }) => {
@@ -37,43 +38,4 @@ export default function Page() {
     const lowercasedQuery = query.toLowerCase();
     const searched = courses.filter(
       (course) =>
-        course.name.toLowerCase().includes(lowercasedQuery) ||
-        course.description.toLowerCase().includes(lowercasedQuery) ||
-        course.tags.some((tag) => tag.toLowerCase().includes(lowercasedQuery))
-    );
-    setFilteredCourses(searched);
-  };
-
-  return (
-    <div className="flex flex-row scroll-smooth">
-      {/* Sidebar Section */}
-      {showSidebar && (
-        <div className="w-full md:w-1/4 p-4 transition-all h-full hidden md:block">
-          <CourseFilters onFilter={filterCourses} />
-        </div>
-      )}
-
-      {/* Main Content Section */}
-      <div
-        className={`flex-1 flex flex-col p-4 transition-all duration-300 ${
-          showSidebar
-            ? "md:w-3/4 overflow-y-auto"
-            : "md:w-full justify-center items-center"
-        }`}
-      >
-        <div className="flex flex-col sm:flex-row gap-3 justify-between w-full">
-          <CourseSearchBar onSearch={searchCourses} />
-          <button
-            className="flex bg-lms-green items-start justify-end sm:w-1/3 self-end gap-1 text-base mb-4 py-2 px-4 rounded text-white max-w-28"
-            onClick={() => setShowSidebar(!showSidebar)}
-          >
-            <Filter className="text-white" />
-            Filters
-          </button>
-        </div>
-        <div className="w-full text-3xl p-4 pt-2 font-light">Courses</div>
-        <CourseList courses={filteredCourses} />
-      </div>
-    </div>
-  );
-}
+        cou¶»§q«^
