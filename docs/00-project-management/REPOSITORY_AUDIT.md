@@ -212,3 +212,54 @@ These are audit gaps, not proven defects.
 This audit used GitHub-hosted source and directory metadata. It did not execute the application, install packages, inspect every source file, inspect Vercel settings, inspect every asset's embedded metadata, or verify licences. The feature status and defect observations are preliminary until confirmed by local execution and full repository review.
 
 **Overall assessment:** the current repository is a useful preserved LMS/3D prototype. It is a starting foundation, not yet the architecture or implementation of the broader 3DInsights product vision.
+
+
+---
+
+## Verification update — 23 December 2026
+
+### Environment
+- Execution environment: isolated Vercel Sandbox.
+- Runtime: Node.js 24.x; npm 11.x.
+- Baseline source commit: `fa1f396383079a664bb1d1b5a5b49b7851edb1cc`.
+- Integration branch after the Next.js upgrade: `ai-work`.
+
+### Reproducible checks
+
+| Check | Original baseline (`main`) | Updated integration (`ai-work`) |
+|---|---|---|
+| `npm ci --no-audit --no-fund` | PASS | PASS |
+| `npm run lint` | PASS with existing warnings | PASS, 3 warnings / 0 errors |
+| `npx tsc --noEmit` | PASS | PASS |
+| `npm run build` | PASS | PASS on Next.js 16.5.3 / Turbopack |
+| Route smoke test | Not separately recorded | PASS, 10 routes returned HTTP 200 |
+
+The upgraded branch also passed GitHub Actions run #12 (PR checks) and run #13 (push to `ai-work`). The Vercel preview deployment for commit `1526113cb2b27029a05b39a91e7f90f20a567a76` reached READY.
+
+### Vercel verification
+- Project: `3dinsights`.
+- Framework: Next.js.
+- Configured Node runtime: `24.x`.
+- Verified domain: `3dinsights.vercel.app`.
+- SSO protection: enabled for deployment URLs and previews.
+- Latest recorded production deployment: READY, target `production`, branch `main`, source commit `fa1f396383079a664bb1d1b5a5b49b7851edb1cc` (20 September 2024).
+- A preview was manually created from the canonical GitHub repository ID because Vercel's saved Git source still names the previous owner `cyber330d/3DInsights`. Automatic PR preview discovery remains tracked in issue #8.
+- No production deployment or promotion was performed.
+
+### GitHub workflow verification
+- GitHub Actions workflow: `.github/workflows/ci.yml`.
+- Required validation job: `Lint, typecheck and build`.
+- Pull requests to `ai-work` and `main`, and pushes to those branches, run the pipeline.
+- Repository rulesets API returned an empty list.
+- Branch-protection API requests returned 403 `Resource not accessible by integration`; required branch rules remain unconfigured and are tracked in issue #13.
+
+### Remaining audit work
+The following are still not complete and must not be treated as verified:
+- Full route/component inspection and import tracing for zero-byte or placeholder files.
+- Asset-by-asset source, licence, attribution, dependencies, scale and format audit.
+- Review of the unique commit on legacy branch `dev`.
+- Inspection of environment-variable names in Vercel (secret values must never be exposed).
+- Reconnection of Vercel's automatic Git integration.
+- Enabling required branch protections/rulesets.
+
+The original `main` and `final-year-project` references remain at `fa1f396383079a664bb1d1b5a5b49b7851edb1cc`; the Next.js upgrade is integrated into `ai-work` only.
