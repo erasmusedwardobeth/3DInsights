@@ -148,10 +148,11 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
       camera.position.set(0, 0, 5);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(width, height);
-      container.appendChild(renderer.domElement);
+      const webglRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer = webglRenderer;
+      webglRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      webglRenderer.setSize(width, height);
+      container.appendChild(webglRenderer.domElement);
 
       scene.add(new THREE.AmbientLight(0x404040));
       const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
@@ -225,9 +226,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         window.addEventListener("resize", resize);
       }
 
-      renderer.setAnimationLoop(() => {
+      webglRenderer.setAnimationLoop(() => {
         orbitControls.update();
-        renderer.render(scene, camera);
+        webglRenderer.render(scene, camera);
       });
 
       const onLoad = (object: THREE.Object3D) => {
@@ -330,7 +331,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       return () => {
         disposed = true;
         resizeObserver?.disconnect();
-        controls?.removeEventListener("start", onControlsStart);
+        if (onControlsStart) {
+          controls?.removeEventListener("start", onControlsStart);
+        }
         controls?.dispose();
         renderer?.setAnimationLoop(null);
         renderer?.dispose();
