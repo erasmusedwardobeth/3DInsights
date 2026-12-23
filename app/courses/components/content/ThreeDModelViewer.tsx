@@ -180,7 +180,12 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
         const fitDistance = (radius / Math.sin(limitingHalfFov)) * 1.2;
 
-        const currentOffset = camera.position.clone().sub(orbitControls.target);
+        const currentTarget = orbitControls.target.clone();
+        const targetOffset = preserveView
+          ? currentTarget.clone().sub(sphere.center)
+          : new THREE.Vector3();
+        const nextTarget = sphere.center.clone().add(targetOffset);
+        const currentOffset = camera.position.clone().sub(currentTarget);
         const currentDistance = currentOffset.length();
         const direction =
           preserveView && currentDistance > 0
@@ -190,8 +195,8 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           ? Math.max(currentDistance, fitDistance)
           : fitDistance;
 
-        camera.position.copy(sphere.center).addScaledVector(direction, distance);
-        orbitControls.target.copy(sphere.center);
+        camera.position.copy(nextTarget).addScaledVector(direction, distance);
+        orbitControls.target.copy(nextTarget);
         orbitControls.minDistance = Math.max(radius * 0.005, 0.0001);
         orbitControls.maxDistance = Math.max(radius * 100, fitDistance * 20);
         camera.near = Math.max(radius * 0.0001, 0.0001);
