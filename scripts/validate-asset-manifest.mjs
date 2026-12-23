@@ -118,6 +118,31 @@ if (!existsSync(manifestPath)) {
         if (model.physicalMetadata?.status !== "not-verified") {
           warnings.push(`${label}: physical dimensions/units status should remain explicit until measured`);
         }
+        const bounds = model.geometryBounds;
+        if (
+          !bounds ||
+          !["min", "max", "size"].every(
+            (key) =>
+              Array.isArray(bounds[key]) &&
+              bounds[key].length === 3 &&
+              bounds[key].every((value) => Number.isFinite(value))
+          )
+        ) {
+          fail(`${label}: computed geometry bounds must contain numeric min, max and size vectors`);
+        } else {
+          for (let axis = 0; axis < 3; axis += 1) {
+            if (bounds.max[axis] < bounds.min[axis]) {
+              fail(`${label}: geometry bound max is below min on axis ${axis}`);
+            }
+            const expectedSize = bounds.max[axis] - bounds.min[axis];
+            if (Math.abs(expectedSize - bounds.size[axis]) > 0.00001) {
+              fail(`${label}: geometry size does not match max - min on axis ${axis}`);
+            }
+          }
+          if (!bounds.unit || !bounds.method || !bounds.status) {
+            fail(`${label}: geometry bounds require unit, method and status metadata`);
+          }
+        }
 
         if (commercialMode && model.commercialUse !== true) {
           fail(`${label}: ${model.license?.id ?? "unknown licence"} is not cleared for commercial use`);
