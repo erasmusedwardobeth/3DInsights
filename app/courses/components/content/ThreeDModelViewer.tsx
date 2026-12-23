@@ -133,6 +133,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     let controls: OrbitControls | null = null;
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
+    let hasUserInteracted = false;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(
@@ -162,12 +163,55 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       controls.enableZoom = true;
       controls.enablePan = true;
 
+      const fitToObject = (object: THREE.Object3D, preserveView: boolean) => {
+        object.updateWorldMatrix(true, true);
+        const bounds = new THREE.Box3().setFromObject(object);
+        if (bounds.isEmpty()) return;
+
+        const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+        const radius = Math.max(sphere.radius, 0.001);
+        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+        const horizontalFov = 2 * Math.atan(
+          Math.tan(verticalFov / 2) * Math.max(camera.aspect, 0.01)
+        );
+        const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
+        const fitDistance = (radius / Math.sin(limitingHalfFov)) * 1.2;
+
+        const currentOffset = camera.position.clone().sub(controls.target);
+        const currentDistance = currentOffset.length();
+        const direction =
+          preserveView && currentDistance > 0
+            ? currentOffset.normalize()
+            : new THREE.Vector3(1, 0.8, 1).normalize();
+        const distance = preserveView
+          ? Math.max(currentDistance, fitDistance)
+          : fitDistance;
+
+        camera.position.copy(sphere.center).addScaledVector(direction, distance);
+        controls.target.copy(sphere.center);
+        controls.minDistance = Math.max(radius * 0.005, 0.0001);
+        controls.maxDistance = Math.max(radius * 100, fitDistance * 20);
+        camera.near = Math.max(radius * 0.0001, 0.0001);
+        camera.far = Math.max(distance + radius * 100, camera.near + 1);
+        camera.updateProjectionMatrix();
+        controls.update();
+      };
+
+      const onControlsStart = () => {
+        hasUserInteracted = true;
+      };
+      controls.addEventListener("start", onControlsStart);
+
       const resize = () => {
         if (disposed || !renderer) return;
         const nextWidth = Math.max(container.clientWidth, 1);
         const nextHeight = Math.max(container.clientHeight, 1);
         camera.aspect = nextWidth / nextHeight;
-        camera.updateProjectionMatrix();
+        if (loadedObject) {
+          fitToObject(loadedObject, hasUserInteracted);
+        } else {
+          camera.updateProjectionMatrix();
+        }
         renderer.setSize(nextWidth, nextHeight);
       };
 
@@ -190,6 +234,8 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         }
         loadedObject = object;
         scene.add(object);
+        hasUserInteracted = false;
+        fitToObject(object, false);
         setLoadState({
           url: model.url,
           status: "loaded",
@@ -246,6 +292,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           window.removeEventListener("resize", resize);
         }
         renderer?.setAnimationLoop(null);
+        controls?.removeEventListener("start", onControlsStart);
         controls?.dispose();
 
         if (loadedObject) {
