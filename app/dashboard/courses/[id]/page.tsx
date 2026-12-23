@@ -16,7 +16,8 @@ export default function Page() {
   };
 
   return (
-    <div className="flex h-full w-full bg-slate-100 -ml-8 pl-8">
+    <DragDropContext onDragEnd={handleOnDragEnd}>
+      <div className="flex h-full w-full bg-slate-100 -ml-8 pl-8">
       {/* Main Content Area */}
       <div className="w-3/4 p-4 flex flex-col space-y-4">
         {/* Action Buttons */}
@@ -32,9 +33,7 @@ export default function Page() {
           </button>
         </div>
 
-        {/* Drag and Drop Context */}
-        <DragDropContext onDragEnd={handleOnDragEnd}>
-          <Droppable droppableId="content-area">
+        <Droppable droppableId="content-area">
             {(provided) => (
               <div
                 ref={provided.innerRef}
@@ -49,12 +48,12 @@ export default function Page() {
                 {provided.placeholder}
               </div>
             )}
-          </Droppable>
-        </DragDropContext>
+        </Droppable>
       </div>
 
       {/* Sidebar with Course Components */}
       <CourseCreationComponents />
-    </div>
+      </div>
+    </DragDropContext>
   );
 }
