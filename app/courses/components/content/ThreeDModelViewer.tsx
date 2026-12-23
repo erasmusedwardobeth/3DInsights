@@ -78,7 +78,7 @@ function disposeObject3D(root: THREE.Object3D): void {
     });
 
     const skinnedMesh = object as THREE.SkinnedMesh;
-    skinnedMesh.skeleton?.boneTexture?.dispose();
+    disposeNestedTextures(skinnedMesh.skeleton?.boneTexture);
   });
 }
 
@@ -116,6 +116,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    if (!["glb", "gltf", "obj", "fbx"].includes(getFileExtension(model.url) ?? "")) {
+      return;
+    }
 
     let disposed = false;
     let loadedObject: THREE.Object3D | null = null;
