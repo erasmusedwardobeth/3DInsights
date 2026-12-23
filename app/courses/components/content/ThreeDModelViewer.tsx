@@ -157,11 +157,12 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       directionalLight.position.set(5, 5, 5);
       scene.add(directionalLight);
 
-      controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
-      controls.enableZoom = true;
-      controls.enablePan = true;
+      const orbitControls = new OrbitControls(camera, renderer.domElement);
+      controls = orbitControls;
+      orbitControls.enableDamping = true;
+      orbitControls.dampingFactor = 0.08;
+      orbitControls.enableZoom = true;
+      orbitControls.enablePan = true;
 
       const fitToObject = (object: THREE.Object3D, preserveView: boolean) => {
         object.updateWorldMatrix(true, true);
@@ -177,7 +178,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
         const fitDistance = (radius / Math.sin(limitingHalfFov)) * 1.2;
 
-        const currentOffset = camera.position.clone().sub(controls.target);
+        const currentOffset = camera.position.clone().sub(orbitControls.target);
         const currentDistance = currentOffset.length();
         const direction =
           preserveView && currentDistance > 0
@@ -188,19 +189,19 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           : fitDistance;
 
         camera.position.copy(sphere.center).addScaledVector(direction, distance);
-        controls.target.copy(sphere.center);
-        controls.minDistance = Math.max(radius * 0.005, 0.0001);
-        controls.maxDistance = Math.max(radius * 100, fitDistance * 20);
+        orbitControls.target.copy(sphere.center);
+        orbitControls.minDistance = Math.max(radius * 0.005, 0.0001);
+        orbitControls.maxDistance = Math.max(radius * 100, fitDistance * 20);
         camera.near = Math.max(radius * 0.0001, 0.0001);
         camera.far = Math.max(distance + radius * 100, camera.near + 1);
         camera.updateProjectionMatrix();
-        controls.update();
+        orbitControls.update();
       };
 
       const onControlsStart = () => {
         hasUserInteracted = true;
       };
-      controls.addEventListener("start", onControlsStart);
+      orbitControls.addEventListener("start", onControlsStart);
 
       const resize = () => {
         if (disposed || !renderer) return;
@@ -223,8 +224,8 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       }
 
       renderer.setAnimationLoop(() => {
-        controls?.update();
-        renderer?.render(scene, camera);
+        orbitControls.update();
+        renderer.render(scene, camera);
       });
 
       const onLoad = (object: THREE.Object3D) => {
@@ -325,6 +326,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       return () => {
         disposed = true;
         resizeObserver?.disconnect();
+        controls?.removeEventListener("start", onControlsStart);
         controls?.dispose();
         renderer?.setAnimationLoop(null);
         renderer?.dispose();
