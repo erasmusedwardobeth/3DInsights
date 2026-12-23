@@ -33,6 +33,22 @@ A licence permitting commercial use does not remove the obligation to provide at
 
 The source `license.txt` files contain the attribution statements required by their respective authors. Retain those files alongside the model assets. For display in an in-app credits page, use the model title, author, source link and exact licence identifier from the table above. Do not replace the original attribution with a generic 3DInsights credit.
 
+## Root-level GLB metadata
+
+The seven top-level GLB files were parsed from their glTF `asset.extras` metadata and cross-checked against the folder-level licence records. Six are alternate file representations of already-recorded sources; one is an additional source model.
+
+| Root file | Embedded model title | Author | Licence | Source relationship |
+|---|---|---|---|---|
+| `public/models/dna.glb` | Dna | [DFS studio](https://sketchfab.com/DFS_studio) | CC-BY-4.0 | Same source as `dna2/`; alternate representation |
+| `public/models/dna3.glb` | B-DNA ribbon (backbone) + sticks (bases) | [gvsuchem](https://sketchfab.com/gvsu-chem) | CC-BY-4.0 | Same source as `dna3/`; alternate representation |
+| `public/models/m2.glb` | Maquette fleur de vignes | [Tavernier Amaury](https://sketchfab.com/svtavernier) | CC-BY-NC-SA-4.0 | Same source as `m1/`; alternate representation; non-commercial |
+| `public/models/m3.glb` | Sistem Pencernaan ismail smpn1baleendah | [ismailfadlurrohman](https://sketchfab.com/ismailfadlurrohman665) | CC-BY-4.0 | Same source as `digestive1/`; alternate representation |
+| `public/models/molecule4.glb` | Modèle cœur | [Tavernier Amaury](https://sketchfab.com/svtavernier) | CC-BY-NC-SA-4.0 | Same source as `molecule2/`; alternate representation; non-commercial |
+| `public/models/molecule5.glb` | Stylized simply visualization of DNA | [Leon_dp](https://sketchfab.com/leondp) | CC-BY-4.0 | Additional root-only model; no matching folder-level record found |
+| `public/models/molecule6.glb` | Cortisol Hormone Molecule | [S.Duce](https://sketchfab.com/sduce) | CC-BY-4.0 | Same source as `molecule1/`; alternate representation |
+
+Embedded source URLs were checked against the original folder-level `license.txt` records where a match exists. The root-only `molecule5.glb` record has its source, author and licence embedded in the GLB metadata; retain that metadata and include it in the eventual machine-readable manifest.
+
 ### Attribution statement format
 
 The original licence records use the following credit structure. Populate it with the exact model title, source URL, author profile, and licence for each model; preserve the original wording when reproducing the credit in the product:
@@ -56,10 +72,10 @@ The repository audit has identified root-level alternate GLB files associated wi
 
 ## Unresolved asset records
 
-- Seven top-level GLB files contain embedded source, author and licence metadata in glTF `asset.extras`. Extract and cross-check every record against the folder-level records before publishing an automated manifest.
+- The seven top-level GLB metadata records have now been extracted and cross-checked. Six map to folder-level source records; `molecule5.glb` is an additional root-only CC-BY-4.0 model.
 - Four MP4 files under `public/videos/` currently have no source, author or licence records identified. Treat them as **provenance unknown** and do not redistribute them until their rights are established.
 - Physical dimensions, units, coordinate frames, file sizes, external dependencies, mesh integrity and visual equivalence have not yet been verified for every model.
-- Some root-level GLBs appear to be alternate representations of models already stored in directories. Deduplication must wait until exact source identity, references and rendered equivalence are checked.
+- Six root-level GLBs are alternate representations of folder-level sources. Do not delete or deduplicate them until application references, file differences and rendered equivalence have been checked.
 
 ## Release rules
 
