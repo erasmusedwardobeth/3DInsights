@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ReactElement, JSXElementConstructor, ReactNode, ReactPortal, AwaitedReactNode } from "react";
 
 interface LinkProps {
   label?: string;
