@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import CourseEditor from "./CourseEditor";
 import CourseCreationComponents from "./CourseCreationComponents";
 
@@ -37,24 +37,4 @@ export default function Page() {
           <Droppable droppableId="content-area">
             {(provided) => (
               <div
-                ref={provided.innerRef}
-                {...provided.droppableProps}
-                className="flex-grow border border-dashed border-gray-300 p-6 rounded-lg bg-white"
-              >
-                <p className="text-gray-500 text-center mb-4">
-                  Drag components here to build your course.
-                </p>
-                {/* Example component that could be added by drag and drop */}
-                <CourseEditor />
-                {provided.placeholder}
-              </div>
-            )}
-          </Droppable>
-        </DragDropContext>
-      </div>
-
-      {/* Sidebar with Course Components */}
-      <CourseCreationComponents />
-    </div>
-  );
-}
+                ref={¶»§q«^
