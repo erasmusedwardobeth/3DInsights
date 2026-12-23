@@ -36,6 +36,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Validate asset manifest
+        run: npm run assets:validate
+
       - name: Lint
         run: npm run lint
 
