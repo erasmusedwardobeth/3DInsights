@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import courseData from "./data.json"; // Import the JSON file directly
 
@@ -13,22 +13,11 @@ const enrolledUsers: { [key: string]: number[] } = {
 };
 
 export default function AboutPage() {
-  const [course, setCourse] = useState<any>(null);
-  const [isEnrolled, setIsEnrolled] = useState<boolean>(false);
-
-  useEffect(() => {
-    // Get the first item in the courseData array
-    const firstCourse = courseData[0];
-    setCourse(firstCourse);
-
-    // Check if the simulated user is enrolled in this course
-    if (
-      firstCourse &&
-      enrolledUsers[simulatedUserId]?.includes(firstCourse.id)
-    ) {
-      setIsEnrolled(true);
-    }
-  }, []);
+  // Course data is bundled locally, so no effect is needed to load it.
+  const course = courseData[0] ?? null;
+  const [isEnrolled, setIsEnrolled] = useState<boolean>(() =>
+    Boolean(course && enrolledUsers[simulatedUserId]?.includes(course.id))
+  );
 
   const handleEnroll = () => {
     // Enroll the user in the course
