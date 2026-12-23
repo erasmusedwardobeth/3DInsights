@@ -70,6 +70,30 @@ The following source models must be excluded from commercial distribution, paid 
 
 The repository audit has identified root-level alternate GLB files associated with some of these model sources. Their exact file-to-source mapping must be verified from the embedded glTF `asset.extras` metadata before any packaging or deduplication. Do not assume an alternate filename changes the underlying licence.
 
+## Computed glTF scene bounds
+
+The 12 folder-level glTF scenes and the root-only `molecule5.glb` were inspected using POSITION accessor min/max values transformed through the active scene node hierarchy. Six root-level alternate GLBs have matching bounds to their folder-level source records.
+
+These values are **geometric extents in glTF scene units**, not independently verified real-world dimensions. glTF uses a metre convention, but the exported source scales are highly inconsistent; do not use these numbers for engineering measurements, manufacturing or physical simulation without scale validation.
+
+| Model | X extent | Y extent | Z extent | Mesh instances |
+|---|---:|---:|---:|---:|
+| Atom | 272.290385 | 410.382587 | 403.268094 | 1 |
+| Sci-Fi Buggy | 17.030631 | 16.229308 | 27.561337 | 42 |
+| Digestive system | 1.576807 | 2.913246 | 0.816088 | 1 |
+| DNA (LucasPresoto) | 3875.560244 | 2284.858150 | 618.900522 | 1 |
+| DNA (DFS studio) | 6.625697 | 9.191798 | 2.470680 | 85 |
+| B-DNA | 1.009391 | 2.411747 | 1.097780 | 12 |
+| Radial pneumatic engine | 64.029102 | 51.020523 | 65.821047 | 60 |
+| Blown 454 V8 | 4.389520 | 1.382877 | 1.017004 | 54 |
+| V8 Engine | 0.479587 | 0.361178 | 0.488155 | 128 |
+| Maquette fleur de vignes | 0.169630 | 0.336590 | 0.193260 | 2 |
+| Cortisol hormone molecule | 14.184889 | 6.659600 | 6.053138 | 15 |
+| Modèle cœur | 0.169310 | 0.242690 | 0.142280 | 2 |
+| Stylized DNA visualization | 2543.938405 | 1808.941265 | 4016.458885 | 1 |
+
+The largest and smallest assets differ by several orders of magnitude. This explains why the viewer's previous fixed camera distance was unreliable and motivates automatic camera framing. The machine-readable values are stored in `public/models/asset-manifest.json` under each model's `geometryBounds` record. Physical scale remains unverified.
+
 ## Video inventory
 
 The four MP4 files under `public/videos/` were inspected at the container/metadata level. Their source, creator and licence are still unknown.
