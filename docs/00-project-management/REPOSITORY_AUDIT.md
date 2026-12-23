@@ -363,3 +363,18 @@ This section supersedes earlier status statements above where the initial audit 
 - Asset rights and physical scale audit remains open in issue #18.
 
 **Production status:** unchanged. All development changes described here are integrated on `ai-work` only.
+
+
+## Dependency cleanup verification (2026-12-23)
+
+The dependency remediation work on `chore/dependency-security-cleanup` has been verified on Node.js 24 / npm 11.21.3:
+
+- Replaced deprecated `react-beautiful-dnd` with `@hello-pangea/dnd` in the course builder.
+- Replaced `react-quill` / Quill 1 with `react-quill-new`; pinned Quill to 2.0.2 because the currently published 2.0.3 release is affected by GHSA-v3m3-f69x-jf25.
+- Upgraded Zod to 4.6.7 and the React Hook Form resolver/runtime packages to compatible releases; the high-severity Zod advisory is resolved.
+- Removed unused `@react-three/fiber` and `@react-three/drei` after confirming there are no application imports. The active model viewer uses direct Three.js.
+- Regenerated `package-lock.json` using npm on a clean GitHub Actions runner; `npm ci` succeeds.
+- `npm audit --audit-level=low` reports zero vulnerabilities.
+- Asset validation, zero-warning ESLint, TypeScript validation and the production build pass.
+
+Remaining compatibility work: React is still on version 18 and Next.js 16 reports that React 18 support is deprecated; the React 19 migration remains a separate task. ESLint 9.39.5 also reports that its release line is no longer supported and needs a separate upgrade review.
