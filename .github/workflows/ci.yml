@@ -18,7 +18,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Temporary, narrowly scoped repair for the Next.js 16 upgrade PR.
+  # Remove this job after issue #11 is complete.
+  repair-nextjs-upgrade-lockfile:
+    if: github.event_name == 'pull_request' && github.head_ref == 'chore/5-nextjs-16-upgrade'
+    name: Repair Next.js upgrade lockfile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.lockfile.outputs.updated }}
+    steps:
+      - name: Check out upgrade branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Regenerate npm lockfile
+        run: |
+          rm -f package-lock.json
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Commit regenerated lockfile
+        id: lockfile
+        env:
+          GITHUB_HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "fix(deps): regenerate npm lockfile"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
   validate:
+    needs: repair-nextjs-upgrade-lockfile
+    if: >-
+      always() &&
+      (needs.repair-nextjs-upgrade-lockfile.result == 'success' ||
+       needs.repair-nextjs-upgrade-lockfile.result == 'skipped') &&
+      needs.repair-nextjs-upgrade-lockfile.outputs.updated != 'true'
     name: Lint, typecheck and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
