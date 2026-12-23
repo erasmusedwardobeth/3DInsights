@@ -1,0 +1,50 @@
+name: Regenerate ESLint peer-compatible lockfile
+
+on:
+  push:
+    branches:
+      - chore/eslint-peer-compatibility
+    paths:
+      - .github/workflows/regenerate-eslint-peer-lockfile.yml
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: chore/eslint-peer-compatibility
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Regenerate and verify lockfile
+        run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          npm audit --audit-level=low
+
+      - name: Verify project
+        run: |
+          npm run assets:validate
+          npm run lint
+          npx tsc --noEmit
+          npm run build
+
+      - name: Commit generated lockfile and remove temporary workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm .github/workflows/regenerate-eslint-peer-lockfile.yml
+          git add package-lock.json .github/workflows/regenerate-eslint-peer-lockfile.yml
+          git commit -m "fix(lint): regenerate peer-compatible lockfile"
+          git push origin chore/eslint-peer-compatibility
