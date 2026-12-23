@@ -1,5 +1,5 @@
 import React from "react";
-import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
+import { Droppable, Draggable } from "@hello-pangea/dnd";
 import {
   Image as ImageIcon,
   Headphones,
@@ -10,7 +10,6 @@ import {
   CircleHelp,
   LucideBookOpenText,
   Box,
-  Move3D
 } from "lucide-react";
 
 const components = [
@@ -29,8 +28,7 @@ export default function CourseCreationComponents() {
   return (
     <div className="w-64 bg-green-50 p-4 pr-0 fixed right-0 flex flex-col items-center ">
       <h2 className="text-xl font-semibold mb-4">Course Components</h2>
-      <DragDropContext onDragEnd={() => {}}>
-        <Droppable droppableId="components">
+      <Droppable droppableId="components">
           {(provided) => (
             <div
               ref={provided.innerRef}
@@ -61,8 +59,7 @@ export default function CourseCreationComponents() {
               {provided.placeholder}
             </div>
           )}
-        </Droppable>
-      </DragDropContext>
+      </Droppable>
     </div>
   );
 }
