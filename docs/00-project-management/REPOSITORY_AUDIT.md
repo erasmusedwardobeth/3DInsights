@@ -312,3 +312,54 @@ Do not include the three identified NC models in commercial distribution or paid
 
 ### Vercel environment variable inventory
 The Vercel environment inventory endpoint returned zero configured variables and zero hidden production variables for the `3dinsights` project. No environment variable values were retrieved or exposed. If variables are added later, record only their names and target environments in the audit; never include secret values.
+
+
+---
+
+## Current integration update — 23 December 2026
+
+This section supersedes earlier status statements above where the initial audit was later completed. Earlier sections remain as a historical record of what was known at the time.
+
+### Repository and CI state
+- Active integration branch: `ai-work`.
+- Latest merged viewer camera-fit change: `dc3488cae70893f0004a58f9dc4d67abcd5fa176`.
+- Latest post-merge GitHub Actions run: **#45 — success**.
+- CI runs `npm ci`, asset-manifest validation, lint, TypeScript validation and production build.
+- Lint currently completes with 3 warnings and 0 errors on the previously audited integration line.
+- Next.js 16.5.3 remains in use; React 18 remains in use. React 19 migration is tracked separately in issue #10.
+- No open pull requests at the time of this update.
+
+### Completed implementation increments on `ai-work`
+- PR #23: removed the five unused zero-byte files after reference tracing.
+- PR #24: added `docs/03-assets/ASSET_LICENSE_REGISTRY.md`.
+- PR #27: added `public/models/asset-manifest.json`, `scripts/validate-asset-manifest.mjs`, `assets:validate` and `assets:validate:commercial`; normal manifest validation is part of CI.
+- PR #28: fixed the Three.js viewer lifecycle, renderer/resource disposal, resize observation, URL extension parsing, loading progress and visible error handling.
+- PR #31: recorded computed glTF scene bounds for the 13 distinct model sources and added bounds validation to CI.
+- PR #32: added bounding-sphere camera framing, camera clipping/zoom limits, resize refitting and preservation of the user's view direction, zoom and pan.
+- Completed issues: #8, #19, #21, #26 and #29.
+
+### Asset provenance and geometry
+- 13 distinct model sources are represented in the machine-readable manifest, across 19 GLB/glTF model entry-point files.
+- Licence counts: 10 CC-BY-4.0, one CC-BY-NC-4.0 and two CC-BY-NC-SA-4.0.
+- NC and NC-SA assets remain explicitly blocked from commercial distribution unless separate written permission is obtained.
+- Seven root-level GLBs were parsed from their embedded glTF metadata. Six map to existing folder-level sources; `molecule5.glb` is an additional root-only CC-BY-4.0 source.
+- World-space geometry bounds were computed from POSITION accessor min/max values after applying active-scene node transforms. These are **glTF scene units**, not independently verified real-world dimensions or engineering measurements.
+- The 4 MP4 files are 1280×1280, 1.813 seconds, H.264, with a combined size of 1,017,347 bytes. Source, author and licence remain unknown. Do not redistribute them until provenance is established.
+- Remaining asset work: verify physical scale/units/coordinate frames, external dependencies, mesh integrity, exact duplicate/render equivalence and full application references. Tracked in issue #18.
+
+### Viewer preview and deployment safety
+- The viewer camera-fit preview for commit `8fa0c96ded2521e80f9f8d0148d95377f1757ced` reached Vercel READY:
+  `https://3dinsights-fwdgntwr2-cyber330ds-projects.vercel.app`.
+- Vercel now creates automatic previews from the canonical repository `erasmusedwardobeth/3DInsights`; issue #8 was closed after verification.
+- Production deployment history remains on `main`, commit `fa1f396383079a664bb1d1b5a5b49b7851edb1cc`. No production promotion or deployment was performed.
+- `main` and `final-year-project` remain preserved. `dev` remains unchanged.
+- GitHub branch protection/rulesets are still not configured. The GitHub integration cannot apply them; owner action remains tracked in issue #13.
+
+### Outstanding work
+- Manual interactive QA of GLB/GLTF, OBJ and FBX viewing, resize, pan/zoom and repeated mount/unmount remains outstanding because no connected browser session was available for this audit.
+- React 19 migration and dependency cleanup remain open in issues #10 and #17. The current blockers include `react-beautiful-dnd` and `react-quill`; migrate to React 19-compatible replacements and regenerate the lockfile with a clean npm install. Do not use peer-dependency bypass flags.
+- ESLint 10 upgrade remains open in issue #16.
+- Branch protections remain an owner action in issue #13.
+- Asset rights and physical scale audit remains open in issue #18.
+
+**Production status:** unchanged. All development changes described here are integrated on `ai-work` only.
