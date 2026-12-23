@@ -308,3 +308,7 @@ The four course components had no references in the scanned `app`, `components` 
 This is a provenance/licence scan, not a complete geometry audit. Physical dimensions, units, coordinate frames, mesh integrity, embedded dependencies, visual quality and exact duplicate hashes have not yet been validated.
 
 Do not include the three identified NC models in commercial distribution or paid catalogue features unless separate permission is obtained. Preserve CC-BY attribution. Complete the asset and video audit under issue #18 before commercial release.
+
+
+### Vercel environment variable inventory
+The Vercel environment inventory endpoint returned zero configured variables and zero hidden production variables for the `3dinsights` project. No environment variable values were retrieved or exposed. If variables are added later, record only their names and target environments in the audit; never include secret values.
