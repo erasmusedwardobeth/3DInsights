@@ -131,6 +131,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     let disposed = false;
     let loadedObject: THREE.Object3D | null = null;
     let controls: OrbitControls | null = null;
+    let onControlsStart: (() => void) | null = null;
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
     let hasUserInteracted = false;
@@ -198,10 +199,11 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         orbitControls.update();
       };
 
-      const onControlsStart = () => {
+      const handleControlsStart = () => {
         hasUserInteracted = true;
       };
-      orbitControls.addEventListener("start", onControlsStart);
+      onControlsStart = handleControlsStart;
+      orbitControls.addEventListener("start", handleControlsStart);
 
       const resize = () => {
         if (disposed || !renderer) return;
@@ -293,7 +295,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           window.removeEventListener("resize", resize);
         }
         renderer?.setAnimationLoop(null);
-        controls?.removeEventListener("start", onControlsStart);
+        if (onControlsStart) {
+          controls?.removeEventListener("start", onControlsStart);
+        }
         controls?.dispose();
 
         if (loadedObject) {
