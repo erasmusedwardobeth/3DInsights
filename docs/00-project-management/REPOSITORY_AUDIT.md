@@ -263,3 +263,52 @@ The following are still not complete and must not be treated as verified:
 - Enabling required branch protections/rulesets.
 
 The original `main` and `final-year-project` references remain at `fa1f396383079a664bb1d1b5a5b49b7851edb1cc`; the Next.js upgrade is integrated into `ai-work` only.
+
+
+---
+
+## Legacy branch and asset provenance review — 23 December 2026
+
+### Legacy `dev` branch
+- `dev` is 15 commits behind `main` and appears one commit ahead.
+- Its current head is merge commit `50d3245a6d68f8b9057d1bb59e63ea9679b8f0e2`, titled `Merge pull request #1 from cyber330d/main — 1/4 done`.
+- The only unique pre-merge commit is `26883ee36a80fb69f08e778ee2b6045a138ed8ee`, titled `Added Untitled Diagram.drawio`.
+- The diagram is a generic lamp troubleshooting flowchart (lamp plugged in / bulb burned out), unrelated to 3DInsights.
+- **Decision:** do not cherry-pick or merge anything from `dev`; retain the branch unchanged. The unique commit has no relevant product code to recover.
+
+### Zero-byte files
+The source scan found these zero-byte files:
+- `app/courses/components/CourseAbout.tsx`
+- `app/courses/components/CourseAssesment.tsx`
+- `app/courses/components/CourseDiscussion.tsx`
+- `app/courses/components/CourseResources.tsx`
+- `public/models/page.tsx`
+
+The four course components had no references in the scanned `app`, `components` or `lib` source. The public-folder `page.tsx` is not a Next.js route. No file was deleted; disposition is tracked in issue #19.
+
+### 3D model inventory and licence findings
+- `public/models`: 95 files, approximately 157 MB.
+- 12 model directories contain `license.txt` provenance records.
+- Seven root-level GLB files contain Sketchfab source, author and licence metadata in glTF `asset.extras`.
+- The identified licences are CC-BY-4.0 (attribution required; commercial use permitted), CC-BY-NC-4.0 (non-commercial only), and CC-BY-NC-SA-4.0 (non-commercial only; share-alike).
+- Three unique non-commercial models were identified:
+  - **V8 Engine** — `enginev8`, CC-BY-NC-4.0.
+  - **Maquette fleur de vignes** — `m1` and alternate `m2.glb`, CC-BY-NC-SA-4.0.
+  - **Modèle cœur** — `molecule2` and alternate `molecule4.glb`, CC-BY-NC-SA-4.0.
+- Other identified assets use CC-BY-4.0 and require author/source attribution.
+- Several top-level GLBs are alternate representations of models already present in directories (DNA, digestive system, B-DNA, cortisol molecule, Maquette fleur de vignes and Modèle cœur). They should be deduplicated only after application references and rendering equivalence are checked.
+- `public/models/sm.txt` is a directory listing, not a licence record.
+
+### Video inventory
+- `public/videos` contains four MP4 files: `lmsv1.mp4`, `lmsv2.mp4`, `lmsv3.mp4`, `lmsv4.mp4`.
+- Combined size is approximately 1 MB.
+- No source, author or licence records were found in the repository for these videos. Their provenance remains unverified.
+
+### Asset audit limitations and restrictions
+This is a provenance/licence scan, not a complete geometry audit. Physical dimensions, units, coordinate frames, mesh integrity, embedded dependencies, visual quality and exact duplicate hashes have not yet been validated.
+
+Do not include the three identified NC models in commercial distribution or paid catalogue features unless separate permission is obtained. Preserve CC-BY attribution. Complete the asset and video audit under issue #18 before commercial release.
+
+
+### Vercel environment variable inventory
+The Vercel environment inventory endpoint returned zero configured variables and zero hidden production variables for the `3dinsights` project. No environment variable values were retrieved or exposed. If variables are added later, record only their names and target environments in the audit; never include secret values.
