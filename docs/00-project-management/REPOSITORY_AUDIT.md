@@ -327,7 +327,7 @@ This section supersedes earlier status statements above where the initial audit 
 - Current integration HEAD: `e4650009e152756f69d7829fd7ff27507512d1b7`.
 - Latest post-merge GitHub Actions run: **#71 — success**.
 - CI runs `npm ci`, asset-manifest validation, zero-warning ESLint, TypeScript validation and production build.
-- Active stack on `ai-work`: Next.js 16.5.3, React/React DOM 19.3.1, ESLint 10.17.0, TypeScript 5 and Tailwind CSS 3.4.
+- Active stack on `ai-work`: Next.js 16.5.3, React/React DOM 19.3.1, ESLint 9.39.5, TypeScript 5 and Tailwind CSS 3.4. ESLint 9.39.5 is retained temporarily because the current Next.js lint plugins do not yet declare ESLint 10 peer support; issue #16 remains open.
 - `npm audit --audit-level=low` reports zero vulnerabilities. One deprecated transitive package remains through `quill-delta`; tracked in issue #41.
 
 ### Completed implementation increments on `ai-work`
@@ -342,8 +342,8 @@ This section supersedes earlier status statements above where the initial audit 
 - PR #36: replaced deprecated drag-and-drop/editor packages, upgraded Zod, removed unused R3F/Drei and cleared npm audit findings.
 - PR #37: migrated React to 19 and fixed the course-builder Quill SSR and shared drag-context issues.
 - PR #38: refreshed responsive navigation, dashboard shell, homepage and model explorer.
-- PR #39: upgraded ESLint to 10.17.0.
-- Completed issues: #8, #10, #16, #17, #19, #21, #26 and #29.
+- PR #39 initially upgraded ESLint to 10.17.0, but a follow-up compatibility check found that its Next.js plugins still declare peer support only through ESLint 9. Follow-up PR #43 restores the peer-compatible ESLint 9 line; issue #16 remains open.
+- Completed issues: #8, #10, #17, #19, #21, #26 and #29.
 
 ### Asset provenance and geometry
 - 13 distinct model sources are represented in the machine-readable manifest, across 19 GLB/glTF model entry-point files.
@@ -384,4 +384,4 @@ The dependency remediation work on `chore/dependency-security-cleanup` has been 
 - `npm audit --audit-level=low` reports zero vulnerabilities.
 - Asset validation, zero-warning ESLint, TypeScript validation and the production build pass.
 
-Compatibility migrations are complete on `ai-work`: React/React DOM 19.3.1, React 19 typings, and ESLint 10.17.0 are installed. The course editor is browser-only to avoid Quill SSR access to `document`; the course builder uses one shared drag context. Local Chromium smoke tests passed for route rendering, editor input and drag event delivery. Dropped component insertion/persistence remains a separate feature tracked in #40.
+React/React DOM 19.3.1 and React 19 typings are installed. ESLint 10 is deferred: the current eslint-config-next plugin chain declares peer ranges only through ESLint 9, so ESLint 9.39.5 is temporarily retained without peer override warnings. The course editor is browser-only to avoid Quill SSR access to `document`; the course builder uses one shared drag context. Local Chromium smoke tests passed for route rendering, editor input and drag event delivery. Dropped component insertion/persistence remains a separate feature tracked in #40.
