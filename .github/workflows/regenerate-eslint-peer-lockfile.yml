@@ -47,4 +47,5 @@ jobs:
           rm .github/workflows/regenerate-eslint-peer-lockfile.yml
           git add package-lock.json .github/workflows/regenerate-eslint-peer-lockfile.yml
           git commit -m "fix(lint): regenerate peer-compatible lockfile"
+          git pull --rebase origin chore/eslint-peer-compatibility
           git push origin chore/eslint-peer-compatibility
