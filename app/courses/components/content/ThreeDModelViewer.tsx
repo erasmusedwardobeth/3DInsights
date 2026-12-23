@@ -88,12 +88,17 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   const backgroundColorRef = useRef<BackgroundColorKey>("white");
   const [backgroundColor, setBackgroundColor] =
     useState<BackgroundColorKey>("white");
-  const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState<number | null>(null);
-  const [loadFailure, setLoadFailure] = useState<{
+  const [loadState, setLoadState] = useState<{
     url: string;
-    message: string;
-  } | null>(null);
+    status: "loading" | "loaded" | "error";
+    progress: number | null;
+    error: string | null;
+  }>({
+    url: model.url,
+    status: "loading",
+    progress: null,
+    error: null,
+  });
   const extension = getFileExtension(model.url);
   const supportedFormat = ["glb", "gltf", "obj", "fbx"].includes(extension ?? "");
   const formatError = supportedFormat
@@ -101,8 +106,11 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     : extension
       ? `Unsupported model format: .${extension}`
       : "The model URL does not contain a supported file extension.";
-  const error =
-    loadFailure?.url === model.url ? loadFailure.message : formatError;
+  const currentLoadState =
+    loadState.url === model.url
+      ? loadState
+      : { url: model.url, status: "loading" as const, progress: null, error: null };
+  const error = formatError ?? currentLoadState.error;
 
   useEffect(() => {
     backgroundColorRef.current = backgroundColor;
@@ -126,8 +134,6 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
 
-    setLoading(true);
-    setProgress(null);
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(
       backgroundColors[backgroundColorRef.current]
@@ -184,22 +190,32 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         }
         loadedObject = object;
         scene.add(object);
-        setLoading(false);
-        setProgress(100);
+        setLoadState({
+          url: model.url,
+          status: "loaded",
+          progress: 100,
+          error: null,
+        });
       };
 
       const onProgress = (event: ProgressEvent<EventTarget>) => {
         if (disposed || !event.lengthComputable || event.total <= 0) return;
-        setProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)));
+        setLoadState({
+          url: model.url,
+          status: "loading",
+          progress: Math.min(100, Math.round((event.loaded / event.total) * 100)),
+          error: null,
+        });
       };
 
       const onError = (loadError: unknown) => {
         if (disposed) return;
         console.error("An error occurred while loading the 3D model:", loadError);
-        setLoading(false);
-        setLoadFailure({
+        setLoadState({
           url: model.url,
-          message: "The model could not be loaded. Check the file URL and format, then try again.",
+          status: "error",
+          progress: null,
+          error: "The model could not be loaded. Check the file URL and format, then try again.",
         });
       };
 
@@ -249,10 +265,15 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       };
     } catch (setupError) {
       console.error("Unable to initialize the 3D viewer:", setupError);
-      setLoading(false);
-      setLoadFailure({
-        url: model.url,
-        message: "The 3D viewer could not be initialized in this browser.",
+      queueMicrotask(() => {
+        if (!disposed) {
+          setLoadState({
+            url: model.url,
+            status: "error",
+            progress: null,
+            error: "The 3D viewer could not be initialized in this browser.",
+          });
+        }
       });
       return () => {
         disposed = true;
@@ -268,17 +289,17 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         }
       };
     }
-  }, [model.url]);
+  }, [model.url, extension]);
 
   return (
     <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200">
       <div className="relative h-full w-full" ref={containerRef}>
-        {loading && !error && (
+        {currentLoadState.status === "loading" && !error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gray-800/75 text-white">
             <div className="animate-pulse">Loading model...</div>
-            {progress !== null && (
+            {currentLoadState.progress !== null && (
               <div className="text-sm" role="status">
-                {progress}% loaded
+                {currentLoadState.progress}% loaded
               </div>
             )}
           </div>
