@@ -37,6 +37,8 @@ This is not enough to declare every `dev`-only commit worthless. The branch shou
 
 ## 3. Technology inventory
 
+> The inventory below records the preserved `main` baseline. The active `ai-work` integration branch has since advanced; see the current integration status later in this document.
+
 ### Application framework
 - Next.js 14.2.5
 - React 18
@@ -322,12 +324,11 @@ This section supersedes earlier status statements above where the initial audit 
 
 ### Repository and CI state
 - Active integration branch: `ai-work`.
-- Latest merged viewer camera-fit change: `dc3488cae70893f0004a58f9dc4d67abcd5fa176`.
-- Latest post-merge GitHub Actions run: **#45 — success**.
-- CI runs `npm ci`, asset-manifest validation, lint, TypeScript validation and production build.
-- Lint currently completes with 3 warnings and 0 errors on the previously audited integration line.
-- Next.js 16.5.3 remains in use; React 18 remains in use. React 19 migration is tracked separately in issue #10.
-- No open pull requests at the time of this update.
+- Current integration HEAD: `e4650009e152756f69d7829fd7ff27507512d1b7`.
+- Latest post-merge GitHub Actions run: **#71 — success**.
+- CI runs `npm ci`, asset-manifest validation, zero-warning ESLint, TypeScript validation and production build.
+- Active stack on `ai-work`: Next.js 16.5.3, React/React DOM 19.3.1, ESLint 10.17.0, TypeScript 5 and Tailwind CSS 3.4.
+- `npm audit --audit-level=low` reports zero vulnerabilities. One deprecated transitive package remains through `quill-delta`; tracked in issue #41.
 
 ### Completed implementation increments on `ai-work`
 - PR #23: removed the five unused zero-byte files after reference tracing.
@@ -336,7 +337,13 @@ This section supersedes earlier status statements above where the initial audit 
 - PR #28: fixed the Three.js viewer lifecycle, renderer/resource disposal, resize observation, URL extension parsing, loading progress and visible error handling.
 - PR #31: recorded computed glTF scene bounds for the 13 distinct model sources and added bounds validation to CI.
 - PR #32: added bounding-sphere camera framing, camera clipping/zoom limits, resize refitting and preservation of the user's view direction, zoom and pan.
-- Completed issues: #8, #19, #21, #26 and #29.
+- PR #34: removed remaining lint warnings and enforced zero-warning lint.
+- PR #35: pinned current GitHub Actions and enabled weekly Dependabot updates.
+- PR #36: replaced deprecated drag-and-drop/editor packages, upgraded Zod, removed unused R3F/Drei and cleared npm audit findings.
+- PR #37: migrated React to 19 and fixed the course-builder Quill SSR and shared drag-context issues.
+- PR #38: refreshed responsive navigation, dashboard shell, homepage and model explorer.
+- PR #39: upgraded ESLint to 10.17.0.
+- Completed issues: #8, #10, #16, #17, #19, #21, #26 and #29.
 
 ### Asset provenance and geometry
 - 13 distinct model sources are represented in the machine-readable manifest, across 19 GLB/glTF model entry-point files.
@@ -356,9 +363,9 @@ This section supersedes earlier status statements above where the initial audit 
 - GitHub branch protection/rulesets are still not configured. The GitHub integration cannot apply them; owner action remains tracked in issue #13.
 
 ### Outstanding work
-- Manual interactive QA of GLB/GLTF, OBJ and FBX viewing, resize, pan/zoom and repeated mount/unmount remains outstanding because no connected browser session was available for this audit.
-- React 19 migration and dependency cleanup remain open in issues #10 and #17. The current blockers include `react-beautiful-dnd` and `react-quill`; migrate to React 19-compatible replacements and regenerate the lockfile with a clean npm install. Do not use peer-dependency bypass flags.
-- ESLint 10 upgrade remains open in issue #16.
+- Manual interactive QA of the Three.js viewer with GLB/GLTF, OBJ and FBX assets, resize, pan/zoom and repeated mount/unmount remains outstanding. The course-builder React 19 smoke test has been completed locally with Chromium/Playwright.
+- Course-builder dropped-component insertion and persistence remain unfinished; tracked in issue #40.
+- The deprecated `lodash.isequal@4.5.0` package remains transitively installed through `quill-delta@5.1.0`; tracked in issue #41. It is not currently reported as a vulnerability.
 - Branch protections remain an owner action in issue #13.
 - Asset rights and physical scale audit remains open in issue #18.
 
@@ -377,4 +384,4 @@ The dependency remediation work on `chore/dependency-security-cleanup` has been 
 - `npm audit --audit-level=low` reports zero vulnerabilities.
 - Asset validation, zero-warning ESLint, TypeScript validation and the production build pass.
 
-Remaining compatibility work: React is still on version 18 and Next.js 16 reports that React 18 support is deprecated; the React 19 migration remains a separate task. ESLint 9.39.5 also reports that its release line is no longer supported and needs a separate upgrade review.
+Compatibility migrations are complete on `ai-work`: React/React DOM 19.3.1, React 19 typings, and ESLint 10.17.0 are installed. The course editor is browser-only to avoid Quill SSR access to `document`; the course builder uses one shared drag context. Local Chromium smoke tests passed for route rendering, editor input and drag event delivery. Dropped component insertion/persistence remains a separate feature tracked in #40.
