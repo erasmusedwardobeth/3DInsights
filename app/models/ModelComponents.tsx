@@ -10,7 +10,7 @@ interface ModelComponentProps {
 const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
   const [modelBlob, setModelBlob] = useState<Blob | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);\n  const [modelObjectUrl, setModelObjectUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchModel = async () => {
