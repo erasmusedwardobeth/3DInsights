@@ -4,7 +4,6 @@ interface LinkProps {
   label?: string;
   to: string;
   className?: string;
-  props?: {};
   children?: React.ReactNode;
 }
 export default function LinkComponent(
