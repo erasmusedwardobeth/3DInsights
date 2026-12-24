@@ -17,17 +17,17 @@ export default function CourseEditor({
 }: CourseEditorProps) {
   const editor = useEditor({
     extensions: [StarterKit],
-    content: value || "",
+    content: value || "<p></p>",
     editable: !readOnly,
     immediatelyRender: false,
     editorProps: {
       attributes: {
-        class: "prose min-h-40 max-w-none p-4 focus:outline-none",
+        class: "min-h-40 p-4 focus:outline-none [&_p]:mb-3 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-6",
         "aria-label": "Course text content",
       },
     },
     onUpdate: ({ editor: currentEditor }) => {
-      onChange(currentEditor.getHTML());
+      onChange(currentEditor.isEmpty ? "" : currentEditor.getHTML());
     },
   });
 
@@ -35,8 +35,9 @@ export default function CourseEditor({
     if (!editor) return;
 
     const currentContent = editor.getHTML();
+    if (!value && editor.isEmpty) return;
     if (currentContent !== value) {
-      editor.commands.setContent(value || "", { emitUpdate: false });
+      editor.commands.setContent(value || "<p></p>", { emitUpdate: false });
     }
   }, [editor, value]);
 
