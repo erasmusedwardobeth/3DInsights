@@ -252,6 +252,7 @@ export default function CourseBuilderPage() {
               {(provided, snapshot) => (
                 <div
                   ref={provided.innerRef}
+                  data-block-order={blocks.map((block) => block.type).join(",")}
                   {...provided.droppableProps}
                   className={`min-h-72 space-y-4 rounded-lg border-2 border-dashed p-3 transition-colors md:p-4 ${
                     snapshot.isDraggingOver
@@ -308,7 +309,18 @@ export default function CourseBuilderPage() {
                               <div className="flex shrink-0 items-center gap-1">
                                 <button
                                   type="button"
-                                  onClick={(event) => { event.preventDefault(); event.stopPropagation(); moveBlock(block.id, -1); }}
+                                  onClick={(event) => {
+                                    event.preventDefault();
+                                    event.stopPropagation();
+                                    setBlocks((current) => {
+                                      const sourceIndex = current.findIndex((candidate) => candidate.id === block.id);
+                                      if (sourceIndex <= 0) return current;
+                                      const next = [...current];
+                                      const [moved] = next.splice(sourceIndex, 1);
+                                      next.splice(sourceIndex - 1, 0, moved);
+                                      return next;
+                                    });
+                                  }}
                                   disabled={index === 0}
                                   aria-label={`Move ${block.title} up`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -317,7 +329,18 @@ export default function CourseBuilderPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={(event) => { event.preventDefault(); event.stopPropagation(); moveBlock(block.id, 1); }}
+                                  onClick={(event) => {
+                                    event.preventDefault();
+                                    event.stopPropagation();
+                                    setBlocks((current) => {
+                                      const sourceIndex = current.findIndex((candidate) => candidate.id === block.id);
+                                      if (sourceIndex < 0 || sourceIndex >= current.length - 1) return current;
+                                      const next = [...current];
+                                      const [moved] = next.splice(sourceIndex, 1);
+                                      next.splice(sourceIndex + 1, 0, moved);
+                                      return next;
+                                    });
+                                  }}
                                   disabled={index === blocks.length - 1}
                                   aria-label={`Move ${block.title} down`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
