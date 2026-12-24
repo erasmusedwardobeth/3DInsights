@@ -1,5 +1,5 @@
-"use client"
-import { useRouter } from 'next/navigation';
+"use client";
+import { useState } from "react";
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -12,13 +12,11 @@ import { cn } from "@/lib/utils";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { NextResponse } from 'next/server';
 
 
 const formSchema = z.object({
@@ -34,7 +32,7 @@ const formSchema = z.object({
 });
 
 export default function Page() {
-  const router = useRouter();
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
