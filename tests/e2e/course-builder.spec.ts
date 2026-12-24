@@ -24,6 +24,8 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   await expect(blocks).toHaveCount(2);
   const imageBlock = page.locator('[data-block-type="Image"]');
   await expect(imageBlock).toHaveCount(1);
+  await expect(blocks.nth(0)).toHaveAttribute("data-block-type", "Text");
+  await expect(blocks.nth(1)).toHaveAttribute("data-block-type", "Image");
   const moveImageUp = imageBlock.getByRole("button", { name: "Move Image up" });
   await expect(moveImageUp).toBeEnabled();
   await moveImageUp.click();
