@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import {
   DragDropContext,
@@ -34,6 +34,8 @@ export default function CourseBuilderPage() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPreview, setIsPreview] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Loading draft...");
+  const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const saveRevisionRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,10 +75,22 @@ export default function CourseBuilderPage() {
       updatedAt: new Date().toISOString(),
     };
 
+    const revision = ++saveRevisionRef.current;
+    setSaveStatus("Saving draft...");
+
     const timeout = window.setTimeout(() => {
-      saveCourseDraft(draft)
-        .then(() => setSaveStatus("Saved on this device"))
-        .catch(() => setSaveStatus("Could not save draft on this device"));
+      saveQueueRef.current = saveQueueRef.current
+        .then(() => saveCourseDraft(draft))
+        .then(() => {
+          if (saveRevisionRef.current === revision) {
+            setSaveStatus("Saved on this device");
+          }
+        })
+        .catch(() => {
+          if (saveRevisionRef.current === revision) {
+            setSaveStatus("Could not save draft on this device");
+          }
+        });
     }, 500);
 
     return () => window.clearTimeout(timeout);
@@ -106,14 +120,15 @@ export default function CourseBuilderPage() {
     [],
   );
 
-  const removeBlock = useCallback((blockId: string) => {
-    setBlocks((current) => current.filter((block) => block.id !== blockId));
+  const moveBlock = useCallback((blockId: string, direction: -1 | 1) => {
+    setBlocks((current) => {
+      const sourceIndex = current.findIndex((block) => block.id === blockId);
+      return reorderCourseBlocks(current, sourceIndex, sourceIndex + direction);
+    });
   }, []);
 
-  const moveBlock = useCallback((index: number, direction: -1 | 1) => {
-    setBlocks((current) =>
-      reorderCourseBlocks(current, index, index + direction),
-    );
+  const removeBlock = useCallback((blockId: string) => {
+    setBlocks((current) => current.filter((block) => block.id !== blockId));
   }, []);
 
   const handleDragEnd = useCallback(
@@ -179,6 +194,7 @@ export default function CourseBuilderPage() {
           <button
             type="button"
             onClick={() => setIsPreview((current) => !current)}
+            disabled={!isLoaded}
             className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-600"
           >
             {isPreview ? "Back to editor" : "Preview"}
@@ -187,6 +203,7 @@ export default function CourseBuilderPage() {
             <button
               type="button"
               onClick={resetDraft}
+              disabled={!isLoaded}
               className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               Clear draft
@@ -196,7 +213,11 @@ export default function CourseBuilderPage() {
       </header>
 
       <DragDropContext onDragEnd={handleDragEnd}>
-      <div className={isPreview ? "mx-auto max-w-4xl" : "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"}>
+        <div className="relative">
+          <div
+            inert={!isLoaded}
+            className={isPreview ? "mx-auto max-w-4xl" : "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"}
+          >
         <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-6">
           {!isPreview ? (
             <div className="mb-6 space-y-3">
@@ -237,6 +258,7 @@ export default function CourseBuilderPage() {
               {(provided, snapshot) => (
                 <div
                   ref={provided.innerRef}
+                  data-block-order={blocks.map((block) => block.type).join(",")}
                   {...provided.droppableProps}
                   className={`min-h-72 space-y-4 rounded-lg border-2 border-dashed p-3 transition-colors md:p-4 ${
                     snapshot.isDraggingOver
@@ -264,6 +286,7 @@ export default function CourseBuilderPage() {
                     >
                       {(draggable, dragSnapshot) => (
                         <article
+                          data-block-type={block.type}
                           ref={draggable.innerRef}
                           {...draggable.draggableProps}
                           className={`rounded-lg border bg-white p-4 shadow-sm ${
@@ -292,7 +315,7 @@ export default function CourseBuilderPage() {
                               <div className="flex shrink-0 items-center gap-1">
                                 <button
                                   type="button"
-                                  onClick={() => moveBlock(index, -1)}
+                                  onClick={() => moveBlock(block.id, -1)}
                                   disabled={index === 0}
                                   aria-label={`Move ${block.title} up`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -301,7 +324,7 @@ export default function CourseBuilderPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => moveBlock(index, 1)}
+                                  onClick={() => moveBlock(block.id, 1)}
                                   disabled={index === blocks.length - 1}
                                   aria-label={`Move ${block.title} down`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -449,7 +472,13 @@ export default function CourseBuilderPage() {
         {!isPreview && (
           <CourseCreationComponents onAdd={(type) => addBlock(type)} />
         )}
-      </div>
+          </div>
+          {!isLoaded && (
+            <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-white/80 text-sm font-medium text-gray-600" role="status" aria-live="polite">
+              Restoring saved draft...
+            </div>
+          )}
+        </div>
       </DragDropContext>
 
       <p className="mt-4 text-xs text-gray-500">
