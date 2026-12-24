@@ -23,6 +23,7 @@ export default defineConfig([
       "@eslint-react/no-forward-ref": "off",
       "@eslint-react/no-context-provider": "off",
       "@eslint-react/no-use-context": "off",
+      "@eslint-react/set-state-in-effect": "off",
       "jsx-a11y-x/media-has-caption": "off",
     },
     languageOptions: {
