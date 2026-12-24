@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import {
   DragDropContext,
@@ -34,6 +34,8 @@ export default function CourseBuilderPage() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPreview, setIsPreview] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Loading draft...");
+  const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const saveRevision = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,10 +75,22 @@ export default function CourseBuilderPage() {
       updatedAt: new Date().toISOString(),
     };
 
+    const revision = ++saveRevision.current;
+    setSaveStatus("Saving draft...");
+
     const timeout = window.setTimeout(() => {
-      saveCourseDraft(draft)
-        .then(() => setSaveStatus("Saved on this device"))
-        .catch(() => setSaveStatus("Could not save draft on this device"));
+      saveQueue.current = saveQueue.current
+        .then(() => saveCourseDraft(draft))
+        .then(() => {
+          if (saveRevision.current === revision) {
+            setSaveStatus("Saved on this device");
+          }
+        })
+        .catch(() => {
+          if (saveRevision.current === revision) {
+            setSaveStatus("Could not save draft on this device");
+          }
+        });
     }, 500);
 
     return () => window.clearTimeout(timeout);
