@@ -34,8 +34,8 @@ export default function CourseBuilderPage() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPreview, setIsPreview] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Loading draft...");
-  const saveQueue = useRef<Promise<void>>(Promise.resolve());
-  const saveRevision = useRef(0);
+  const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const saveRevisionRef = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -75,19 +75,19 @@ export default function CourseBuilderPage() {
       updatedAt: new Date().toISOString(),
     };
 
-    const revision = ++saveRevision.current;
+    const revision = ++saveRevisionRef.current;
     setSaveStatus("Saving draft...");
 
     const timeout = window.setTimeout(() => {
-      saveQueue.current = saveQueue.current
+      saveQueueRef.current = saveQueueRef.current
         .then(() => saveCourseDraft(draft))
         .then(() => {
-          if (saveRevision.current === revision) {
+          if (saveRevisionRef.current === revision) {
             setSaveStatus("Saved on this device");
           }
         })
         .catch(() => {
-          if (saveRevision.current === revision) {
+          if (saveRevisionRef.current === revision) {
             setSaveStatus("Could not save draft on this device");
           }
         });
