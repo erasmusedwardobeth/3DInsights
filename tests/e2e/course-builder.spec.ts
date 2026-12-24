@@ -8,6 +8,7 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
 
   await page.goto(`/dashboard/courses/${courseId}`);
   await expect(page.getByRole("heading", { name: "Build your course" })).toBeVisible();
+  await expect(page.getByText(/New local draft|Draft restored/)).toBeVisible();
 
   await page.getByLabel("Course title").fill("Playwright QA Course");
   await page.getByRole("button", { name: "Add Text block" }).click();
