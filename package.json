@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "assets:validate": "node scripts/validate-asset-manifest.mjs",
-    "assets:validate:commercial": "node scripts/validate-asset-manifest.mjs --commercial"
+    "assets:validate:commercial": "node scripts/validate-asset-manifest.mjs --commercial",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",
@@ -44,6 +45,7 @@
     "@next/eslint-plugin-next": "^16.5.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "globals": "^16.4.0",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.77.0",
+    "@playwright/test": "^1.66.1"
   }
 }
