@@ -110,27 +110,6 @@ export default function CourseBuilderPage() {
     setBlocks((current) => current.filter((block) => block.id !== blockId));
   }, []);
 
-  const moveBlock = useCallback((blockId: string, direction: -1 | 1) => {
-    setBlocks((current) => {
-      const sourceIndex = current.findIndex((block) => block.id === blockId);
-      const destinationIndex = sourceIndex + direction;
-      if (
-        sourceIndex < 0 ||
-        destinationIndex < 0 ||
-        destinationIndex >= current.length
-      ) {
-        return current;
-      }
-
-      const next = [...current];
-      [next[sourceIndex], next[destinationIndex]] = [
-        next[destinationIndex],
-        next[sourceIndex],
-      ];
-      return next;
-    });
-  }, []);
-
   const handleDragEnd = useCallback(
     (result: DropResult) => {
       const { source, destination, draggableId } = result;
