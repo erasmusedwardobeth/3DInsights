@@ -25,7 +25,7 @@ export default function Page() {
           case "text":
             return (
               <TextContent
-                key={index}
+                key={`${item.type}-${item.title}`}
                 title={item.title}
                 body={item.body || ""}
               />
