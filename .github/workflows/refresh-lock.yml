@@ -1,4 +1,5 @@
 name: Refresh dependency lockfile
+# Temporary workflow; remove after package-lock.json is regenerated.
 
 on:
   push:
