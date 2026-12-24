@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { Shield, Scroll, Download } from "lucide-react";
 
 export default function Achievements() {

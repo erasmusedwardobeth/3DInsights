@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,13 +12,11 @@ import { cn } from "@/lib/utils";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { NextResponse } from "next/server";
 
 const formSchema = z.object({
   username: z.string().min(3, {
@@ -30,7 +28,7 @@ const formSchema = z.object({
 });
 
 export default function Page() {
-  const router = useRouter();
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -62,8 +60,8 @@ export default function Page() {
   //     router.push(`/profile?${queryParams}`);
   //   }
   // }
-async function onSubmit(values: z.infer<typeof formSchema>) {
-  return new NextResponse("Succesfull");
+async function onSubmit() {
+  setAuthNotice("Authentication is not connected yet.");
 }
   return (
     <div className="flex flex-col items-start justify-center gap-4 w-full  max-w-80 ">
@@ -159,6 +157,7 @@ async function onSubmit(values: z.infer<typeof formSchema>) {
           </div>
         </form>
       </Form>
+      {authNotice && <p className="text-sm text-amber-700" role="status">{authNotice}</p>}
     </div>
   );
 }

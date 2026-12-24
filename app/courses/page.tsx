@@ -1,6 +1,6 @@
 "use client"; // Add this line at the top
 
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import CourseFilters from "@/app/courses/components/CourseFilters";
 import CourseSearchBar from "@/app/courses/components/CourseSearchBar";
 import CourseList from "@/app/courses/components/CourseList";
@@ -10,6 +10,7 @@ import { Filter } from "lucide-react";
 export default function Page() {
   const [filteredCourses, setFilteredCourses] = useState(courses);
   const [showSidebar, setShowSidebar] = useState(true);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   // Filter courses based on selected filters
   const filterCourses = (filters: { [key: string]: string[] }) => {
@@ -65,12 +66,15 @@ export default function Page() {
           <CourseSearchBar onSearch={searchCourses} />
           <button
             className="flex bg-lms-green items-start justify-end sm:w-1/3 self-end gap-1 text-base mb-4 py-2 px-4 rounded text-white max-w-28"
-            onClick={() => setShowSidebar(!showSidebar)}
+            onClick={() => { setShowSidebar((value) => !value); setShowMobileFilters((value) => !value); }}
+            aria-expanded={showMobileFilters}
+            aria-controls="mobile-course-filters"
           >
             <Filter className="text-white" />
             Filters
           </button>
         </div>
+        {showMobileFilters && <div id="mobile-course-filters" className="mb-4 rounded-xl border border-gray-200 bg-white p-3 md:hidden"><CourseFilters onFilter={filterCourses} /></div>}
         <div className="w-full text-3xl p-4 pt-2 font-light">Courses</div>
         <CourseList courses={filteredCourses} />
       </div>

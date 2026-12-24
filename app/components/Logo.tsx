@@ -1,9 +1,9 @@
 import Image from "next/image";
 
-export default function Logo(props: { className?: string | undefined }) {
+export default function Logo({ className = "" }: { className?: string }) {
   return (
-    <div className="w-full flex items-center justify-start h-full text-lms-green cursor-pointer">
-      <Image src="/logo.png" width="150" height="75" alt="3dInsights logo" />
-    </div>
+    <span className={`brand-logo-wrap ${className}`}>
+      <Image src="/logo.png" width={150} height={75} alt="3DInsights" priority className="brand-logo-image" />
+    </span>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import courseData from "./data.json"; // Import the JSON file directly
 
@@ -13,22 +13,11 @@ const enrolledUsers: { [key: string]: number[] } = {
 };
 
 export default function AboutPage() {
-  const [course, setCourse] = useState<any>(null);
-  const [isEnrolled, setIsEnrolled] = useState<boolean>(false);
-
-  useEffect(() => {
-    // Get the first item in the courseData array
-    const firstCourse = courseData[0];
-    setCourse(firstCourse);
-
-    // Check if the simulated user is enrolled in this course
-    if (
-      firstCourse &&
-      enrolledUsers[simulatedUserId]?.includes(firstCourse.id)
-    ) {
-      setIsEnrolled(true);
-    }
-  }, []);
+  // Course data is bundled locally, so no effect is needed to load it.
+  const course = courseData[0] ?? null;
+  const [isEnrolled, setIsEnrolled] = useState<boolean>(() =>
+    Boolean(course && enrolledUsers[simulatedUserId]?.includes(course.id))
+  );
 
   const handleEnroll = () => {
     // Enroll the user in the course
@@ -130,8 +119,8 @@ export default function AboutPage() {
           Instructors
         </h2>
         <div className="flex flex-wrap gap-6">
-          {course.instructors.map((instructor: any, index: number) => (
-            <div key={index} className="w-full md:w-1/2 lg:w-1/3">
+          {course.instructors.map((instructor) => (
+            <div key={instructor.name} className="w-full md:w-1/2 lg:w-1/3">
               <div className="bg-white rounded-lg shadow-md p-4 text-center">
                 <Image
                   src={instructor.image}
@@ -166,8 +155,8 @@ export default function AboutPage() {
           Course Outline
         </h2>
         <ul className="list-disc list-inside text-gray-700 leading-relaxed">
-          {course.courseOutline.map((item: any, index: number) => (
-            <li key={index}>
+          {course.courseOutline.map((item) => (
+            <li key={`${item.week}-${item.topic}`}>
               <strong>Week {item.week}:</strong> {item.topic}
             </li>
           ))}

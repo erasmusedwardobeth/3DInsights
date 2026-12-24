@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import SiteChrome from "./components/SiteChrome"
 
 
 const inter = Inter({ subsets: ["latin"] });
@@ -20,11 +19,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`bg-green-50 w-full scroll-smooth transition-all ${inter.className}`}
+        className={`w-full scroll-smooth ${inter.className}`}
       >
-        <Header />
-        <main className="min-h-screen w-full pt-16">{children}</main>
-        <Footer />
+        <SiteChrome><main className="min-h-screen w-full">{children}</main></SiteChrome>
       </body>
     </html>
   );

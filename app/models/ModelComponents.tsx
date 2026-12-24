@@ -11,6 +11,7 @@ const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
   const [modelBlob, setModelBlob] = useState<Blob | null>(null);
   const [loading, setLoading] = useState(true);
+  const [modelObjectUrl, setModelObjectUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchModel = async () => {
@@ -36,6 +37,14 @@ const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
     }
   }, [modelUrl, inView]);
 
+  useEffect(() => {
+    if (!modelBlob) return;
+
+    const objectUrl = URL.createObjectURL(modelBlob);
+    setModelObjectUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [modelBlob, setModelObjectUrl]);
+
   return (
     <div ref={ref} className="border p-4 rounded-lg shadow-lg bg-white">
       <h2 className="text-xl font-medium mb-4 text-center">
@@ -44,8 +53,8 @@ const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
       {loading ? (
         <div className="text-center">Loading...</div>
       ) : (
-        modelBlob && (
-          <ThreeDModelViewer model={{ url: URL.createObjectURL(modelBlob) }} />
+        modelObjectUrl && (
+          <ThreeDModelViewer model={{ url: modelObjectUrl }} />
         )
       )}
     </div>
