@@ -106,6 +106,13 @@ export default function CourseBuilderPage() {
     [],
   );
 
+  const moveBlock = useCallback((blockId: string, direction: -1 | 1) => {
+    setBlocks((current) => {
+      const sourceIndex = current.findIndex((block) => block.id === blockId);
+      return reorderCourseBlocks(current, sourceIndex, sourceIndex + direction);
+    });
+  }, []);
+
   const removeBlock = useCallback((blockId: string) => {
     setBlocks((current) => current.filter((block) => block.id !== blockId));
   }, []);
@@ -173,6 +180,7 @@ export default function CourseBuilderPage() {
           <button
             type="button"
             onClick={() => setIsPreview((current) => !current)}
+            disabled={!isLoaded}
             className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-600"
           >
             {isPreview ? "Back to editor" : "Preview"}
@@ -181,6 +189,7 @@ export default function CourseBuilderPage() {
             <button
               type="button"
               onClick={resetDraft}
+              disabled={!isLoaded}
               className="rounded-lg border border-red-200 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-500"
             >
               Clear draft
@@ -190,7 +199,11 @@ export default function CourseBuilderPage() {
       </header>
 
       <DragDropContext onDragEnd={handleDragEnd}>
-      <div className={isPreview ? "mx-auto max-w-4xl" : "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"}>
+        <div className="relative">
+          <div
+            inert={!isLoaded}
+            className={isPreview ? "mx-auto max-w-4xl" : "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"}
+          >
         <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-6">
           {!isPreview ? (
             <div className="mb-6 space-y-3">
@@ -288,18 +301,7 @@ export default function CourseBuilderPage() {
                               <div className="flex shrink-0 items-center gap-1">
                                 <button
                                   type="button"
-                                  onClick={(event) => {
-                                    event.preventDefault();
-                                    event.stopPropagation();
-                                    setBlocks((current) => {
-                                      const sourceIndex = current.findIndex((candidate) => candidate.id === block.id);
-                                      if (sourceIndex <= 0) return current;
-                                      const next = [...current];
-                                      const [moved] = next.splice(sourceIndex, 1);
-                                      next.splice(sourceIndex - 1, 0, moved);
-                                      return next;
-                                    });
-                                  }}
+                                  onClick={() => moveBlock(block.id, -1)}
                                   disabled={index === 0}
                                   aria-label={`Move ${block.title} up`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -308,18 +310,7 @@ export default function CourseBuilderPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={(event) => {
-                                    event.preventDefault();
-                                    event.stopPropagation();
-                                    setBlocks((current) => {
-                                      const sourceIndex = current.findIndex((candidate) => candidate.id === block.id);
-                                      if (sourceIndex < 0 || sourceIndex >= current.length - 1) return current;
-                                      const next = [...current];
-                                      const [moved] = next.splice(sourceIndex, 1);
-                                      next.splice(sourceIndex + 1, 0, moved);
-                                      return next;
-                                    });
-                                  }}
+                                  onClick={() => moveBlock(block.id, 1)}
                                   disabled={index === blocks.length - 1}
                                   aria-label={`Move ${block.title} down`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -467,7 +458,13 @@ export default function CourseBuilderPage() {
         {!isPreview && (
           <CourseCreationComponents onAdd={(type) => addBlock(type)} />
         )}
-      </div>
+          </div>
+          {!isLoaded && (
+            <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-white/80 text-sm font-medium text-gray-600" role="status" aria-live="polite">
+              Restoring saved draft...
+            </div>
+          )}
+        </div>
       </DragDropContext>
 
       <p className="mt-4 text-xs text-gray-500">
