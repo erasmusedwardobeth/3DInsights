@@ -12,6 +12,9 @@ export default defineConfig({
     headless: true,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
+    launchOptions: {
+      args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"],
+    },
   },
   webServer: {
     command: "npm run start -- --hostname 127.0.0.1",
