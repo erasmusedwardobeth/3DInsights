@@ -351,7 +351,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   }, [model.url, extension]);
 
   return (
-    <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200">
+    <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200" data-load-state={currentLoadState.status}>
       <div className="relative h-full w-full" ref={containerRef}>
         {currentLoadState.status === "loading" && !error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gray-800/75 text-white">
