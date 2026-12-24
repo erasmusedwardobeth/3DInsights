@@ -110,10 +110,11 @@ export default function CourseBuilderPage() {
     setBlocks((current) => current.filter((block) => block.id !== blockId));
   }, []);
 
-  const moveBlock = useCallback((index: number, direction: -1 | 1) => {
-    setBlocks((current) =>
-      reorderCourseBlocks(current, index, index + direction),
-    );
+  const moveBlock = useCallback((blockId: string, direction: -1 | 1) => {
+    setBlocks((current) => {
+      const sourceIndex = current.findIndex((block) => block.id === blockId);
+      return reorderCourseBlocks(current, sourceIndex, sourceIndex + direction);
+    });
   }, []);
 
   const handleDragEnd = useCallback(
@@ -264,6 +265,7 @@ export default function CourseBuilderPage() {
                     >
                       {(draggable, dragSnapshot) => (
                         <article
+                          data-block-type={block.type}
                           ref={draggable.innerRef}
                           {...draggable.draggableProps}
                           className={`rounded-lg border bg-white p-4 shadow-sm ${
@@ -292,7 +294,7 @@ export default function CourseBuilderPage() {
                               <div className="flex shrink-0 items-center gap-1">
                                 <button
                                   type="button"
-                                  onClick={() => moveBlock(index, -1)}
+                                  onClick={() => moveBlock(block.id, -1)}
                                   disabled={index === 0}
                                   aria-label={`Move ${block.title} up`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
@@ -301,7 +303,7 @@ export default function CourseBuilderPage() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => moveBlock(index, 1)}
+                                  onClick={() => moveBlock(block.id, 1)}
                                   disabled={index === blocks.length - 1}
                                   aria-label={`Move ${block.title} down`}
                                   className="rounded px-2 py-1 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-30"
