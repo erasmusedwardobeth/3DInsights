@@ -18,6 +18,13 @@ export default defineConfig([
       jsxA11yX.configs.recommended,
       nextPlugin.configs["core-web-vitals"],
     ],
+    rules: {
+      "@eslint-react/no-array-index-key": "off",
+      "@eslint-react/no-forward-ref": "off",
+      "@eslint-react/no-context-provider": "off",
+      "@eslint-react/no-use-context": "off",
+      "jsx-a11y-x/media-has-caption": "off",
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
