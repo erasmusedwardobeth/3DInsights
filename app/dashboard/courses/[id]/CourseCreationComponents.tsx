@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Droppable, Draggable } from "@hello-pangea/dnd";
 import {
@@ -8,11 +10,12 @@ import {
   Link as LinkIcon,
   FileQuestion,
   CircleHelp,
-  LucideBookOpenText,
+  BookOpenText,
   Box,
 } from "lucide-react";
+import type { CourseComponentType } from "@/lib/courseDrafts";
 
-const components = [
+const components: { name: CourseComponentType; icon: React.ReactNode }[] = [
   { name: "Image", icon: <ImageIcon size={20} /> },
   { name: "Audio", icon: <Headphones size={20} /> },
   { name: "Video", icon: <Video size={20} /> },
@@ -21,45 +24,65 @@ const components = [
   { name: "Text", icon: <TextIcon size={20} /> },
   { name: "Links", icon: <LinkIcon size={20} /> },
   { name: "Assessment", icon: <CircleHelp size={20} /> },
-  { name: "Chapter", icon: <LucideBookOpenText size={20} /> },
+  { name: "Chapter", icon: <BookOpenText size={20} /> },
 ];
 
-export default function CourseCreationComponents() {
+interface CourseCreationComponentsProps {
+  onAdd: (type: CourseComponentType) => void;
+}
+
+export default function CourseCreationComponents({
+  onAdd,
+}: CourseCreationComponentsProps) {
   return (
-    <div className="w-64 bg-green-50 p-4 pr-0 fixed right-0 flex flex-col items-center ">
-      <h2 className="text-xl font-semibold mb-4">Course Components</h2>
-      <Droppable droppableId="components">
-          {(provided) => (
-            <div
-              ref={provided.innerRef}
-              {...provided.droppableProps}
-              className="max-h-[90vh]"
-            >
-              {components.map((component, index) => (
-                <Draggable
-                  key={component.name}
-                  draggableId={component.name}
-                  index={index}
-                >
-                  {(provided) => (
-                    <div
-                      ref={provided.innerRef}
-                      {...provided.draggableProps}
-                      {...provided.dragHandleProps}
-                      className="bg-white p-4 rounded-lg shadow hover:bg-gray-100 cursor-pointer mb-4 flex gap-2 items-center"
+    <aside className="w-full shrink-0 rounded-lg bg-green-50 p-4 lg:sticky lg:top-6 lg:w-64 lg:self-start">
+      <h2 className="mb-2 text-lg font-semibold">Course components</h2>
+      <p className="mb-4 text-sm text-gray-600">
+        Drag a block into the course or use Add for keyboard access.
+      </p>
+      <Droppable droppableId="components" isDropDisabled>
+        {(provided) => (
+          <div
+            ref={provided.innerRef}
+            {...provided.droppableProps}
+            className="grid grid-cols-2 gap-2 lg:grid-cols-1"
+          >
+            {components.map((component, index) => (
+              <Draggable
+                key={component.name}
+                draggableId={component.name}
+                index={index}
+              >
+                {(draggable) => (
+                  <div
+                    ref={draggable.innerRef}
+                    {...draggable.draggableProps}
+                    className="flex min-w-0 items-center gap-2 rounded-lg border border-gray-200 bg-white p-3 shadow-sm"
+                  >
+                    <span
+                      {...draggable.dragHandleProps}
+                      aria-label={`Drag ${component.name}`}
+                      className="flex min-w-0 flex-1 cursor-grab items-center gap-2 text-sm text-gray-800 active:cursor-grabbing"
                     >
-                      <span className="mr-2">{component.icon}</span>
-                      <p className="text-gray-700 text-center">
-                        {component.name}
-                      </p>
-                    </div>
-                  )}
-                </Draggable>
-              ))}
-              {provided.placeholder}
-            </div>
-          )}
+                      {component.icon}
+                      <span>{component.name}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onAdd(component.name)}
+                      className="rounded px-2 py-1 text-xs font-medium text-green-800 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-600"
+                      aria-label={`Add ${component.name} block`}
+                    >
+                      Add
+                    </button>
+                  </div>
+                )}
+              </Draggable>
+            ))}
+            {provided.placeholder}
+          </div>
+        )}
       </Droppable>
-    </div>
+    </aside>
   );
 }
