@@ -35,11 +35,16 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.167.2",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
+    "eslint": "^10.17.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@eslint/js": "^10.0.1",
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "globals": "^16.4.0",
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "quill": "2.0.2"

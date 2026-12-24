@@ -1,4 +1,3 @@
-import Logo  from "@/app/components/Logo";
 export default function AuthLayout({
   children,
 }: Readonly<{

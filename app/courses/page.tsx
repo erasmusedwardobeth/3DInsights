@@ -1,6 +1,6 @@
 "use client"; // Add this line at the top
 
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import CourseFilters from "@/app/courses/components/CourseFilters";
 import CourseSearchBar from "@/app/courses/components/CourseSearchBar";
 import CourseList from "@/app/courses/components/CourseList";

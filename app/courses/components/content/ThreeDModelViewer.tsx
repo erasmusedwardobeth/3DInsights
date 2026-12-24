@@ -301,10 +301,8 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           window.removeEventListener("resize", resize);
         }
         renderer?.setAnimationLoop(null);
-        if (onControlsStart) {
-          controls?.removeEventListener("start", onControlsStart);
-        }
-        controls?.dispose();
+        orbitControls.removeEventListener("start", handleControlsStart);
+        orbitControls.dispose();
 
         if (loadedObject) {
           scene.remove(loadedObject);

@@ -18,19 +18,19 @@ export default function Page() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-gray-700">Name:</label>
+            <p className="block text-gray-700">Name:</p>
             <p className="p-2 bg-gray-100 rounded">John Doe</p>
           </div>
           <div>
-            <label className="block text-gray-700">Email:</label>
+            <p className="block text-gray-700">Email:</p>
             <p className="p-2 bg-gray-100 rounded">johndoe@example.com</p>
           </div>
           <div>
-            <label className="block text-gray-700">Registration Number:</label>
+            <p className="block text-gray-700">Registration Number:</p>
             <p className="p-2 bg-gray-100 rounded">12345678</p>
           </div>
           <div>
-            <label className="block text-gray-700">Academies:</label>
+            <p className="block text-gray-700">Academies:</p>
             <p className="p-2 bg-gray-100 rounded">Academy of Sciences</p>
           </div>
         </div>

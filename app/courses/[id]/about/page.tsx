@@ -119,8 +119,8 @@ export default function AboutPage() {
           Instructors
         </h2>
         <div className="flex flex-wrap gap-6">
-          {course.instructors.map((instructor: any, index: number) => (
-            <div key={index} className="w-full md:w-1/2 lg:w-1/3">
+          {course.instructors.map((instructor) => (
+            <div key={instructor.name} className="w-full md:w-1/2 lg:w-1/3">
               <div className="bg-white rounded-lg shadow-md p-4 text-center">
                 <Image
                   src={instructor.image}
@@ -155,8 +155,8 @@ export default function AboutPage() {
           Course Outline
         </h2>
         <ul className="list-disc list-inside text-gray-700 leading-relaxed">
-          {course.courseOutline.map((item: any, index: number) => (
-            <li key={index}>
+          {course.courseOutline.map((item) => (
+            <li key={`${item.week}-${item.topic}`}>
               <strong>Week {item.week}:</strong> {item.topic}
             </li>
           ))}
