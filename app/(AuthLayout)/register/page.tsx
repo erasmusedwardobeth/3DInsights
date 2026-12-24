@@ -66,9 +66,9 @@ export default function Page() {
 //     router.push(`/profile?${queryParams}`);
 //   }
 // }
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-  return new NextResponse("Succesfull")
-}
+  async function onSubmit() {
+    setAuthNotice("Authentication is not connected yet.");
+  }
 
  return (
    <div className="flex flex-col items-start gap-4  w-full  max-w-80">
