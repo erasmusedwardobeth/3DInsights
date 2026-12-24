@@ -22,15 +22,15 @@ export default function Page() {
             <p className="p-2 bg-gray-100 rounded">John Doe</p>
           </div>
           <div>
-            <label className="block text-gray-700">Email:</label>
+            <p className="block text-gray-700">Email:</p>
             <p className="p-2 bg-gray-100 rounded">johndoe@example.com</p>
           </div>
           <div>
-            <label className="block text-gray-700">Registration Number:</label>
+            <p className="block text-gray-700">Registration Number:</p>
             <p className="p-2 bg-gray-100 rounded">12345678</p>
           </div>
           <div>
-            <label className="block text-gray-700">Academies:</label>
+            <p className="block text-gray-700">Academies:</p>
             <p className="p-2 bg-gray-100 rounded">Academy of Sciences</p>
           </div>
         </div>
