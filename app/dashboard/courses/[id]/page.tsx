@@ -73,7 +73,6 @@ export default function CourseBuilderPage() {
       updatedAt: new Date().toISOString(),
     };
 
-    setSaveStatus("Saving...");
     const timeout = window.setTimeout(() => {
       saveCourseDraft(draft)
         .then(() => setSaveStatus("Saved on this device"))
