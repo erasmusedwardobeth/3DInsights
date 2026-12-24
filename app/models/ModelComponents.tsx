@@ -12,7 +12,6 @@ const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
   const [modelBlob, setModelBlob] = useState<Blob | null>(null);
   const [loading, setLoading] = useState(true);
   const [modelObjectUrl, setModelObjectUrl] = useState<string | null>(null);
-  const [modelObjectUrl, setModelObjectUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchModel = async () => {
@@ -39,15 +38,12 @@ const ModelComponent: React.FC<ModelComponentProps> = ({ modelUrl }) => {
   }, [modelUrl, inView]);
 
   useEffect(() => {
-    if (!modelBlob) {
-      setModelObjectUrl(null);
-      return;
-    }
+    if (!modelBlob) return;
 
     const objectUrl = URL.createObjectURL(modelBlob);
     setModelObjectUrl(objectUrl);
     return () => URL.revokeObjectURL(objectUrl);
-  }, [modelBlob]);
+  }, [modelBlob, setModelObjectUrl]);
 
   return (
     <div ref={ref} className="border p-4 rounded-lg shadow-lg bg-white">
