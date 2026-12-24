@@ -29,10 +29,13 @@ test("3D viewer loads a local glTF model and remains usable after camera input a
   await page.setViewportSize({ width: 900, height: 700 });
   await expect(canvas).toBeVisible();
 
-  const dimensions = await canvas.evaluate((element) => ({
-    width: element.width,
-    height: element.height,
-  }));
+  const dimensions = await canvas.evaluate((element) => {
+    const canvasElement = element as HTMLCanvasElement;
+    return {
+      width: canvasElement.width,
+      height: canvasElement.height,
+    };
+  });
   expect(dimensions.width).toBeGreaterThan(0);
   expect(dimensions.height).toBeGreaterThan(0);
   await expect(viewer.locator('[role="alert"]')).toHaveCount(0);
