@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss"
-import scrollbarPlugin from "./scrollbarPlugin";\nimport tailwindcssAnimate from "tailwindcss-animate";
+import scrollbarPlugin from "./scrollbarPlugin";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 const config = {
   darkMode: ["class"],
