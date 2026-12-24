@@ -18,7 +18,7 @@ export default function Page() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-gray-700">Name:</label>
+            <p className="block text-gray-700">Name:</p>
             <p className="p-2 bg-gray-100 rounded">John Doe</p>
           </div>
           <div>
