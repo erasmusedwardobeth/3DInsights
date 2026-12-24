@@ -156,7 +156,7 @@ export default function AboutPage() {
         </h2>
         <ul className="list-disc list-inside text-gray-700 leading-relaxed">
           {course.courseOutline.map((item) => (
-            <li key={index}>
+            <li key={`${item.week}-${item.topic}`}>
               <strong>Week {item.week}:</strong> {item.topic}
             </li>
           ))}
