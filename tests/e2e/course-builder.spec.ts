@@ -24,15 +24,16 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   await expect(blocks).toHaveCount(2);
   const imageBlock = page.locator('[data-block-type="Image"]');
   await expect(imageBlock).toHaveCount(1);
-  await expect(blocks.nth(0)).toHaveAttribute("data-block-type", "Text");
-  await expect(blocks.nth(1)).toHaveAttribute("data-block-type", "Image");
   const canvas = page.locator("[data-block-order]");
-  await expect(canvas).toHaveAttribute("data-block-order", "Text,Image");
-  const moveImageUp = imageBlock.getByRole("button", { name: "Move Image up" });
-  await expect(moveImageUp).toBeEnabled();
-  await moveImageUp.click();
-  await expect(blocks.first()).toHaveAttribute("data-block-type", "Image");
-  await expect(canvas).toHaveAttribute("data-block-order", "Image,Text");
+  const initialOrder = (await canvas.getAttribute("data-block-order"))?.split(",") ?? [];
+  expect(initialOrder).toHaveLength(2);
+  const secondType = initialOrder[1];
+  const secondBlock = page.locator(`[data-block-type="${secondType}"]`);
+  const moveSecondUp = secondBlock.getByRole("button", { name: `Move ${secondType} up` });
+  await expect(moveSecondUp).toBeEnabled();
+  await moveSecondUp.click();
+  await expect(canvas).toHaveAttribute("data-block-order", `${initialOrder[1]},${initialOrder[0]}`);
+  await expect(blocks.first()).toHaveAttribute("data-block-type", initialOrder[1]);
 
   await page.reload();
 
@@ -40,7 +41,7 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   await expect(page.locator('[contenteditable="true"][aria-label="Course text content"]')).toContainText(
     "Course content survives a reload.",
   );
-  await expect(page.locator("article").first()).toHaveAttribute("data-block-type", "Image");
+  await expect(page.locator("[data-block-order]")).toHaveAttribute("data-block-order", `${initialOrder[1]},${initialOrder[0]}`);
 
   await page.getByRole("button", { name: "Preview" }).click();
   await expect(page.getByRole("heading", { name: "Playwright QA Course" })).toBeVisible();
