@@ -35,6 +35,8 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   await moveSecondUp.click();
   await expect(canvas).toHaveAttribute("data-block-order", `${initialOrder[1]},${initialOrder[0]}`);
   await expect(blocks.first()).toHaveAttribute("data-block-type", initialOrder[1]);
+  await expect(page.getByText("Saving draft...")).toBeVisible();
+  await expect(page.getByText("Saved on this device")).toBeVisible();
 
   await page.reload();
 
