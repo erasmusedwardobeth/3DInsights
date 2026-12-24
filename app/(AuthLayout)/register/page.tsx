@@ -193,6 +193,7 @@ export default function Page() {
          </div>
        </form>
      </Form>
+     {authNotice && <p className="text-sm text-amber-700" role="status">{authNotice}</p>}
    </div>
  );
 }
