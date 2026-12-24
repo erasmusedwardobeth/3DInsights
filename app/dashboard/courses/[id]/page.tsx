@@ -195,6 +195,7 @@ export default function CourseBuilderPage() {
         </div>
       </header>
 
+      <DragDropContext onDragEnd={handleDragEnd}>
       <div className={isPreview ? "mx-auto max-w-4xl" : "grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]"}>
         <section className="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm md:p-6">
           {!isPreview ? (
@@ -232,8 +233,7 @@ export default function CourseBuilderPage() {
             </div>
           )}
 
-          <DragDropContext onDragEnd={handleDragEnd}>
-            <Droppable droppableId="content-area">
+          <Droppable droppableId="content-area">
               {(provided, snapshot) => (
                 <div
                   ref={provided.innerRef}
@@ -444,13 +444,13 @@ export default function CourseBuilderPage() {
                 </div>
               )}
             </Droppable>
-          </DragDropContext>
         </section>
 
         {!isPreview && (
           <CourseCreationComponents onAdd={(type) => addBlock(type)} />
         )}
       </div>
+      </DragDropContext>
 
       <p className="mt-4 text-xs text-gray-500">
         Drafts are stored locally in this browser. Server publishing and cross-device syncing are not connected yet.
