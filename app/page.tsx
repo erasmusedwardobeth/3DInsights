@@ -56,10 +56,10 @@ const pathways = [
   },
   {
     number: "03",
-    title: "Create",
-    description: "Organise knowledge into structured courses and learning material.",
-    href: "/dashboard/courses",
-    label: "Open course workspace",
+    title: "Workspace",
+    description: "Access your course area and manage your learning space.",
+    href: "/dashboard",
+    label: "Open your workspace",
     icon: Layers3,
   },
 ];
