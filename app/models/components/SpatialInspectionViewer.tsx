@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Box, Crosshair, Grid2X2, Maximize2, RotateCcw, Sun, Moon, Layers3, Eye, EyeOff, Scan, Triangle, Info } from "lucide-react";
 
 type Props = { model: { url: string; name?: string } };
@@ -60,7 +61,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const controlsRef = useRef<import("three/examples/jsm/controls/OrbitControls.js").OrbitControls | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
   const rootRef = useRef<THREE.Object3D | null>(null);
   const gridRef = useRef<THREE.GridHelper | null>(null);
   const selectionRef = useRef<THREE.BoxHelper | null>(null);
@@ -124,7 +125,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
     let loadedRoot: THREE.Object3D | null = null;
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
-    let controls: import("three/examples/jsm/controls/OrbitControls.js").OrbitControls | null = null;
+    let controls: OrbitControls | null = null;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(dark ? 0x111b1a : 0xf1f6f4);
     sceneRef.current = scene;
@@ -150,8 +151,6 @@ export default function SpatialInspectionViewer({ model }: Props) {
       fill.position.set(-5, 2, -4);
       scene.add(fill);
 
-      const { OrbitControls } = await import("three/examples/jsm/controls/OrbitControls.js");
-      if (disposed) return;
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.075;
