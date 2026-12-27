@@ -45,8 +45,8 @@ export default function Page() {
   const [category, setCategory] = useState<ModelCategory>("All");
   const [savedUrls, setSavedUrls] = useState<string[]>([]);
   const [accountSynced, setAccountSynced] = useState(false);
-  const syncController = useRef<AbortController | null>(null);
-  useEffect(() => () => syncController.current?.abort(), []);
+  const syncControllerRef = useRef<AbortController | null>(null);
+  useEffect(() => () => syncControllerRef.current?.abort(), []);
 
   useEffect(() => {
     setSavedUrls(getSpatialWorkspace().saved.map((asset) => asset.url));
@@ -78,9 +78,9 @@ export default function Page() {
     if (!selected) return;
     recordRecentSpatialAsset(selected);
     if (accountSynced) {
-      syncController.current?.abort();
-      syncController.current = new AbortController();
-      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, viewed: true }), signal: syncController.current.signal });
+      syncControllerRef.current?.abort();
+      syncControllerRef.current = new AbortController();
+      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, viewed: true }), signal: syncControllerRef.current.signal });
     }
   }, [selected, accountSynced]);
 
@@ -89,9 +89,9 @@ export default function Page() {
     const isSaved = toggleSavedSpatialAsset(selected);
     setSavedUrls((current) => isSaved ? [...current.filter((url) => url !== selected.url), selected.url] : current.filter((url) => url !== selected.url));
     if (accountSynced) {
-      syncController.current?.abort();
-      syncController.current = new AbortController();
-      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, saved: isSaved }), signal: syncController.current.signal });
+      syncControllerRef.current?.abort();
+      syncControllerRef.current = new AbortController();
+      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, saved: isSaved }), signal: syncControllerRef.current.signal });
     }
   };
 
