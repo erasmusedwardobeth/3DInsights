@@ -303,7 +303,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
       visible: selectedObject.visible,
       children: selectedObject.children.length,
       position: selectedObject.position.toArray().map((value) => value.toFixed(3)).join(", "),
-      rotation: selectedObject.rotation.toArray().slice(0, 3).map((value) => THREE.MathUtils.radToDeg(value).toFixed(1) + "°").join(", "),
+      rotation: [selectedObject.rotation.x, selectedObject.rotation.y, selectedObject.rotation.z].map((value) => THREE.MathUtils.radToDeg(value).toFixed(1) + "°").join(", "),
       scale: selectedObject.scale.toArray().map((value) => value.toFixed(3)).join(", "),
       vertices: geometry?.getAttribute("position")?.count ?? null,
       faces: geometry ? Math.round((geometry.index?.count ?? geometry.getAttribute("position")?.count ?? 0) / 3) : null,
