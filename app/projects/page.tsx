@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FolderPlus, Share2, Trash2, Download, Box, ArrowUpRight, Cloud } from "lucide-react";
 import { deleteSpatialProject, listSpatialProjects, saveSpatialProject, type SpatialProject, createProjectShareUrl } from "@/app/lib/spatialProjects";
 
@@ -10,6 +11,7 @@ type RemoteProject={id:string;title:string;description:string;model_url:string;m
 const fromRemote=(p:RemoteProject):SpatialProject=>({id:p.id,title:p.title,description:p.description,modelUrl:p.model_url,modelName:p.model_name,notes:p.notes,simulation:p.simulation,createdAt:Date.parse(p.created_at),updatedAt:Date.parse(p.updated_at)});
 
 export default function ProjectsPage(){
+ const router=useRouter();
  const [projects,setProjects]=useState<SpatialProject[]>([]);
  const [title,setTitle]=useState("");
  const [modelUrl,setModelUrl]=useState(modelOptions[0].url);
@@ -18,7 +20,7 @@ export default function ProjectsPage(){
  useEffect(()=>{let active=true;(async()=>{try{const session=await fetch("/api/auth/session",{cache:"no-store"}).then(r=>r.json());if(session.user){const response=await fetch("/api/projects",{cache:"no-store"});const data=await response.json();if(response.ok&&active){setProjects((data.projects as RemoteProject[]).map(fromRemote));setSynced(true);return;}}}catch{/* Use local-first mode when account services are unavailable. */}if(active)setProjects(listSpatialProjects());})();return()=>{active=false};},[]);
  const create=async()=>{
   const model=modelOptions.find(item=>item.url===modelUrl)!;const name=title.trim()||model.name+" study";
-  if(synced){const response=await fetch("/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:name,modelUrl,modelName:model.name,description:"",notes:""})});const data=await response.json();if(!response.ok){setNotice(data.error??"Could not create synced project.");return;}const project=fromRemote(data.project as RemoteProject);window.location.href="/projects/"+project.id;return;}
+  if(synced){const response=await fetch("/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:name,modelUrl,modelName:model.name,description:"",notes:""})});const data=await response.json();if(!response.ok){setNotice(data.error??"Could not create synced project.");return;}const project=fromRemote(data.project as RemoteProject);router.push("/projects/"+project.id);return;}
   const project=saveSpatialProject({title:name,description:"",modelUrl,modelName:model.name,notes:""});setProjects(listSpatialProjects());setTitle("");setNotice("Project created in this browser.");window.location.href="/projects/"+project.id;
  };
  const importProject=async(event:React.ChangeEvent<HTMLInputElement>)=>{const file=event.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const p=parsed.project;if(parsed.format!=="3dinsights-project"||parsed.version!==1||!p||typeof p.title!=="string"||typeof p.modelUrl!=="string"||typeof p.modelName!=="string")throw new Error("This is not a valid 3DInsights project export.");if(synced){const response=await fetch("/api/projects",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:p.title,description:p.description??"",modelUrl:p.modelUrl,modelName:p.modelName,notes:p.notes??"",simulation:p.simulation??null})});const data=await response.json();if(!response.ok)throw new Error(data.error??"Project import failed.");setProjects(current=>[fromRemote(data.project as RemoteProject),...current]);}else{saveSpatialProject({title:p.title,description:p.description??"",modelUrl:p.modelUrl,modelName:p.modelName,notes:p.notes??"",simulation:p.simulation});setProjects(listSpatialProjects());}setNotice("Project imported.");}catch(error){setNotice(error instanceof Error?error.message:"Unable to import project.");}finally{event.target.value="";}};
