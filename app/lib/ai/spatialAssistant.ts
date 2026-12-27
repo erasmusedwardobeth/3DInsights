@@ -114,8 +114,7 @@ export async function requestSpatialAssistant(
   });
 
   if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    throw new Error(`Spatial AI provider returned HTTP ${response.status}: ${detail.slice(0, 300)}`);
+    throw new Error("Spatial AI provider request failed. Please retry later.");
   }
 
   const payload = await response.json() as {
