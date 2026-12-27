@@ -44,7 +44,7 @@ export default function WorkspacePage() {
               <article className="spatial-dashboard-asset" key={asset.url}>
                 <div className="spatial-asset-mark"><Box size={20} /></div>
                 <div className="spatial-asset-copy"><span>{asset.category} · {asset.subject}</span><h3>{asset.name}</h3><p>{asset.description}</p></div>
-                <div className="spatial-asset-actions"><Link href="/models" className="spatial-asset-open">Open <ArrowRight size={14} /></Link><button type="button" onClick={() => removeSaved(asset.url)} aria-label={`Remove ${asset.name} from saved models`}><Trash2 size={15} /></button></div>
+                <div className="spatial-asset-actions"><Link href={`/models?model=${encodeURIComponent(asset.url)}`} className="spatial-asset-open">Open <ArrowRight size={14} /></Link><button type="button" onClick={() => removeSaved(asset.url)} aria-label={`Remove ${asset.name} from saved models`}><Trash2 size={15} /></button></div>
               </article>
             ))}
           </div>
@@ -59,7 +59,7 @@ export default function WorkspacePage() {
           <div className="spatial-dashboard-recent">
             {recent.slice(0, 8).map((asset) => (
               <article className="spatial-recent-item" key={asset.url}>
-                <span><Box size={16} /></span><div><strong>{asset.name}</strong><small>{asset.category} · {asset.subject}</small></div><Link href="/models" aria-label={`Explore ${asset.name}`}><ArrowRight size={15} /></Link>
+                <span><Box size={16} /></span><div><strong>{asset.name}</strong><small>{asset.category} · {asset.subject}</small></div><Link href={`/models?model=${encodeURIComponent(asset.url)}`} aria-label={`Explore ${asset.name}`}><ArrowRight size={15} /></Link>
               </article>
             ))}
           </div>
