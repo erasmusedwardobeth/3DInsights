@@ -18,11 +18,11 @@ export async function POST(request: NextRequest) {
   const context = (body.context && typeof body.context === "object" ? body.context : {}) as SpatialAssistantContext;
   const quota = await supabaseAdminRequest("rpc/consume_ai_quota", { method: "POST", body: JSON.stringify({ p_user_id: user.id, p_daily_limit: 20 }) });
   if (!quota.ok) return NextResponse.json({ error: "AI usage quota could not be verified. Try again later." }, { status: 503 });
-  const allowed = await quota.json().catch(() => false);
-  if (allowed !== true) return NextResponse.json({ error: "Daily spatial assistant limit reached (20 requests). Try again tomorrow." }, { status: 429 });
+  const remaining = Number(await quota.json().catch(() => -1));
+  if (!Number.isFinite(remaining) || remaining < 0) return NextResponse.json({ error: "Daily spatial assistant limit reached (20 requests). Try again tomorrow." }, { status: 429 });
   try {
     const answer = await requestSpatialAssistant(messages, context);
-    return NextResponse.json({ answer, remainingDailyRequests: "up to 19 additional requests" });
+    return NextResponse.json({ answer, remainingDailyRequests: remaining });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Spatial assistant request failed.";
     return NextResponse.json({ error: message }, { status: 502 });
