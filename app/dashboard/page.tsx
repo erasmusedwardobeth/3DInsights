@@ -8,15 +8,36 @@ import { getSpatialWorkspace, removeSavedSpatialAsset, type SpatialAsset } from 
 export default function WorkspacePage() {
   const [saved, setSaved] = useState<SpatialAsset[]>([]);
   const [recent, setRecent] = useState<SpatialAsset[]>([]);
+  const [accountSynced, setAccountSynced] = useState(false);
 
   useEffect(() => {
     const workspace = getSpatialWorkspace();
     setSaved(workspace.saved);
     setRecent(workspace.recent);
+    let active = true;
+    (async () => {
+      try {
+        const session = await fetch("/api/auth/session", { cache: "no-store" }).then((response) => response.json());
+        if (!session.user) return;
+        const response = await fetch("/api/workspace/models", { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok || !active) return;
+        const assets = (data.models ?? []).map((item: { model_url: string; name: string; category: string; subject: string; description: string; saved_at?: string | null; viewed_at?: string | null }) => ({
+          url: item.model_url, name: item.name, category: item.category, subject: item.subject, description: item.description,
+          savedAt: item.saved_at ? Date.parse(item.saved_at) : undefined,
+          viewedAt: item.viewed_at ? Date.parse(item.viewed_at) : undefined,
+        }));
+        setSaved(assets.filter((asset: SpatialAsset) => asset.savedAt).sort((a: SpatialAsset,b: SpatialAsset) => (b.savedAt??0)-(a.savedAt??0)));
+        setRecent(assets.filter((asset: SpatialAsset) => asset.viewedAt).sort((a: SpatialAsset,b: SpatialAsset) => (b.viewedAt??0)-(a.viewedAt??0)));
+        setAccountSynced(true);
+      } catch { /* Keep local-first data available when account services are unavailable. */ }
+    })();
+    return () => { active = false; };
   }, []);
 
-  const removeSaved = (url: string) => {
-    removeSavedSpatialAsset(url);
+  const removeSaved = async (url: string) => {
+    if (accountSynced) await fetch("/api/workspace/models?model_url=" + encodeURIComponent(url), { method: "DELETE" });
+    else removeSavedSpatialAsset(url);
     setSaved((current) => current.filter((asset) => asset.url !== url));
   };
 
@@ -71,7 +92,7 @@ export default function WorkspacePage() {
         )}
       </section>
 
-      <p className="spatial-dashboard-storage-note">This workspace currently stores saved and recent models in this browser on this device. It is not yet synced to an account or shared across devices.</p>
+      <p className="spatial-dashboard-storage-note">{accountSynced ? "Saved models and recent activity are synced to your account." : "This workspace stores saved and recent models in this browser. Sign in and configure account services to sync across devices."}</p>
     </main>
   );
 }
