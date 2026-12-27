@@ -62,7 +62,7 @@ Do not advertise routes or capabilities until they exist and have been verified.
 
 ## Current spatial workspace implementation
 
-The model library now uses a dedicated spatial inspection workspace with camera framing/reset, orbit/pan/zoom, optional auto-rotation, reference grid, wireframe display, viewport theme, scene hierarchy, object visibility, selection bounds and available object/geometry metadata. The original course lesson viewer remains separate and reusable.
+The model library now uses a dedicated spatial inspection workspace with camera framing/reset adapted to viewport aspect ratio, orbit/pan/zoom, optional auto-rotation, scale-adaptive reference grid, wireframe display, viewport theme, scene hierarchy, object visibility, selection bounds and available object/geometry metadata. The original course lesson viewer remains separate and reusable.
 
 The personal dashboard now surfaces saved models and recent exploration. This first version uses browser-local storage only; it is not account-synced or collaborative. Course progress and instructor/student totals are not presented as real dashboard metrics.
 
