@@ -157,12 +157,11 @@ export default function SpatialInspectionViewer({ model }: Props) {
       controls.dampingFactor = 0.075;
       controls.enablePan = true;
       controls.screenSpacePanning = true;
-      controls.screenSpacePanning = true;
       controls.autoRotate = false;
       controls.autoRotateSpeed = 1.1;
       controlsRef.current = controls;
       renderer.domElement.tabIndex = 0;
-      renderer.domElement.setAttribute("aria-label", `Interactive 3D viewport for ${model.name || "selected model"}. Use arrow keys to orbit, plus and minus to zoom, and R to frame the model.`);
+      renderer.domElement.setAttribute("aria-label", "Interactive 3D viewport. Use arrow keys to orbit, plus and minus to zoom, and R to frame the model.");
       onCanvasKeyDown = (event: KeyboardEvent) => {
         if (!controls) return;
         const step = 0.09;
@@ -288,7 +287,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
       (gridRef.current.material as THREE.Material).dispose();
       gridRef.current = null;
     }
-  }, [showGrid]);
+  }, [showGrid, nodes]);
 
   useEffect(() => {
     nodes.forEach(({ object }) => {
