@@ -46,6 +46,8 @@ export default function Page() {
 
   useEffect(() => {
     setSavedUrls(getSpatialWorkspace().saved.map((asset) => asset.url));
+    const requestedModel = new URLSearchParams(window.location.search).get("model");
+    if (requestedModel && models.some((model) => model.url === requestedModel)) setSelectedUrl(requestedModel);
   }, []);
 
   const visibleModels = useMemo(() => {
