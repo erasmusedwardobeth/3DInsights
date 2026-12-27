@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Bookmark, BookmarkCheck, Box, Rotate3D, Search, SlidersHorizontal, X } from "lucide-react";
@@ -45,17 +45,21 @@ export default function Page() {
   const [category, setCategory] = useState<ModelCategory>("All");
   const [savedUrls, setSavedUrls] = useState<string[]>([]);
   const [accountSynced, setAccountSynced] = useState(false);
+  const syncController = useRef<AbortController | null>(null);
+  useEffect(() => () => syncController.current?.abort(), []);
 
   useEffect(() => {
     setSavedUrls(getSpatialWorkspace().saved.map((asset) => asset.url));
-    fetch("/api/auth/session", { cache: "no-store" }).then((response) => response.json()).then(async (session) => {
+    const controller = new AbortController();
+    fetch("/api/auth/session", { cache: "no-store", signal: controller.signal }).then((response) => response.json()).then(async (session) => {
       if (!session.user) return;
-      const response = await fetch("/api/workspace/models", { cache: "no-store" });
+      const response = await fetch("/api/workspace/models", { cache: "no-store", signal: controller.signal });
       const data = await response.json();
       if (response.ok) { setAccountSynced(true); setSavedUrls((data.models ?? []).filter((item: { saved_at?: string | null }) => item.saved_at).map((item: { model_url: string }) => item.model_url)); }
     }).catch(() => undefined);
     const requestedModel = new URLSearchParams(window.location.search).get("model");
     if (requestedModel && models.some((model) => model.url === requestedModel)) setSelectedUrl(requestedModel);
+    return () => controller.abort();
   }, []);
 
   const visibleModels = useMemo(() => {
@@ -73,14 +77,22 @@ export default function Page() {
   useEffect(() => {
     if (!selected) return;
     recordRecentSpatialAsset(selected);
-    if (accountSynced) void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, viewed: true }) });
+    if (accountSynced) {
+      syncController.current?.abort();
+      syncController.current = new AbortController();
+      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, viewed: true }), signal: syncController.current.signal });
+    }
   }, [selected, accountSynced]);
 
   const toggleSaved = () => {
     if (!selected) return;
     const isSaved = toggleSavedSpatialAsset(selected);
     setSavedUrls((current) => isSaved ? [...current.filter((url) => url !== selected.url), selected.url] : current.filter((url) => url !== selected.url));
-    if (accountSynced) void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, saved: isSaved }) });
+    if (accountSynced) {
+      syncController.current?.abort();
+      syncController.current = new AbortController();
+      void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, saved: isSaved }), signal: syncController.current.signal });
+    }
   };
 
   return (
