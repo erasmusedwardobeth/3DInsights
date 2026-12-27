@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Activity, ArrowDownToLine, RotateCcw, Share2 } from "lucide-react";
+import { Activity, ArrowDownToLine, RotateCcw, Share2, Save } from "lucide-react";
+import { listSpatialProjects, saveSpatialProject, type SpatialProject } from "@/app/lib/spatialProjects";
 
 type Settings = { mass:number; stiffness:number; damping:number; x0:number; v0:number; duration:number };
 type Sample = { t:number; x:number; v:number; energy:number };
@@ -36,6 +37,11 @@ export default function SimulationsPage() {
   const [settings,setSettings]=useState(defaults);
   const [metric,setMetric]=useState<"x"|"v"|"energy">("x");
   const [copied,setCopied]=useState(false);
+  const [projects,setProjects]=useState<SpatialProject[]>([]);
+  const [selectedProject,setSelectedProject]=useState("");
+  const [accountSynced,setAccountSynced]=useState(false);
+  const [saveNotice,setSaveNotice]=useState("");
+  useEffect(()=>{setProjects(listSpatialProjects());let active=true;(async()=>{try{const session=await fetch("/api/auth/session",{cache:"no-store"}).then(r=>r.json());if(!session.user)return;const response=await fetch("/api/projects",{cache:"no-store"});const data=await response.json();if(response.ok&&active){setProjects((data.projects??[]).map((p:{id:string;title:string;description:string;model_url:string;model_name:string;notes:string;created_at:string;updated_at:string})=>({id:p.id,title:p.title,description:p.description,modelUrl:p.model_url,modelName:p.model_name,notes:p.notes,createdAt:Date.parse(p.created_at),updatedAt:Date.parse(p.updated_at)})));setAccountSynced(true);}}catch{/* Local project storage remains available. */}})();return()=>{active=false};},[]);
   const samples=useMemo(()=>integrate(settings),[settings]);
   const update=(key:keyof Settings,value:number)=>setSettings(current=>({...current,[key]:value}));
   const final=samples[samples.length-1];
@@ -50,6 +56,12 @@ export default function SimulationsPage() {
     Object.entries(settings).forEach(([key,value])=>url.searchParams.set(key,String(value)));
     await navigator.clipboard.writeText(url.toString());setCopied(true);window.setTimeout(()=>setCopied(false),1800);
   };
+  const saveToProject=async()=>{
+    const project=projects.find(item=>item.id===selectedProject);if(!project){setSaveNotice("Choose a project first.");return;}
+    const simulation={mass:settings.mass,stiffness:settings.stiffness,damping:settings.damping,initialDisplacement:settings.x0,initialVelocity:settings.v0,duration:settings.duration};
+    if(accountSynced){const response=await fetch("/api/projects/"+project.id,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({simulation})});const data=await response.json();if(!response.ok){setSaveNotice(data.error??"Unable to save simulation.");return;}setSaveNotice("Simulation settings saved to your account project.");}
+    else{saveSpatialProject({...project,simulation});setSaveNotice("Simulation settings saved to this browser project.");}
+  };
   const fields:[keyof Settings,string,number,number,number,string][]=[
     ["mass","Mass",0.1,20,0.1,"kg"],["stiffness","Spring stiffness",1,200,1,"N/m"],["damping","Damping coefficient",0,20,0.1,"N·s/m"],["x0","Initial displacement",-1,1,0.01,"m"],["v0","Initial velocity",-5,5,0.1,"m/s"],["duration","Simulation duration",1,30,0.5,"s"]
   ];
@@ -58,6 +70,7 @@ export default function SimulationsPage() {
     <div className="grid gap-6 lg:grid-cols-[330px_minmax(0,1fr)]">
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="mb-5 flex items-center justify-between"><h2 className="font-bold text-slate-900">System parameters</h2><button onClick={()=>setSettings(defaults)} className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500"><RotateCcw size={13}/> Reset</button></div>
       {fields.map(([key,label,min,max,step,unit])=><label key={key} className="mb-5 block"><span className="mb-2 flex justify-between gap-3 text-sm"><span className="font-medium text-slate-700">{label}</span><strong className="tabular-nums text-slate-950">{settings[key]} {unit}</strong></span><input type="range" min={min} max={max} step={step} value={settings[key]} onChange={e=>update(key,Number(e.target.value))} className="w-full accent-teal-700"/><span className="mt-1 flex justify-between text-[10px] text-slate-400"><span>{min}</span><span>{max}</span></span></label>)}
+      <div className="mt-4 border-t border-slate-100 pt-4"><label className="block text-xs font-semibold text-slate-600">Save this scenario to a project<select value={selectedProject} onChange={e=>setSelectedProject(e.target.value)} className="mt-2 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm font-normal"><option value="">Choose project…</option>{projects.map(project=><option key={project.id} value={project.id}>{project.title}</option>)}</select></label><button onClick={()=>void saveToProject()} disabled={!selectedProject} className="mt-2 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold disabled:opacity-40"><Save size={14}/> Save parameters</button>{saveNotice&&<p role="status" className="mt-2 text-xs text-teal-800">{saveNotice}</p>}</div>
       <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4"><button onClick={download} className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white"><ArrowDownToLine size={14}/> Export CSV</button><button onClick={share} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700"><Share2 size={14}/>{copied?"Copied":"Share settings"}</button></div>
       </section>
       <section className="space-y-5">
