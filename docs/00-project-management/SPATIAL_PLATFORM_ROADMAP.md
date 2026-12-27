@@ -9,7 +9,9 @@ This document tracks the work following the public landing-page redesign. The im
 Implemented:
 - A dedicated inspection viewer for the model library, leaving the course lesson viewer untouched.
 - GLB, GLTF, OBJ and FBX loading through the existing Three.js ecosystem.
-- Camera framing/reset, orbit, pan, zoom and optional auto-rotation.
+- Camera framing/reset that accounts for viewport aspect ratio, orbit, pan, zoom and optional auto-rotation.
+- Scale-adaptive reference grid for models with very different physical/unit scales.
+- In-place model-load retry without forcing a full-page reload.
 - Optional reference grid and wireframe display.
 - Light/dark viewport backgrounds.
 - Scene hierarchy with object selection and per-object visibility controls.
