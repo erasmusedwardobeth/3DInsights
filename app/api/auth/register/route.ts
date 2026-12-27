@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   const response = await fetch(`${config.url}/auth/v1/signup`, {
     method: "POST",
     headers: { apikey: config.anonKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email, password, options: { emailRedirectTo: `${request.nextUrl.origin}/auth/callback` } }),
     cache: "no-store",
   });
   const result = await response.json().catch(() => ({}));
