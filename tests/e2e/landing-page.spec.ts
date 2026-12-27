@@ -22,7 +22,7 @@ test("landing page demonstrates spatial exploration and responsive navigation", 
   await expect(viewer).toHaveAttribute("data-load-state", "loaded", { timeout: 30_000 });
 
   await page.setViewportSize({ width: 390, height: 844 });
-  const menuButton = page.getByRole("button", { name: "Open navigation menu" });
+  const menuButton = page.locator('button[aria-controls="mobile-navigation"]');
   await expect(menuButton).toBeVisible();
   await menuButton.click();
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
