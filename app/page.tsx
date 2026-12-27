@@ -102,7 +102,7 @@ export default function Home() {
         <div className="landing-demo-shell">
           <div className="landing-demo-topbar">
             <div className="landing-demo-status"><span /> LIVE 3D EXPLORATION</div>
-            <span className="landing-demo-index">01 / 03</span>
+            <span className="landing-demo-index">{String(activeDemo + 1).padStart(2, "0")} / 03</span>
           </div>
           <div className="landing-demo-heading">
             <div><span>{demo.subject}</span><h2>{demo.name}</h2></div>
