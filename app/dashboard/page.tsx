@@ -1,151 +1,74 @@
-"use client"
-import { useState } from "react";
-import Image from "next/image";
+"use client";
 
-interface Course {
-  id: number;
-  name: string;
-  progress?: number; // Optional for created courses
-  imageUrl: string;
-  enrolledStudents?: number; // Optional for enrolled courses
-}
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Bookmark, Box, Clock3, Compass, GraduationCap, Trash2 } from "lucide-react";
+import { getSpatialWorkspace, removeSavedSpatialAsset, type SpatialAsset } from "@/app/lib/spatialWorkspace";
 
-const enrolledCourses: Course[] = [
-  {
-    id: 1,
-    name: "Online Education",
-    progress: 100,
-    imageUrl: "/about3.jpeg",
-  },
-  {
-    id: 2,
-    name: "Electrical Transformers",
-    progress: 40,
-    imageUrl: "/h89.jpeg",
-  },
-  {
-    id: 3,
-    name: "Digital Circuit Design",
-    progress: 10,
-    imageUrl: "/h90.jpeg",
-  },
-];
+export default function WorkspacePage() {
+  const [saved, setSaved] = useState<SpatialAsset[]>([]);
+  const [recent, setRecent] = useState<SpatialAsset[]>([]);
 
-const createdCourses: Course[] = [
-  {
-    id: 1,
-    name: "Ahmadu Bello University Zaria",
-    enrolledStudents: 25,
-    imageUrl: "/abu.png",
-  },
-  {
-    id: 2,
-    name: "Machines Power and Installations",
-    enrolledStudents: 40,
-    imageUrl: "/h74.png",
-  },
-];
+  useEffect(() => {
+    const workspace = getSpatialWorkspace();
+    setSaved(workspace.saved);
+    setRecent(workspace.recent);
+  }, []);
 
-export default function Page() {
-  const [activeTab, setActiveTab] = useState<"enrolled" | "manage">("enrolled");
+  const removeSaved = (url: string) => {
+    removeSavedSpatialAsset(url);
+    setSaved((current) => current.filter((asset) => asset.url !== url));
+  };
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold text-center mb-6">Your Courses</h1>
+    <main className="spatial-dashboard">
+      <header className="spatial-dashboard-header">
+        <div>
+          <p className="spatial-dashboard-kicker">PERSONAL WORKSPACE</p>
+          <h1>Your spatial workspace</h1>
+          <p>Return to models you have explored and keep useful structures close at hand.</p>
+        </div>
+        <Link href="/models" className="spatial-dashboard-primary"><Compass size={16} /> Explore models <ArrowRight size={15} /></Link>
+      </header>
 
-      {/* Tabs for navigation */}
-      <div className="flex justify-center mb-8 gap-10">
-        <button
-          onClick={() => setActiveTab("enrolled")}
-          className={`px-6 py-2 text-lg font-medium ${
-            activeTab === "enrolled"
-              ? "bg-lms-green text-white"
-              : "bg-gray-100 text-gray-700"
-          } rounded-t-lg hover:bg-lms-green transition`}
-        >
-          Enrolled Courses
-        </button>
-        <button
-          onClick={() => setActiveTab("manage")}
-          className={`px-6 py-2 text-lg font-medium ${
-            activeTab === "manage"
-              ? "bg-lms-green text-white"
-              : "bg-gray-200 text-gray-700"
-          } rounded-t-lg hover:bg-lms-green transition`}
-        >
-          Manage Courses
-        </button>
+      <div className="spatial-dashboard-shortcuts">
+        <Link href="/models" className="spatial-shortcut-card"><span><Box size={19} /></span><div><strong>Explore 3D models</strong><p>Inspect structures in the spatial viewer.</p></div><ArrowRight size={16} /></Link>
+        <Link href="/courses" className="spatial-shortcut-card"><span><GraduationCap size={20} /></span><div><strong>Continue learning</strong><p>Browse available guided courses.</p></div><ArrowRight size={16} /></Link>
       </div>
 
-      <div className="bg-white shadow-lg rounded-lg p-6">
-        {activeTab === "enrolled" ? (
-          <div>
-            <h2 className="text-2xl font-semibold mb-4">Enrolled Courses</h2>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {enrolledCourses.map((course) => (
-                <li
-                  key={course.id}
-                  className="bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-4"
-                >
-                  <Image
-                    src={course.imageUrl}
-                    alt={course.name}
-                    width={400} // Adjust the width as needed
-                    height={250} // Adjust the height as needed
-                    className="w-full h-40 object-cover rounded-t-lg"
-                  />
-                  <div className="p-4">
-                    <h3 className="text-xl font-semibold">{course.name}</h3>
-                    <p className="text-gray-600 mt-2">
-                      Progress: {course.progress}%
-                    </p>
-                    <div className="h-2 bg-gray-200 rounded mt-2">
-                      <div
-                        className="h-full bg-lms-green rounded"
-                        style={{ width: `${course.progress}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+      <section className="spatial-dashboard-section" aria-labelledby="saved-models-heading">
+        <div className="spatial-dashboard-section-heading"><div><p>SAVED LIBRARY</p><h2 id="saved-models-heading">Saved models <span>{saved.length}</span></h2></div><Bookmark size={19} /></div>
+        {saved.length ? (
+          <div className="spatial-dashboard-assets">
+            {saved.map((asset) => (
+              <article className="spatial-dashboard-asset" key={asset.url}>
+                <div className="spatial-asset-mark"><Box size={20} /></div>
+                <div className="spatial-asset-copy"><span>{asset.category} · {asset.subject}</span><h3>{asset.name}</h3><p>{asset.description}</p></div>
+                <div className="spatial-asset-actions"><Link href="/models" className="spatial-asset-open">Open <ArrowRight size={14} /></Link><button type="button" onClick={() => removeSaved(asset.url)} aria-label={`Remove ${asset.name} from saved models`}><Trash2 size={15} /></button></div>
+              </article>
+            ))}
           </div>
         ) : (
-          <div>
-            <h2 className="text-2xl font-semibold mb-4">Manage Courses</h2>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-medium">Your Courses</h3>
-              {/* <Link href={`/dashboard/courses/new-course`}>
-                <button className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">
-                  Create New Course
-                </button>
-              </Link> */}
-            </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {createdCourses.map((course) => (
-                <li
-                  key={course.id}
-                  className="bg-gray-50 rounded-lg shadow hover:shadow-lg transition p-4"
-                >
-                  <Image
-                    src={course.imageUrl}
-                    alt={course.name}
-                    width={400} // Adjust the width as needed
-                    height={250} // Adjust the height as needed
-                    className="w-full h-40 object-cover rounded-t-lg"
-                  />
-                  <div className="p-4">
-                    <h3 className="text-xl font-semibold">{course.name}</h3>
-                    <p className="text-gray-600 mt-2">
-                      Enrolled Students: {course.enrolledStudents}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <div className="spatial-dashboard-empty"><Bookmark size={22} /><h3>Your saved models will appear here</h3><p>Save a model from the Explore page to build a personal reference library.</p><Link href="/models">Browse the model library <ArrowRight size={14} /></Link></div>
         )}
-      </div>
-    </div>
+      </section>
+
+      <section className="spatial-dashboard-section" aria-labelledby="recent-models-heading">
+        <div className="spatial-dashboard-section-heading"><div><p>RECENT ACTIVITY</p><h2 id="recent-models-heading">Recently explored <span>{recent.length}</span></h2></div><Clock3 size={19} /></div>
+        {recent.length ? (
+          <div className="spatial-dashboard-recent">
+            {recent.slice(0, 8).map((asset) => (
+              <article className="spatial-recent-item" key={asset.url}>
+                <span><Box size={16} /></span><div><strong>{asset.name}</strong><small>{asset.category} · {asset.subject}</small></div><Link href="/models" aria-label={`Explore ${asset.name}`}><ArrowRight size={15} /></Link>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="spatial-dashboard-empty spatial-dashboard-empty-compact"><Clock3 size={20} /><p>Your recent model activity will appear here as you explore.</p></div>
+        )}
+      </section>
+
+      <p className="spatial-dashboard-storage-note">This workspace currently stores saved and recent models in this browser on this device. It is not yet synced to an account or shared across devices.</p>
+    </main>
   );
 }
