@@ -109,3 +109,34 @@ begin
 end $$;
 revoke all on function public.consume_ai_quota(uuid,integer) from public,anon,authenticated;
 grant execute on function public.consume_ai_quota(uuid,integer) to service_role;
+
+-- Account-backed saved and recently explored model library.
+create table if not exists public.spatial_user_models (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  model_url text not null,
+  name text not null,
+  category text not null default '',
+  subject text not null default '',
+  description text not null default '',
+  saved_at timestamptz,
+  viewed_at timestamptz,
+  primary key (user_id,model_url)
+);
+alter table public.spatial_user_models enable row level security;
+create policy "users manage own model library" on public.spatial_user_models for all using (user_id=auth.uid()) with check (user_id=auth.uid());
+
+grant select,insert,update,delete on public.spatial_projects to authenticated;
+grant select,insert,update,delete on public.spatial_project_members to authenticated;
+grant select,insert,update,delete on public.spatial_project_comments to authenticated;
+grant select,insert,update,delete on public.spatial_project_invites to authenticated;
+grant select on public.course_model_links to anon,authenticated;
+grant select on public.ai_usage_daily to authenticated;
+grant select,insert,update,delete on public.spatial_user_models to authenticated;
+
+insert into public.course_model_links(course_id,model_url,relationship) values
+ ('1','/models/car1/scene.gltf','visual reference for 3D modelling and object structure'),
+ ('4','/models/enginev8/scene.gltf','visual reference for mechanical systems'),
+ ('6','/models/dna.glb','visual reference for genetics and molecular structure'),
+ ('22','/models/digestive1/scene.gltf','visual reference for human anatomy'),
+ ('24','/models/enginev8/scene.gltf','visual reference for engineering systems')
+on conflict(course_id,model_url) do nothing;
