@@ -77,6 +77,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
   const [autoRotate, setAutoRotate] = useState(false);
   const [dark, setDark] = useState(false);
   const [showHidden, setShowHidden] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
 
   const selectedNode = nodes.find((node) => node.uuid === selectedUuid) ?? null;
   const selectedObject = selectedNode?.object ?? null;
@@ -99,8 +100,10 @@ export default function SpatialInspectionViewer({ model }: Props) {
     if (bounds.isEmpty()) return;
     const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const radius = Math.max(sphere.radius, 0.001);
-    const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-    const distance = (radius / Math.sin(halfFov)) * 1.35;
+    const verticalHalfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+    const horizontalHalfFov = Math.atan(Math.tan(verticalHalfFov) * Math.max(camera.aspect, 0.01));
+    const limitingHalfFov = Math.min(verticalHalfFov, horizontalHalfFov);
+    const distance = (radius / Math.sin(limitingHalfFov)) * 1.35;
     controls.target.copy(sphere.center);
     camera.position.copy(sphere.center).add(new THREE.Vector3(1, 0.75, 1).normalize().multiplyScalar(distance));
     camera.near = Math.max(radius / 10000, 0.001);
@@ -114,6 +117,11 @@ export default function SpatialInspectionViewer({ model }: Props) {
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+    setStatus("loading");
+    setProgress(null);
+    setError("");
+    setNodes([]);
+    setSelectedUuid("");
     const extension = extensionOf(model.url);
     if (!["glb", "gltf", "obj", "fbx"].includes(extension)) {
       setStatus("error");
@@ -269,7 +277,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
       gridRef.current = null;
       selectionRef.current = null;
     };
-  }, [model.url, fitCamera]);
+  }, [model.url, fitCamera, retryCount]);
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -284,8 +292,11 @@ export default function SpatialInspectionViewer({ model }: Props) {
     const scene = sceneRef.current;
     if (!scene || !rootRef.current) return;
     if (showGrid && !gridRef.current) {
-      const helper = new THREE.GridHelper(20, 20, 0x7b9d92, 0xcbd9d4);
-      helper.position.y = new THREE.Box3().setFromObject(rootRef.current).getCenter(new THREE.Vector3()).y;
+      const bounds = new THREE.Box3().setFromObject(rootRef.current);
+      const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+      const gridSize = Math.max(sphere.radius * 4, 1);
+      const helper = new THREE.GridHelper(gridSize, 20, 0x7b9d92, 0xcbd9d4);
+      helper.position.y = bounds.getCenter(new THREE.Vector3()).y;
       gridRef.current = helper;
       scene.add(helper);
     } else if (!showGrid && gridRef.current) {
@@ -390,7 +401,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
           <div className="spatial-viewport-label"><span className="spatial-live-dot" /> {status === "ready" ? "MODEL READY" : status === "loading" ? "LOADING MODEL" : "VIEWER ERROR"}</div>
           <div className="spatial-canvas" ref={hostRef} />
           {status === "loading" && <div className="spatial-state"><div className="spatial-spinner" /><strong>Preparing spatial model</strong><span>{progress === null ? "Loading geometry and materials…" : progress + "% loaded"}</span></div>}
-          {status === "error" && <div className="spatial-state spatial-error" role="alert"><strong>Unable to display this model</strong><span>{error}</span><button type="button" onClick={() => window.location.reload()}>Reload viewer</button></div>}
+          {status === "error" && <div className="spatial-state spatial-error" role="alert"><strong>Unable to display this model</strong><span>{error}</span><button type="button" onClick={() => setRetryCount((count) => count + 1)}>Retry model loading</button></div>}
           <div className="spatial-viewport-help"><Crosshair size={13} /> Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan <span>·</span> Keyboard: arrows / + / − / R</div>
           {status === "ready" && <div className="spatial-model-stats"><span>{meshCount} meshes</span><span>{Math.round(triangleCount).toLocaleString()} triangles</span></div>}
         </div>
