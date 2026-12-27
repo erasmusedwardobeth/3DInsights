@@ -5,7 +5,8 @@ import CourseFilters from "@/app/courses/components/CourseFilters";
 import CourseSearchBar from "@/app/courses/components/CourseSearchBar";
 import CourseList from "@/app/courses/components/CourseList";
 import { courses } from "@/app/data/db";
-import { Filter, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Box, Filter, SlidersHorizontal } from "lucide-react";
 
 type ActiveFilters = {
   [key: string]: string[];
@@ -69,6 +70,8 @@ export default function Page() {
             <h1 id="courses-title" className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Courses</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">Build understanding through guided lessons, practical explanations and visual learning material.</p>
           </div>
+
+          <Link href="/models" className="courses-spatial-bridge"><span><Box size={19} /></span><div><strong>Learn visually with 3D models</strong><p>Explore real structures in the interactive spatial viewer, then return to guided courses.</p></div><ArrowRight size={17} /></Link>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1"><CourseSearchBar onSearch={setQuery} /></div>
