@@ -163,25 +163,32 @@ export default function SpatialInspectionViewer({ model }: Props) {
       renderer.domElement.tabIndex = 0;
       renderer.domElement.setAttribute("aria-label", "Interactive 3D viewport. Use arrow keys to orbit, plus and minus to zoom, and R to frame the model.");
       onCanvasKeyDown = (event: KeyboardEvent) => {
-        if (!controls) return;
+        const activeControls = controls;
+        const activeCamera = cameraRef.current;
+        if (!activeControls || !activeCamera) return;
         const step = 0.09;
+        const offset = activeCamera.position.clone().sub(activeControls.target);
+        const spherical = new THREE.Spherical().setFromVector3(offset);
         let handled = true;
         switch (event.key) {
-          case "ArrowLeft": controls.rotateLeft(step); break;
-          case "ArrowRight": controls.rotateLeft(-step); break;
-          case "ArrowUp": controls.rotateUp(step); break;
-          case "ArrowDown": controls.rotateUp(-step); break;
+          case "ArrowLeft": spherical.theta += step; break;
+          case "ArrowRight": spherical.theta -= step; break;
+          case "ArrowUp": spherical.phi = Math.max(0.01, spherical.phi - step); break;
+          case "ArrowDown": spherical.phi = Math.min(Math.PI - 0.01, spherical.phi + step); break;
           case "+":
-          case "=": controls.dollyIn(1.15); break;
+          case "=": spherical.radius = Math.max(activeControls.minDistance, spherical.radius / 1.15); break;
           case "-":
-          case "_": controls.dollyOut(1.15); break;
+          case "_": spherical.radius = Math.min(activeControls.maxDistance, spherical.radius * 1.15); break;
           case "r":
           case "R": fitCamera(); break;
           default: handled = false;
         }
         if (handled) {
           event.preventDefault();
-          controls.update();
+          if (event.key !== "r" && event.key !== "R") {
+            activeCamera.position.copy(activeControls.target).add(new THREE.Vector3().setFromSpherical(spherical));
+          }
+          activeControls.update();
         }
       };
       renderer.domElement.addEventListener("keydown", onCanvasKeyDown);
