@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { Bookmark, BookmarkCheck, Box, Rotate3D, Search, SlidersHorizontal, X } from "lucide-react";
 import { getSpatialWorkspace, recordRecentSpatialAsset, toggleSavedSpatialAsset } from "@/app/lib/spatialWorkspace";
 
@@ -169,7 +170,7 @@ export default function Page() {
               <div className="models-viewer-card">
                 <div className="models-viewer-toolbar">
                   <div><span className="models-viewer-kicker">{selected.category.toUpperCase()} · {selected.subject.toUpperCase()}</span><h2>{selected.name}</h2></div>
-                  <div className="models-viewer-actions"><button type="button" onClick={toggleSaved} className="models-save-button" aria-pressed={savedUrls.includes(selected.url)}>{savedUrls.includes(selected.url) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}{savedUrls.includes(selected.url) ? "Saved" : "Save model"}</button><span className="models-live-label"><span /> 3D VIEW</span></div>
+                  <div className="models-viewer-actions"><button type="button" onClick={toggleSaved} className="models-save-button" aria-pressed={savedUrls.includes(selected.url)}>{savedUrls.includes(selected.url) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}{savedUrls.includes(selected.url) ? "Saved" : "Save model"}</button><Link href={"/assistant?model="+encodeURIComponent(selected.name)+"&subject="+encodeURIComponent(selected.subject)} className="models-save-button">Ask assistant</Link><span className="models-live-label"><span /> 3D VIEW</span></div>
                 </div>
                 <div className="models-viewer-stage" aria-label={`Interactive 3D inspection workspace for ${selected.name}`}>
                   <Viewer key={selected.url} model={{ url: selected.url, name: selected.name }} />
