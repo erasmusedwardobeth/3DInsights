@@ -11,7 +11,7 @@ type User={id:string;email?:string};
 export default function Navbar(){
  const pathname=usePathname(),router=useRouter();
  const [open,setOpen]=useState(false),[user,setUser]=useState<User|null>(null);
- useEffect(()=>{let active=true;fetch("/api/auth/session",{cache:"no-store"}).then(r=>r.json()).then(data=>{if(active&&data.user)setUser(data.user);}).catch(()=>{});return()=>{active=false};},[]);
+ useEffect(()=>{const controller=new AbortController();fetch("/api/auth/session",{cache:"no-store",signal:controller.signal}).then(r=>r.json()).then(data=>{if(data.user)setUser(data.user);}).catch(()=>{});return()=>controller.abort();},[]);
  useEffect(()=>{if(!open)return;const close=(event:KeyboardEvent)=>{if(event.key==="Escape")setOpen(false);};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[open]);
  useEffect(()=>setOpen(false),[pathname]);
  const isActive=(href:string)=>pathname===href||pathname.startsWith(href+"/");
