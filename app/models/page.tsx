@@ -43,9 +43,16 @@ export default function Page() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ModelCategory>("All");
   const [savedUrls, setSavedUrls] = useState<string[]>([]);
+  const [accountSynced, setAccountSynced] = useState(false);
 
   useEffect(() => {
     setSavedUrls(getSpatialWorkspace().saved.map((asset) => asset.url));
+    fetch("/api/auth/session", { cache: "no-store" }).then((response) => response.json()).then(async (session) => {
+      if (!session.user) return;
+      const response = await fetch("/api/workspace/models", { cache: "no-store" });
+      const data = await response.json();
+      if (response.ok) { setAccountSynced(true); setSavedUrls((data.models ?? []).filter((item: { saved_at?: string | null }) => item.saved_at).map((item: { model_url: string }) => item.model_url)); }
+    }).catch(() => undefined);
     const requestedModel = new URLSearchParams(window.location.search).get("model");
     if (requestedModel && models.some((model) => model.url === requestedModel)) setSelectedUrl(requestedModel);
   }, []);
@@ -63,13 +70,16 @@ export default function Page() {
   const selected = visibleModels.find((model) => model.url === selectedUrl) ?? visibleModels[0] ?? null;
 
   useEffect(() => {
-    if (selected) recordRecentSpatialAsset(selected);
-  }, [selected]);
+    if (!selected) return;
+    recordRecentSpatialAsset(selected);
+    if (accountSynced) void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, viewed: true }) });
+  }, [selected, accountSynced]);
 
   const toggleSaved = () => {
     if (!selected) return;
     const isSaved = toggleSavedSpatialAsset(selected);
     setSavedUrls((current) => isSaved ? [...current.filter((url) => url !== selected.url), selected.url] : current.filter((url) => url !== selected.url));
+    if (accountSynced) void fetch("/api/workspace/models", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: selected, saved: isSaved }) });
   };
 
   return (
