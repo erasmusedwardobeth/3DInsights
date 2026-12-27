@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseUser, getSupabaseConfig, supabaseAdminRequest } from "@/app/lib/supabase/server";
-import { requestSpatialAssistant, type SpatialAssistantContext, type SpatialAssistantMessage } from "@/app/lib/ai/spatialAssistant";
+import { isSpatialAssistantConfigured, requestSpatialAssistant, type SpatialAssistantContext, type SpatialAssistantMessage } from "@/app/lib/ai/spatialAssistant";
 
 export async function POST(request: NextRequest) {
   const user = await getSupabaseUser();
   if (!user) return NextResponse.json({ error: "Sign in to use the spatial assistant." }, { status: 401 });
   const config = getSupabaseConfig();
   if (!config?.serviceRoleKey) return NextResponse.json({ error: "AI usage controls are not configured. Contact the platform administrator." }, { status: 503 });
+  if (!isSpatialAssistantConfigured()) return NextResponse.json({ error: "The spatial AI provider is not configured on this deployment." }, { status: 503 });
   const body = await request.json().catch(() => null);
   if (!Array.isArray(body?.messages) || body.messages.length === 0 || body.messages.length > 16) {
     return NextResponse.json({ error: "Provide between 1 and 16 messages." }, { status: 400 });
