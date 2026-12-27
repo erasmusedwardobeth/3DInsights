@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Bookmark, Box, Clock3, Compass, GraduationCap, Trash2 } from "lucide-react";
+import { ArrowRight, Bookmark, Box, Clock3, Compass, GraduationCap, Trash2, FolderKanban, Activity, Bot } from "lucide-react";
 import { getSpatialWorkspace, removeSavedSpatialAsset, type SpatialAsset } from "@/app/lib/spatialWorkspace";
 
 export default function WorkspacePage() {
@@ -34,6 +34,9 @@ export default function WorkspacePage() {
       <div className="spatial-dashboard-shortcuts">
         <Link href="/models" className="spatial-shortcut-card"><span><Box size={19} /></span><div><strong>Explore 3D models</strong><p>Inspect structures in the spatial viewer.</p></div><ArrowRight size={16} /></Link>
         <Link href="/courses" className="spatial-shortcut-card"><span><GraduationCap size={20} /></span><div><strong>Continue learning</strong><p>Browse available guided courses.</p></div><ArrowRight size={16} /></Link>
+        <Link href="/projects" className="spatial-shortcut-card"><span><FolderKanban size={19} /></span><div><strong>Spatial projects</strong><p>Organise models, research notes and studies.</p></div><ArrowRight size={16} /></Link>
+        <Link href="/simulations" className="spatial-shortcut-card"><span><Activity size={19} /></span><div><strong>Simulation lab</strong><p>Run interactive physics experiments.</p></div><ArrowRight size={16} /></Link>
+        <Link href="/assistant" className="spatial-shortcut-card"><span><Bot size={19} /></span><div><strong>Spatial assistant</strong><p>Ask questions about structures and concepts.</p></div><ArrowRight size={16} /></Link>
       </div>
 
       <section className="spatial-dashboard-section" aria-labelledby="saved-models-heading">
