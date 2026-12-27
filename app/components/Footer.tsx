@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Box, Compass, Layers3 } from "lucide-react";
+import { ArrowUpRight, Box } from "lucide-react";
 import Logo from "./Logo";
 
 const footerGroups = [
@@ -57,7 +57,7 @@ export default function Footer() {
       </div>
 
       <div className="site-footer-bottom">
-        <span>© {new Date().getFullYear()} 3DInsights</span>
+        <span>© 2026 3DInsights</span>
         <span className="site-footer-principle">
           <Box size={14} aria-hidden="true" /> See it. Explore it. Understand it.
         </span>
