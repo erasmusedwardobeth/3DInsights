@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { Box, Rotate3D, Search, SlidersHorizontal, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Box, Rotate3D, Search, SlidersHorizontal, X } from "lucide-react";
+import { getSpatialWorkspace, recordRecentSpatialAsset, toggleSavedSpatialAsset } from "@/app/lib/spatialWorkspace";
 
 const Viewer = dynamic(
   () => import("@/app/models/components/SpatialInspectionViewer"),
@@ -41,6 +42,11 @@ export default function Page() {
   const [selectedUrl, setSelectedUrl] = useState(models[0].url);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<ModelCategory>("All");
+  const [savedUrls, setSavedUrls] = useState<string[]>([]);
+
+  useEffect(() => {
+    setSavedUrls(getSpatialWorkspace().saved.map((asset) => asset.url));
+  }, []);
 
   const visibleModels = useMemo(() => {
     const term = query.trim().toLocaleLowerCase();
@@ -53,6 +59,16 @@ export default function Page() {
   }, [category, query]);
 
   const selected = visibleModels.find((model) => model.url === selectedUrl) ?? visibleModels[0] ?? null;
+
+  useEffect(() => {
+    if (selected) recordRecentSpatialAsset(selected);
+  }, [selected]);
+
+  const toggleSaved = () => {
+    if (!selected) return;
+    const isSaved = toggleSavedSpatialAsset(selected);
+    setSavedUrls((current) => isSaved ? [...current.filter((url) => url !== selected.url), selected.url] : current.filter((url) => url !== selected.url));
+  };
 
   return (
     <main className="models-page">
@@ -141,7 +157,7 @@ export default function Page() {
               <div className="models-viewer-card">
                 <div className="models-viewer-toolbar">
                   <div><span className="models-viewer-kicker">{selected.category.toUpperCase()} · {selected.subject.toUpperCase()}</span><h2>{selected.name}</h2></div>
-                  <span className="models-live-label"><span /> 3D VIEW</span>
+                  <div className="models-viewer-actions"><button type="button" onClick={toggleSaved} className="models-save-button" aria-pressed={savedUrls.includes(selected.url)}>{savedUrls.includes(selected.url) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}{savedUrls.includes(selected.url) ? "Saved" : "Save model"}</button><span className="models-live-label"><span /> 3D VIEW</span></div>
                 </div>
                 <div className="models-viewer-stage" aria-label={`Interactive 3D inspection workspace for ${selected.name}`}>
                   <Viewer model={{ url: selected.url, name: selected.name }} />
