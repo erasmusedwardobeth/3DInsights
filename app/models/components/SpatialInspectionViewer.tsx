@@ -127,7 +127,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
     let resizeObserver: ResizeObserver | null = null;
     let controls: OrbitControls | null = null;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(dark ? 0x111b1a : 0xf1f6f4);
+    scene.background = new THREE.Color(0xf1f6f4);
     sceneRef.current = scene;
 
     try {
@@ -156,7 +156,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
       controls.dampingFactor = 0.075;
       controls.enablePan = true;
       controls.screenSpacePanning = true;
-      controls.autoRotate = autoRotate;
+      controls.autoRotate = false;
       controls.autoRotateSpeed = 1.1;
       controlsRef.current = controls;
 
@@ -219,8 +219,10 @@ export default function SpatialInspectionViewer({ model }: Props) {
         scene.remove(loadedRoot);
         disposeTree(loadedRoot);
       }
-      selectionRef.current?.geometry.dispose();
-      selectionRef.current?.material && (selectionRef.current.material as THREE.Material).dispose();
+      if (selectionRef.current) {
+        selectionRef.current.geometry.dispose();
+        (selectionRef.current.material as THREE.Material).dispose();
+      }
       gridRef.current?.geometry.dispose();
       (gridRef.current?.material as THREE.Material | undefined)?.dispose();
       renderer?.renderLists.dispose();
