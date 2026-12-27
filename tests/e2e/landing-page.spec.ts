@@ -26,7 +26,7 @@ test("landing page demonstrates spatial exploration and responsive navigation", 
   await expect(menuButton).toBeVisible();
   await menuButton.click();
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("link", { name: "Workspace" })).toBeVisible();
+  await expect(page.locator("#mobile-navigation").getByRole("link", { name: "Workspace" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
 
