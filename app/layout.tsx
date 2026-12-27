@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import SiteChrome from "./components/SiteChrome"
+import SiteChrome from "./components/SiteChrome";
 
-
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
-  title: "3DInsights",
-  description: "Ahmadu Bello University 3D Models Learning Management Sytsem",
+  title: {
+    default: "3DInsights — Spatial Knowledge Platform",
+    template: "%s | 3DInsights",
+  },
+  description:
+    "Explore interactive 3D models, connect visual structures to real concepts, and build deeper understanding through spatial learning.",
 };
 
 export default function RootLayout({
@@ -18,10 +25,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`w-full scroll-smooth ${inter.className}`}
-      >
-        <SiteChrome><main className="min-h-screen w-full">{children}</main></SiteChrome>
+      <body className={`${inter.className} ${inter.variable} min-h-screen w-full antialiased`}>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
