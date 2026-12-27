@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Box, Rotate3D, Search, SlidersHorizontal, X } from "lucide-react";
 
 const Viewer = dynamic(
-  () => import("@/app/courses/components/content/ThreeDModelViewer"),
+  () => import("@/app/models/components/SpatialInspectionViewer"),
   {
     ssr: false,
     loading: () => <div className="model-viewer-loading" role="status">Preparing the 3D viewer…</div>,
@@ -143,8 +143,8 @@ export default function Page() {
                   <div><span className="models-viewer-kicker">{selected.category.toUpperCase()} · {selected.subject.toUpperCase()}</span><h2>{selected.name}</h2></div>
                   <span className="models-live-label"><span /> 3D VIEW</span>
                 </div>
-                <div className="models-viewer-stage" aria-label={`Interactive 3D view of ${selected.name}`}>
-                  <Viewer model={{ url: selected.url }} />
+                <div className="models-viewer-stage" aria-label={`Interactive 3D inspection workspace for ${selected.name}`}>
+                  <Viewer model={{ url: selected.url, name: selected.name }} />
                 </div>
                 <div className="models-viewer-footer">
                   <span><Rotate3D size={15} aria-hidden="true" /> Interactive model</span>
