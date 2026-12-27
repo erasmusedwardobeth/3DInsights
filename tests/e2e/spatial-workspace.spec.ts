@@ -8,6 +8,13 @@ test("model inspection controls and local spatial workspace are usable", async (
   await expect(page.getByRole("button", { name: "Frame model" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Reset camera" })).toBeVisible();
 
+  const canvas = page.locator(".spatial-canvas canvas");
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute("tabindex", "0");
+  await canvas.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(canvas).toBeFocused();
+
   const gridButton = page.getByRole("button", { name: "Toggle reference grid" });
   await gridButton.click();
   await expect(gridButton).toHaveAttribute("aria-pressed", "true");
