@@ -36,7 +36,7 @@ Do not advertise routes or capabilities until they exist and have been verified.
 
 ## Navigation and footer rules
 
-- Keep top-level navigation limited to Explore, Learn, Workspace and About.
+- Expose the implemented pathways: Explore, Learn, Projects, Simulate, Assistant, Workspace and About. Keep account actions separate.
 - Keep authentication actions separate from product navigation.
 - Every visible link must resolve to an implemented route.
 - Do not use placeholder links for future pages.
@@ -62,19 +62,27 @@ Do not advertise routes or capabilities until they exist and have been verified.
 
 ## Current spatial workspace implementation
 
-The model library now uses a dedicated spatial inspection workspace with camera framing/reset adapted to viewport aspect ratio, orbit/pan/zoom, optional auto-rotation, scale-adaptive reference grid, wireframe display, viewport theme, scene hierarchy, object visibility, selection bounds and available object/geometry metadata. The original course lesson viewer remains separate and reusable.
+The model library uses a dedicated spatial inspection workspace with camera framing/reset adapted to viewport aspect ratio, orbit/pan/zoom, optional auto-rotation, scale-adaptive reference grid, wireframe display, viewport theme, scene hierarchy, object visibility, selection bounds and available object/geometry metadata. The original course lesson viewer remains separate and reusable.
 
-The personal dashboard now surfaces saved models and recent exploration. This first version uses browser-local storage only; it is not account-synced or collaborative. Course progress and instructor/student totals are not presented as real dashboard metrics.
+The dashboard surfaces saved models and recent exploration. When Supabase is configured, saved/recent model activity syncs to the authenticated account under Row Level Security; otherwise the browser-local mode remains available. Projects can attach a model to a title, description, notes and saved simulation parameters. Projects support JSON import/export and read-only snapshot URLs.
 
-The course catalogue links directly to spatial exploration. Individual lesson-to-model mappings remain future work until the course dataset contains verified relationships.
+The course catalogue links to related available spatial models. Seeded course/model relationships are documented in the Supabase schema. This first relationship layer is intentionally explicit and limited; it does not claim automatic semantic understanding of every lesson.
 
-A server-only provider-neutral spatial AI adapter is in place. A user-facing endpoint is deliberately withheld until authentication, per-user quotas, rate limiting, usage logging and privacy controls are implemented. See [SPATIAL_PLATFORM_ROADMAP.md](./SPATIAL_PLATFORM_ROADMAP.md) for scope and remaining work.
+The simulation lab currently implements a one-degree-of-freedom linear spring–mass–damper model using fourth-order Runge–Kutta integration. It exposes parameter controls, response plots, computed metrics, CSV export, shareable settings and project scenario storage. This is an educational solver, not a general-purpose or validated simulation engine for arbitrary uploaded models.
+
+The spatial assistant has a user-facing interface and authenticated server endpoint. It requires Supabase authentication, a service-role key for atomic daily quota accounting, and an OpenAI-compatible provider configuration. The server-side daily limit is 20 requests per user. The assistant is not enabled until those services are configured.
+
+Collaboration includes project roles, email-bound invitation links (manually delivered by the owner), invitation acceptance, and database-backed comments with periodic refresh. It is not live co-editing or presence. Read-only snapshot URLs are independent copies, not collaborative documents.
+
+## External service prerequisites
+
+Account authentication, account-synced projects/model activity, project invitations/comments and AI usage controls require a Supabase project and the schema in `supabase/schema.sql`. The provider key and model are configured separately in Vercel environment variables. No external credentials are committed to the repository. See [PLATFORM_SERVICES_SETUP.md](./PLATFORM_SERVICES_SETUP.md).
 
 ## Remaining product gaps
 
-- Account-backed workspace persistence and cross-device synchronization.
-- Authenticated, quota-controlled AI-assisted explanation and spatial exploration.
-- Scientific simulation and domain-specific validation.
-- Semantic engineering assembly constraints and validated physical dimensions.
-- Sharing, collaboration and community workflows.
-- Complete course authoring and publishing lifecycle.
+- Provision and configure the Supabase project, apply the SQL schema and add Vercel Preview environment variables before account-backed workflows can be exercised end to end.
+- Configure an email delivery provider for automated project invitations; current invite links are created for manual delivery.
+- Enable Supabase Realtime and implement presence/channel subscriptions for live collaboration; current discussion uses periodic refresh.
+- Expand simulation beyond the educational spring–mass–damper solver, with domain-specific numerical methods, validation and model coupling.
+- Build verified lesson-level 3D model associations and a complete course authoring/publishing lifecycle.
+- Add engineering assembly constraints and validated physical dimensions; raw mesh bounds and triangle counts are not scientific measurements.
