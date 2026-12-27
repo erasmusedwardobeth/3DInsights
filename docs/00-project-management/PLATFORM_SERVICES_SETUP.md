@@ -1,6 +1,6 @@
 # 3DInsights platform services setup
 
-The app code now includes Supabase email/password authentication endpoints, a relational schema for spatial projects and collaboration, and an atomic daily AI quota function. These services are deliberately fail-closed until credentials and schema are configured.
+The app code now includes Supabase email/password authentication endpoints (including confirmation callback and refresh), a relational schema for spatial projects, saved/recent model activity and collaboration, and an atomic daily AI quota function. These services are deliberately fail-closed until credentials and schema are configured.
 
 ## Required Vercel environment variables
 
@@ -25,7 +25,7 @@ No credentials are committed to Git. The Supabase project must be created and ow
 
 ## Collaboration semantics
 
-The relational schema supports owner/editor/commenter/viewer membership, invitations and project comments. A real invitation flow still needs an email delivery provider and authenticated invite acceptance. Do not represent a copied snapshot URL as live collaboration. Realtime editing/presence requires enabling Supabase Realtime for the relevant tables and adding the client channel subscription.
+The relational schema supports owner/editor/commenter/viewer membership, invitations and project comments. The app can create an email-bound invitation URL for an owner to send manually; the recipient must sign in with that exact email and accept within seven days. Automated email delivery still requires an email provider. Project comments are database-backed and refreshed by polling. Do not represent a copied snapshot URL as live collaboration. Realtime editing/presence requires enabling Supabase Realtime for the relevant tables and adding the client channel subscription.
 
 ## Local-first features
 
