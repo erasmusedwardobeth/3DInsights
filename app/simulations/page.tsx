@@ -35,6 +35,7 @@ function linePath(samples:Sample[], key:"x"|"v"|"energy", width:number, height:n
 
 export default function SimulationsPage() {
   const [settings,setSettings]=useState(defaults);
+  useEffect(()=>{const params=new URLSearchParams(window.location.search);setSettings(current=>{const next={...current};for(const key of Object.keys(current) as (keyof Settings)[]){const raw=params.get(key);if(raw!==null){const value=Number(raw);if(Number.isFinite(value))next[key]=Math.max(key==="mass"?0.1:key==="stiffness"?1:key==="duration"?1:key==="x0"?-1:key==="v0"?-5:0,Math.min(key==="mass"?20:key==="stiffness"?200:key==="duration"?30:key==="x0"?1:key==="v0"?5:20,value));}}return next;});},[]);
   const [metric,setMetric]=useState<"x"|"v"|"energy">("x");
   const [copied,setCopied]=useState(false);
   const [projects,setProjects]=useState<SpatialProject[]>([]);
