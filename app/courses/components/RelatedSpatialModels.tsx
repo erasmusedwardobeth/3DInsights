@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { ArrowUpRight, Box } from "lucide-react";
+
+const links=[
+ {title:"Mechanical systems",description:"Engines, vehicle assemblies and component structures.",models:[["V8 engine","/models/enginev8/scene.gltf"],["Heavy engine","/models/engine3/scene.gltf"],["Modern car","/models/car1/scene.gltf"]]},
+ {title:"Biology and anatomy",description:"Explore biological structures and human body systems.",models:[["DNA strand","/models/dna3.glb"],["Digestive system","/models/digestive1/scene.gltf"]]},
+ {title:"Chemistry and physics",description:"Inspect molecular and atomic representations.",models:[["Atom","/models/atom/scene.gltf"],["Molecules","/models/molecule1/scene.gltf"]]},
+];
+export default function RelatedSpatialModels(){return <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><div className="mb-4"><p className="text-[10px] font-extrabold uppercase tracking-[.15em] text-teal-700">SPATIAL REFERENCES</p><h2 className="mt-1 text-lg font-bold text-slate-950">Connect learning to 3D structures</h2><p className="mt-1 text-xs text-slate-500">Explore these available models alongside related course topics.</p></div><div className="grid gap-3 sm:grid-cols-3">{links.map(group=><article key={group.title} className="rounded-xl bg-slate-50 p-3"><div className="flex items-center gap-2 text-sm font-bold text-slate-800"><Box size={15} className="text-teal-700"/>{group.title}</div><p className="mt-1 text-xs leading-relaxed text-slate-500">{group.description}</p><div className="mt-3 flex flex-wrap gap-2">{group.models.map(([name,url])=><Link key={url} href={"/models?model="+encodeURIComponent(url)} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-teal-800 hover:border-teal-400">{name}<ArrowUpRight size={11}/></Link>)}</div></article>)}</div></section>}
