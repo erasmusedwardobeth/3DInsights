@@ -160,7 +160,7 @@ export default function Page() {
                   <div className="models-viewer-actions"><button type="button" onClick={toggleSaved} className="models-save-button" aria-pressed={savedUrls.includes(selected.url)}>{savedUrls.includes(selected.url) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}{savedUrls.includes(selected.url) ? "Saved" : "Save model"}</button><span className="models-live-label"><span /> 3D VIEW</span></div>
                 </div>
                 <div className="models-viewer-stage" aria-label={`Interactive 3D inspection workspace for ${selected.name}`}>
-                  <Viewer model={{ url: selected.url, name: selected.name }} />
+                  <Viewer key={selected.url} model={{ url: selected.url, name: selected.name }} />
                 </div>
                 <div className="models-viewer-footer">
                   <span><Rotate3D size={15} aria-hidden="true" /> Interactive model</span>
