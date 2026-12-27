@@ -3,6 +3,8 @@ import { getSupabaseUser, getSupabaseConfig, supabaseAdminRequest } from "@/app/
 import { isSpatialAssistantConfigured, requestSpatialAssistant, type SpatialAssistantContext, type SpatialAssistantMessage } from "@/app/lib/ai/spatialAssistant";
 
 export async function POST(request: NextRequest) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 64_000) return NextResponse.json({ error: "Request is too large." }, { status: 413 });
   const user = await getSupabaseUser();
   if (!user) return NextResponse.json({ error: "Sign in to use the spatial assistant." }, { status: 401 });
   const config = getSupabaseConfig();
