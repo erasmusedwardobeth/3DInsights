@@ -126,6 +126,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
     let controls: OrbitControls | null = null;
+    let onCanvasKeyDown: ((event: KeyboardEvent) => void) | null = null;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf1f6f4);
     sceneRef.current = scene;
@@ -156,9 +157,35 @@ export default function SpatialInspectionViewer({ model }: Props) {
       controls.dampingFactor = 0.075;
       controls.enablePan = true;
       controls.screenSpacePanning = true;
+      controls.screenSpacePanning = true;
       controls.autoRotate = false;
       controls.autoRotateSpeed = 1.1;
       controlsRef.current = controls;
+      renderer.domElement.tabIndex = 0;
+      renderer.domElement.setAttribute("aria-label", `Interactive 3D viewport for ${model.name || "selected model"}. Use arrow keys to orbit, plus and minus to zoom, and R to frame the model.`);
+      onCanvasKeyDown = (event: KeyboardEvent) => {
+        if (!controls) return;
+        const step = 0.09;
+        let handled = true;
+        switch (event.key) {
+          case "ArrowLeft": controls.rotateLeft(step); break;
+          case "ArrowRight": controls.rotateLeft(-step); break;
+          case "ArrowUp": controls.rotateUp(step); break;
+          case "ArrowDown": controls.rotateUp(-step); break;
+          case "+":
+          case "=": controls.dollyIn(1.15); break;
+          case "-":
+          case "_": controls.dollyOut(1.15); break;
+          case "r":
+          case "R": fitCamera(); break;
+          default: handled = false;
+        }
+        if (handled) {
+          event.preventDefault();
+          controls.update();
+        }
+      };
+      renderer.domElement.addEventListener("keydown", onCanvasKeyDown);
 
       const resize = () => {
         if (disposed || !renderer) return;
@@ -213,6 +240,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
     return () => {
       disposed = true;
       resizeObserver?.disconnect();
+      if (onCanvasKeyDown && renderer) renderer.domElement.removeEventListener("keydown", onCanvasKeyDown);
       controls?.dispose();
       renderer?.setAnimationLoop(null);
       if (loadedRoot) {
@@ -357,7 +385,7 @@ export default function SpatialInspectionViewer({ model }: Props) {
           <div className="spatial-canvas" ref={hostRef} />
           {status === "loading" && <div className="spatial-state"><div className="spatial-spinner" /><strong>Preparing spatial model</strong><span>{progress === null ? "Loading geometry and materials…" : progress + "% loaded"}</span></div>}
           {status === "error" && <div className="spatial-state spatial-error" role="alert"><strong>Unable to display this model</strong><span>{error}</span><button type="button" onClick={() => window.location.reload()}>Reload viewer</button></div>}
-          <div className="spatial-viewport-help"><Crosshair size={13} /> Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan</div>
+          <div className="spatial-viewport-help"><Crosshair size={13} /> Drag to orbit <span>·</span> Scroll to zoom <span>·</span> Right-drag to pan <span>·</span> Keyboard: arrows / + / − / R</div>
           {status === "ready" && <div className="spatial-model-stats"><span>{meshCount} meshes</span><span>{Math.round(triangleCount).toLocaleString()} triangles</span></div>}
         </div>
 
