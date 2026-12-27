@@ -93,8 +93,9 @@ drop trigger if exists spatial_project_owner_membership on public.spatial_projec
 create trigger spatial_project_owner_membership after insert on public.spatial_projects for each row execute function public.add_project_owner();
 
 -- Called only by the server with the service-role key after the user's session is verified.
+drop function if exists public.consume_ai_quota(uuid,integer);
 create or replace function public.consume_ai_quota(p_user_id uuid,p_daily_limit integer default 20)
-returns boolean language plpgsql security definer set search_path=public
+returns integer language plpgsql security definer set search_path=public
 as $$
 declare current_count integer;
 begin
@@ -103,10 +104,10 @@ begin
   returning request_count into current_count;
   if current_count > greatest(1,least(p_daily_limit,100)) then
     update public.ai_usage_daily set request_count=request_count-1 where user_id=p_user_id and usage_date=current_date;
-    return false;
+    return -1;
   end if;
-  return true;
-end $$;
+  return greatest(p_daily_limit-current_count,0);
+end $;
 revoke all on function public.consume_ai_quota(uuid,integer) from public,anon,authenticated;
 grant execute on function public.consume_ai_quota(uuid,integer) to service_role;
 
@@ -140,3 +141,8 @@ insert into public.course_model_links(course_id,model_url,relationship) values
  ('22','/models/digestive1/scene.gltf','visual reference for human anatomy'),
  ('24','/models/enginev8/scene.gltf','visual reference for engineering systems')
 on conflict(course_id,model_url) do nothing;
+
+-- Viewers can read but cannot post; commenters, editors and owners can discuss.
+drop policy if exists "members post comments" on public.spatial_project_comments;
+create policy "contributors post comments" on public.spatial_project_comments for insert
+  with check (author_id=auth.uid() and public.project_role(project_id) in ('owner','editor','commenter'));
