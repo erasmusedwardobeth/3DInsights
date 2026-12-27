@@ -60,11 +60,21 @@ Do not advertise routes or capabilities until they exist and have been verified.
 - The public header, footer, About page and global typography share the same design language.
 - The existing Three.js viewer is reused rather than replaced as part of the landing page work.
 
-## Known product gaps (not implied to be implemented)
+## Current spatial workspace implementation
 
-- Persistent personal spatial workspace and saved assets.
-- AI-assisted spatial creation and explanation.
+The model library now uses a dedicated spatial inspection workspace with camera framing/reset, orbit/pan/zoom, optional auto-rotation, reference grid, wireframe display, viewport theme, scene hierarchy, object visibility, selection bounds and available object/geometry metadata. The original course lesson viewer remains separate and reusable.
+
+The personal dashboard now surfaces saved models and recent exploration. This first version uses browser-local storage only; it is not account-synced or collaborative. Course progress and instructor/student totals are not presented as real dashboard metrics.
+
+The course catalogue links directly to spatial exploration. Individual lesson-to-model mappings remain future work until the course dataset contains verified relationships.
+
+A server-only provider-neutral spatial AI adapter is in place. A user-facing endpoint is deliberately withheld until authentication, per-user quotas, rate limiting, usage logging and privacy controls are implemented. See [SPATIAL_PLATFORM_ROADMAP.md](./SPATIAL_PLATFORM_ROADMAP.md) for scope and remaining work.
+
+## Remaining product gaps
+
+- Account-backed workspace persistence and cross-device synchronization.
+- Authenticated, quota-controlled AI-assisted explanation and spatial exploration.
 - Scientific simulation and domain-specific validation.
-- Model hierarchy inspection, part selection and assembly constraints.
+- Semantic engineering assembly constraints and validated physical dimensions.
 - Sharing, collaboration and community workflows.
 - Complete course authoring and publishing lifecycle.
