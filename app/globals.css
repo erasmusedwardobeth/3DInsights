@@ -523,3 +523,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .spatial-recent-item>a:hover{color:#087f70;background:#eff8f4}
 .spatial-dashboard-storage-note{margin:24px 0 0;padding:11px 13px;border:1px solid #e5ede8;border-radius:9px;color:#8a9990;background:#f8fbf9;font-size:9px;line-height:1.6}
 @media(max-width:767px){.spatial-dashboard{padding:8px 0 35px}.spatial-dashboard-header{align-items:flex-start;flex-direction:column;gap:15px}.spatial-dashboard-shortcuts,.spatial-dashboard-recent{grid-template-columns:1fr}.spatial-dashboard-asset{align-items:flex-start;flex-wrap:wrap}.spatial-asset-copy{flex-basis:calc(100% - 55px)}.spatial-asset-actions{width:100%;justify-content:flex-end}}
+
+
+.courses-spatial-bridge{display:flex;min-height:76px;align-items:center;gap:13px;padding:13px 15px;border:1px solid #dcebe4;border-radius:13px;color:#365047;background:linear-gradient(110deg,#f2faf6,#fff);transition:border-color .18s,transform .18s}
+.courses-spatial-bridge:hover{transform:translateY(-1px);border-color:#b8d9cc}
+.courses-spatial-bridge>span{display:grid;width:39px;height:39px;flex:0 0 auto;place-items:center;border:1px solid #dcece4;border-radius:10px;color:#087f70;background:#fff}
+.courses-spatial-bridge>div{min-width:0;flex:1}
+.courses-spatial-bridge strong{font-size:11px;font-weight:800}
+.courses-spatial-bridge p{margin:4px 0 0;color:#7a8b81;font-size:10px;line-height:1.55}
+.courses-spatial-bridge>svg{flex:0 0 auto;color:#80968a}
+@media(prefers-reduced-motion:reduce){.courses-spatial-bridge{transition:none}}
