@@ -13,7 +13,6 @@ import {
   Compass,
   Layers3,
   Move3D,
-  Play,
   Scan,
   Sparkles,
 } from "lucide-react";
