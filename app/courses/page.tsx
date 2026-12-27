@@ -7,6 +7,7 @@ import CourseList from "@/app/courses/components/CourseList";
 import { courses } from "@/app/data/db";
 import Link from "next/link";
 import { ArrowRight, Box, Filter, SlidersHorizontal } from "lucide-react";
+import RelatedSpatialModels from "@/app/courses/components/RelatedSpatialModels";
 
 type ActiveFilters = {
   [key: string]: string[];
@@ -72,6 +73,8 @@ export default function Page() {
           </div>
 
           <Link href="/models" className="courses-spatial-bridge"><span><Box size={19} /></span><div><strong>Learn visually with 3D models</strong><p>Explore real structures in the interactive spatial viewer, then return to guided courses.</p></div><ArrowRight size={17} /></Link>
+
+          <RelatedSpatialModels />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1"><CourseSearchBar onSearch={setQuery} /></div>
