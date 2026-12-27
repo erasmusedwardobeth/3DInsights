@@ -1,97 +1,12 @@
 "use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-const Sidebar = () => {
-  const pathname = usePathname(); // Get the current pathname
-
-  return (
-    <div className="h-screen w-64 shadow-2xl text-gray-700 flex flex-col fixed left-0 overflow-y-auto">
-      <div className="text-xl p-4 pt-6 px-6 font-semibold">
-       
-        <Link href="/dashboard">Dashboard</Link>
-      </div>
-
-      <nav className="flex-1">
-        <ul className="flex flex-col gap-3">
-          {/* <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard">Dashboard</Link>
-          </li> */}
-          <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard/profile"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard/profile">Profile</Link>
-          </li>
-          <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard/settings"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard/settings">Settings</Link>
-          </li>
-          <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard/courses"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard/courses">Courses</Link>
-          </li>
-          <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard/achievements"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard/achievements">Achievements</Link>
-          </li>
-          <li
-            className={`p-4 px-6 rounded ${
-              pathname === "/dashboard/courses/new-course"
-                ? "bg-lms-green text-white"
-                : "hover:bg-lms-green hover:opacity-80 hover:text-white"
-            }`}
-          >
-            <Link href="/dashboard/courses/new-course">Create Course</Link>
-          </li>
-        </ul>
-      </nav>
-      <style jsx>{`
-        /* Custom scrollbar styles */
-        .h-screen::-webkit-scrollbar {
-          width: 4px; /* Adjust the width */
-        }
-
-        .h-screen::-webkit-scrollbar-thumb {
-          background-color: #28a745; /* lms-green */
-          border-radius: 8px;
-        }
-
-        .h-screen::-webkit-scrollbar-thumb:hover {
-          background-color: #218838; /* Darker shade of lms-green */
-        }
-
-        .h-screen::-webkit-scrollbar-track {
-          background: #f1f1f1; /* Optional: track background color */
-        }
-      `}</style>
-    </div>
-  );
-};
-
-export default Sidebar;
+import {usePathname} from "next/navigation";
+import {useState} from "react";
+import {BookOpen,LayoutDashboard,Menu,Settings,UserRound,Trophy,X,LogOut} from "lucide-react";
+import Logo from "@/app/components/Logo";
+const links=[{href:"/dashboard",label:"Overview",icon:LayoutDashboard,exact:true},{href:"/dashboard/courses",label:"My courses",icon:BookOpen},{href:"/dashboard/achievements",label:"Achievements",icon:Trophy},{href:"/dashboard/profile",label:"Profile",icon:UserRound},{href:"/dashboard/settings",label:"Settings",icon:Settings}];
+export default function Sidebar(){
+ const path=usePathname();const[open,setOpen]=useState(false);
+ const nav=<nav className="dashboard-nav" aria-label="Dashboard navigation"><p className="dashboard-nav-label">WORKSPACE</p>{links.map(({href,label,icon:Icon,exact})=>{const active=exact?path===href:path===href||path.startsWith(href+"/");return <Link key={href} href={href} onClick={()=>setOpen(false)} className={`dashboard-nav-link${active?" is-active":""}`} aria-current={active?"page":undefined}><Icon size={18}/><span>{label}</span></Link>})}</nav>;
+ return <><div className="dashboard-mobile-bar md:hidden"><Link href="/dashboard" className="dashboard-mobile-brand"><Logo/></Link><button className="nav-menu-button" type="button" aria-label="Toggle dashboard menu" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button></div><aside className="dashboard-sidebar hidden md:flex"><Link href="/dashboard" className="dashboard-brand"><Logo/></Link>{nav}<div className="dashboard-sidebar-bottom"><Link href="/" className="dashboard-back-link"><LogOut size={17}/> Back to website</Link><div className="dashboard-sidebar-note"><span className="dashboard-status-dot"/> Your learning space</div></div></aside>{open&&<><button className="dashboard-drawer-backdrop md:hidden" aria-label="Close dashboard menu" onClick={()=>setOpen(false)}/><aside className="dashboard-mobile-drawer md:hidden"><Link href="/dashboard" className="dashboard-brand"><Logo/></Link>{nav}<Link href="/" className="dashboard-back-link"><LogOut size={17}/> Back to website</Link></aside></>}</>;
+}

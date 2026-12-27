@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import CourseCard from "@/app/courses/components/CourseCard";
 import LinkComponent from "./LinkComponent";
 import { courses } from "@/app/data/db"; // Import the courses data

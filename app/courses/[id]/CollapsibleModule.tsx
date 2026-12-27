@@ -1,6 +1,5 @@
 // CollapsibleModule.tsx
 import { useState } from "react";
-import Link from "next/link";
 import { Circle, CircleCheck, CircleChevronUp,CircleChevronDown } from "lucide-react";
 
 interface Module {

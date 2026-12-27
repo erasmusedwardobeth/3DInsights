@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "commercialRelease": "deny-noncommercial-and-unknown",
+    "unknownVideoProvenance": "blocked"
+  },
+  "models": [
+    {
+      "id": "atom",
+      "title": "Atom",
+      "author": {
+        "name": "LucasPresoto",
+        "url": "https://sketchfab.com/LucasPresoto"
+      },
+      "source": "https://sketchfab.com/3d-models/atom-8ea2315dc6ae40a4b7c1d2eb75305d2c",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Atom\" (https://sketchfab.com/3d-models/atom-8ea2315dc6ae40a4b7c1d2eb75305d2c) by LucasPresoto (https://sketchfab.com/LucasPresoto) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/atom/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -144.246219,
+          -171.342299,
+          -183.434806
+        ],
+        "max": [
+          128.044166,
+          239.040288,
+          219.833288
+        ],
+        "size": [
+          272.290385,
+          410.382587,
+          403.268094
+        ],
+        "center": [
+          -8.101027,
+          33.848994,
+          18.199241
+        ],
+        "positionAccessors": 1,
+        "meshInstances": 1,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "car1",
+      "title": "Sci - Fi Buggy",
+      "author": {
+        "name": "TiyaMakes",
+        "url": "https://sketchfab.com/tiyamakes"
+      },
+      "source": "https://sketchfab.com/3d-models/sci-fi-buggy-085bd97876a64eacbc041299ac945e9c",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Sci - Fi Buggy\" (https://sketchfab.com/3d-models/sci-fi-buggy-085bd97876a64eacbc041299ac945e9c) by TiyaMakes (https://sketchfab.com/tiyamakes) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/car1/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -8.515315,
+          -7.067932,
+          -23.625156
+        ],
+        "max": [
+          8.515316,
+          9.161377,
+          3.936181
+        ],
+        "size": [
+          17.030631,
+          16.229308,
+          27.561337
+        ],
+        "center": [
+          0,
+          1.046723,
+          -9.844487
+        ],
+        "positionAccessors": 42,
+        "meshInstances": 42,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "digestive1",
+      "title": "Sistem Pencernaan ismail smpn1baleendah",
+      "author": {
+        "name": "ismailfadlurrohman",
+        "url": "https://sketchfab.com/ismailfadlurrohman665"
+      },
+      "source": "https://sketchfab.com/3d-models/sistem-pencernaan-ismail-smpn1baleendah-940ecd6ac06347ef9cb645bf3e41200e",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Sistem Pencernaan ismail smpn1baleendah\" (https://sketchfab.com/3d-models/sistem-pencernaan-ismail-smpn1baleendah-940ecd6ac06347ef9cb645bf3e41200e) by ismailfadlurrohman (https://sketchfab.com/ismailfadlurrohman665) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/digestive1/scene.gltf",
+        "public/models/m3.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -0.861706,
+          -0.009506,
+          0.84356
+        ],
+        "max": [
+          0.7151,
+          2.90374,
+          1.659648
+        ],
+        "size": [
+          1.576807,
+          2.913246,
+          0.816088
+        ],
+        "center": [
+          -0.073303,
+          1.447117,
+          1.251604
+        ],
+        "positionAccessors": 1,
+        "meshInstances": 1,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "dna",
+      "title": "DNA",
+      "author": {
+        "name": "LucasPresoto",
+        "url": "https://sketchfab.com/LucasPresoto"
+      },
+      "source": "https://sketchfab.com/3d-models/dna-547d42f6c0184232a945051b6952a39e",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"DNA\" (https://sketchfab.com/3d-models/dna-547d42f6c0184232a945051b6952a39e) by LucasPresoto (https://sketchfab.com/LucasPresoto) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/dna/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -1937.780834,
+          757.570538,
+          -309.450221
+        ],
+        "max": [
+          1937.77941,
+          3042.428689,
+          309.450301
+        ],
+        "size": [
+          3875.560244,
+          2284.85815,
+          618.900522
+        ],
+        "center": [
+          -0.000712,
+          1899.999613,
+          0.00004
+        ],
+        "positionAccessors": 1,
+        "meshInstances": 1,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "dna2",
+      "title": "Dna",
+      "author": {
+        "name": "DFS studio",
+        "url": "https://sketchfab.com/DFS_studio"
+      },
+      "source": "https://sketchfab.com/3d-models/dna-9e7146afeb414e5893bfec6401831141",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Dna\" (https://sketchfab.com/3d-models/dna-9e7146afeb414e5893bfec6401831141) by DFS studio (https://sketchfab.com/DFS_studio) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/dna2/scene.gltf",
+        "public/models/dna.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -1.207,
+          -1.685786,
+          -1.25572
+        ],
+        "max": [
+          5.418697,
+          7.506012,
+          1.21496
+        ],
+        "size": [
+          6.625697,
+          9.191798,
+          2.47068
+        ],
+        "center": [
+          2.105849,
+          2.910113,
+          -0.02038
+        ],
+        "positionAccessors": 85,
+        "meshInstances": 85,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "dna3",
+      "title": "B-DNA ribbon (backbone) + sticks (bases)",
+      "author": {
+        "name": "gvsuchem",
+        "url": "https://sketchfab.com/gvsu-chem"
+      },
+      "source": "https://sketchfab.com/3d-models/b-dna-ribbon-backbone-sticks-bases-84919dbce27b46309e71e75ad9c64c90",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"B-DNA ribbon (backbone) + sticks (bases)\" (https://sketchfab.com/3d-models/b-dna-ribbon-backbone-sticks-bases-84919dbce27b46309e71e75ad9c64c90) by gvsuchem (https://sketchfab.com/gvsu-chem) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/dna3/scene.gltf",
+        "public/models/dna3.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -0.510889,
+          -1.244648,
+          -0.558801
+        ],
+        "max": [
+          0.498502,
+          1.167099,
+          0.538979
+        ],
+        "size": [
+          1.009391,
+          2.411747,
+          1.09778
+        ],
+        "center": [
+          -0.006194,
+          -0.038774,
+          -0.009911
+        ],
+        "positionAccessors": 12,
+        "meshInstances": 12,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "engine1",
+      "title": "3d Printable Radial Pneumatic Engine",
+      "author": {
+        "name": "Slava Z.",
+        "url": "https://sketchfab.com/slava"
+      },
+      "source": "https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"3d Printable Radial Pneumatic Engine\" (https://sketchfab.com/3d-models/3d-printable-radial-pneumatic-engine-3cbddbecd6c5462391e9936a3ccd7d32) by Slava Z. (https://sketchfab.com/slava) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/engine1/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -28.600006,
+          -22.240057,
+          -32.910523
+        ],
+        "max": [
+          35.429096,
+          28.780466,
+          32.910523
+        ],
+        "size": [
+          64.029102,
+          51.020523,
+          65.821047
+        ],
+        "center": [
+          3.414545,
+          3.270205,
+          0
+        ],
+        "positionAccessors": 60,
+        "meshInstances": 60,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "engine3",
+      "title": "Blown 454 cid V8",
+      "author": {
+        "name": "Jorma Rysky",
+        "url": "https://sketchfab.com/Rysky"
+      },
+      "source": "https://sketchfab.com/3d-models/blown-454-cid-v8-b7a63eeaa12d4c1d93324a4c09fc79c7",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Blown 454 cid V8\" (https://sketchfab.com/3d-models/blown-454-cid-v8-b7a63eeaa12d4c1d93324a4c09fc79c7) by Jorma Rysky (https://sketchfab.com/Rysky) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/engine3/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -1.769621,
+          0.457841,
+          -0.507003
+        ],
+        "max": [
+          2.619898,
+          1.840718,
+          0.510001
+        ],
+        "size": [
+          4.38952,
+          1.382877,
+          1.017004
+        ],
+        "center": [
+          0.425139,
+          1.14928,
+          0.001499
+        ],
+        "positionAccessors": 54,
+        "meshInstances": 54,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "enginev8",
+      "title": "V8 Engine",
+      "author": {
+        "name": "little.bucket",
+        "url": "https://sketchfab.com/little.bucket"
+      },
+      "source": "https://sketchfab.com/3d-models/v8-engine-90c115119767433fbf6f33dda1302893",
+      "license": {
+        "id": "CC-BY-NC-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "commercialUse": false,
+      "shareAlike": false,
+      "attribution": "This work is based on \"V8 Engine\" (https://sketchfab.com/3d-models/v8-engine-90c115119767433fbf6f33dda1302893) by little.bucket (https://sketchfab.com/little.bucket) licensed under CC-BY-NC-4.0 (https://creativecommons.org/licenses/by-nc/4.0/).",
+      "files": [
+        "public/models/enginev8/scene.gltf"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -0.239793,
+          -0.16532,
+          -0.24229
+        ],
+        "max": [
+          0.239793,
+          0.195859,
+          0.245865
+        ],
+        "size": [
+          0.479587,
+          0.361178,
+          0.488155
+        ],
+        "center": [
+          0,
+          0.015269,
+          0.001787
+        ],
+        "positionAccessors": 128,
+        "meshInstances": 128,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "m1",
+      "title": "Maquette fleur de vignes",
+      "author": {
+        "name": "Tavernier Amaury",
+        "url": "https://sketchfab.com/svtavernier"
+      },
+      "source": "https://sketchfab.com/3d-models/maquette-fleur-de-vignes-3307683570e74d11983fd2aaf5e244cd",
+      "license": {
+        "id": "CC-BY-NC-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "commercialUse": false,
+      "shareAlike": true,
+      "attribution": "This work is based on \"Maquette fleur de vignes\" (https://sketchfab.com/3d-models/maquette-fleur-de-vignes-3307683570e74d11983fd2aaf5e244cd) by Tavernier Amaury (https://sketchfab.com/svtavernier) licensed under CC-BY-NC-SA-4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+      "files": [
+        "public/models/m1/scene.gltf",
+        "public/models/m2.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -0.05719,
+          0.0443,
+          -0.12561
+        ],
+        "max": [
+          0.11244,
+          0.38089,
+          0.06765
+        ],
+        "size": [
+          0.16963,
+          0.33659,
+          0.19326
+        ],
+        "center": [
+          0.027625,
+          0.212595,
+          -0.02898
+        ],
+        "positionAccessors": 2,
+        "meshInstances": 2,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "molecule1",
+      "title": "Cortisol Hormone Molecule",
+      "author": {
+        "name": "S.Duce",
+        "url": "https://sketchfab.com/sduce"
+      },
+      "source": "https://sketchfab.com/3d-models/cortisol-hormone-molecule-0c5b17a0d8334b1b8ae8230cca143cbb",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Cortisol Hormone Molecule\" (https://sketchfab.com/3d-models/cortisol-hormone-molecule-0c5b17a0d8334b1b8ae8230cca143cbb) by S.Duce (https://sketchfab.com/sduce) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/molecule1/scene.gltf",
+        "public/models/molecule6.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -6.909504,
+          -3.4365,
+          -2.936408
+        ],
+        "max": [
+          7.275386,
+          3.2231,
+          3.11673
+        ],
+        "size": [
+          14.184889,
+          6.6596,
+          6.053138
+        ],
+        "center": [
+          0.182941,
+          -0.1067,
+          0.090161
+        ],
+        "positionAccessors": 15,
+        "meshInstances": 15,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "molecule2",
+      "title": "Modèle cœur",
+      "author": {
+        "name": "Tavernier Amaury",
+        "url": "https://sketchfab.com/svtavernier"
+      },
+      "source": "https://sketchfab.com/3d-models/modele-cur-a10478aec11d46bdabeb63b0c602b955",
+      "license": {
+        "id": "CC-BY-NC-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "commercialUse": false,
+      "shareAlike": true,
+      "attribution": "This work is based on \"Modèle cœur\" (https://sketchfab.com/3d-models/modele-cur-a10478aec11d46bdabeb63b0c602b955) by Tavernier Amaury (https://sketchfab.com/svtavernier) licensed under CC-BY-NC-SA-4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+      "files": [
+        "public/models/molecule2/scene.gltf",
+        "public/models/molecule4.glb"
+      ],
+      "provenanceStatus": "verified-license-file",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -0.0904,
+          0.09012,
+          0.00171
+        ],
+        "max": [
+          0.07891,
+          0.33281,
+          0.14399
+        ],
+        "size": [
+          0.16931,
+          0.24269,
+          0.14228
+        ],
+        "center": [
+          -0.005745,
+          0.211465,
+          0.07285
+        ],
+        "positionAccessors": 2,
+        "meshInstances": 2,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    },
+    {
+      "id": "molecule5",
+      "title": "Stylized simply visualization of DNA",
+      "author": {
+        "name": "Leon_dp",
+        "url": "https://sketchfab.com/leondp"
+      },
+      "source": "https://sketchfab.com/3d-models/stylized-simply-visualization-of-dna-51f5ab2ffc364f60be00289eb6909535",
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "commercialUse": true,
+      "shareAlike": false,
+      "attribution": "This work is based on \"Stylized simply visualization of DNA\" (https://sketchfab.com/3d-models/stylized-simply-visualization-of-dna-51f5ab2ffc364f60be00289eb6909535) by Leon_dp (https://sketchfab.com/leondp) licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "files": [
+        "public/models/molecule5.glb"
+      ],
+      "provenanceStatus": "verified-embedded-metadata",
+      "physicalMetadata": {
+        "dimensions": null,
+        "units": null,
+        "coordinateFrame": null,
+        "status": "not-verified"
+      },
+      "geometryBounds": {
+        "min": [
+          -1250.829765,
+          -499.546372,
+          -1869.238324
+        ],
+        "max": [
+          1293.108641,
+          1309.394893,
+          2147.22056
+        ],
+        "size": [
+          2543.938405,
+          1808.941265,
+          4016.458885
+        ],
+        "center": [
+          21.139438,
+          404.92426,
+          138.991117
+        ],
+        "positionAccessors": 1,
+        "meshInstances": 1,
+        "coordinateSpace": "active-scene world coordinates after node transforms",
+        "unit": "glTF scene units (metre convention; physical scale unverified)",
+        "method": "POSITION accessor min/max transformed through the active scene node hierarchy",
+        "status": "computed; physical scale not independently verified"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "id": "lmsv1",
+      "path": "public/videos/lmsv1.mp4",
+      "sizeBytes": 249048,
+      "durationSeconds": 1.813,
+      "width": 1280,
+      "height": 1280,
+      "codec": "H.264",
+      "encoder": "Lavf58.20.100 / x264 core 157",
+      "applicationReferences": [
+        "app/data/courseData.ts"
+      ],
+      "source": null,
+      "author": null,
+      "license": null,
+      "commercialUse": null,
+      "provenanceStatus": "unknown"
+    },
+    {
+      "id": "lmsv2",
+      "path": "public/videos/lmsv2.mp4",
+      "sizeBytes": 245778,
+      "durationSeconds": 1.813,
+      "width": 1280,
+      "height": 1280,
+      "codec": "H.264",
+      "encoder": "Lavf58.20.100 / x264 core 157",
+      "applicationReferences": [],
+      "source": null,
+      "author": null,
+      "license": null,
+      "commercialUse": null,
+      "provenanceStatus": "unknown"
+    },
+    {
+      "id": "lmsv3",
+      "path": "public/videos/lmsv3.mp4",
+      "sizeBytes": 255923,
+      "durationSeconds": 1.813,
+      "width": 1280,
+      "height": 1280,
+      "codec": "H.264",
+      "encoder": "Lavf58.20.100 / x264 core 157",
+      "applicationReferences": [],
+      "source": null,
+      "author": null,
+      "license": null,
+      "commercialUse": null,
+      "provenanceStatus": "unknown"
+    },
+    {
+      "id": "lmsv4",
+      "path": "public/videos/lmsv4.mp4",
+      "sizeBytes": 266598,
+      "durationSeconds": 1.813,
+      "width": 1280,
+      "height": 1280,
+      "codec": "H.264",
+      "encoder": "Lavf58.20.100 / x264 core 157",
+      "applicationReferences": [],
+      "source": null,
+      "author": null,
+      "license": null,
+      "commercialUse": null,
+      "provenanceStatus": "unknown"
+    }
+  ]
+}

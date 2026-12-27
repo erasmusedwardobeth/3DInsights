@@ -25,7 +25,7 @@ export default function Page() {
           case "text":
             return (
               <TextContent
-                key={index}
+                key={`${item.type}-${item.title}`}
                 title={item.title}
                 body={item.body || ""}
               />
@@ -33,7 +33,7 @@ export default function Page() {
           case "image":
             return (
               <ImageContent
-                key={index}
+                key={`${item.type}-${item.title}`}
                 url={item.url || ""}
                 title={item.title}
                 caption={item.caption}
@@ -55,10 +55,10 @@ export default function Page() {
                 title={item.title}
               />
             );
-          case "3dmodel":
-            // Provide default values for the model prop
+          case "3dmodel": {
             const model = item.model ?? { url: "", type: "" };
-            return <ThreeDModelViewer key={index} model={model} />;
+            return <ThreeDModelViewer key={`${item.type}-${item.title}`} model={model} />;
+          }
           default:
             return null;
         }
