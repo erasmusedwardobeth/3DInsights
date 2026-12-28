@@ -33,15 +33,15 @@
 
 **Consequences:** The viewer remains reusable. Future assembly, scientific and XR capabilities must build on explicit scene/geometry interfaces rather than embed domain logic in the component.
 
-## ADR-004 — Treat browser-local course drafts as a bounded first increment
+## ADR-004 — Keep course drafts browser-local for the internal evaluation phase
 
-**Status:** Accepted provisionally; owner decision required before multi-user release.
+**Status:** Accepted for the current internal evaluation; server-side persistence is a prerequisite for multi-user course publishing.
 
-**Context:** The course builder supports rich-text editing and local IndexedDB persistence, but the current implementation has no server-side course API or course tables.
+**Context:** The course builder supports rich-text editing, block ordering, preview and IndexedDB save/restore. The current implementation has no server-side course API or course tables. The current deployment is an internal evaluation, not a public course-publishing release.
 
-**Decision:** Retain local draft save/restore for the current internal iteration and disclose that drafts are browser-local. Do not claim cross-device sync, publishing or collaboration until a server-side course model is designed and implemented.
+**Decision:** Retain local draft save/restore for the current internal evaluation and disclose that drafts are browser-local. Do not add server-side course persistence to this phase. Before enabling multi-user course authoring, publishing, cross-device sync or external users, design and implement a server-side course model, API, authorization/RLS policies and migration tests.
 
-**Consequences:** Browser persistence tests are required. The owner must explicitly decide whether server-side persistence/authentication is a release requirement.
+**Consequences:** Browser persistence tests remain required. Local drafts are not shared or synchronized. This decision does not weaken Supabase authentication/RLS requirements for the existing account-backed spatial projects and collaboration features.
 
 ## ADR-005 — Keep scientific correctness separate from visual plausibility
 
