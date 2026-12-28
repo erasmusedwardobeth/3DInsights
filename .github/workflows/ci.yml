@@ -3,12 +3,13 @@ name: CI
 on:
   pull_request:
     branches:
-      - ai-work
+      - dev
       - main
   push:
     branches:
-      - ai-work
-      - ai-work-ui-ux-redesign
+      - dev
+      - chatgpt
+      - claude
       - main
 
 permissions:
