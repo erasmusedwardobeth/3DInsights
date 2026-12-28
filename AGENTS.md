@@ -18,7 +18,8 @@ The repository has five permanent branches:
 - Never commit, push, merge, rebase, reset, cherry-pick, amend, force-push, change settings, or otherwise alter `main` without the owner's explicit authorization for that action.
 - A request to implement, fix, test, reconcile, integrate, or deploy does **not** authorize a change to `main`.
 - The default is that `main` remains untouched.
-- Only the owner can authorize a production release. Obtain approval before opening or merging a release PR if that action would advance production.
+- A release to `main` requires explicit approval from all three: Erasmus (repository owner), ChatGPT, and Claude. Each approval must be recorded on the specific release PR (as an approving review or an unambiguous approval comment from that party). No one approval substitutes for another.
+- Do not merge a release PR until all three approvals are present on that PR and CI is green. If any approval is missing, ambiguous, or withdrawn, stop.
 
 ### `final-year-project` — immutable forever
 - This branch is a permanent archive, not a development branch.
@@ -82,7 +83,7 @@ The repository has five permanent branches:
 
 - User testing and integration happen on `dev`.
 - Production remains on `main`.
-- No production release, production deployment, production configuration change, or merge to `main` without explicit owner approval.
+- No production release, production deployment, production configuration change, or merge to `main` without explicit, separately recorded approvals from Erasmus (repository owner), ChatGPT, and Claude on the specific release PR. All three approvals are mandatory; CI must also pass.
 - The `final-year-project` archive is never part of release or development workflows.
 
 ## 7. Pre-flight checklist
@@ -90,7 +91,7 @@ The repository has five permanent branches:
 Before any repository mutation, verify:
 - [ ] Target branch is identified.
 - [ ] Target is not `final-year-project`.
-- [ ] If target is `main`, explicit authorization for this exact action exists.
+- [ ] If target is `main`, explicit approvals from Erasmus, ChatGPT, and Claude are all recorded on the specific release PR, and CI is green.
 - [ ] Commit is on the correct agent-owned branch.
 - [ ] Changes do not overwrite newer work from the other agent.
 - [ ] Tests and documentation are updated.
