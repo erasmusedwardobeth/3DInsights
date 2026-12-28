@@ -123,3 +123,49 @@ Vercel is configured to build `main` and `dev`; working branches are excluded fr
 ## 10. Architecture verification
 
 The required verification pipeline is defined in `TEST_AND_RELEASE_PLAN.md`. Current route/browser and production runtime status remains tracked in issues #4 and #44. GitHub ruleset enforcement remains tracked in issue #13.
+
+
+## 11. Data-flow diagrams
+
+### Authenticated project read
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant N as Next.js route handler
+  participant A as Supabase Auth
+  participant P as Supabase PostgREST / Postgres
+  B->>N: GET /api/projects/{id} + session cookie
+  N->>A: Verify access token / user session
+  A-->>N: Authenticated user identity
+  N->>P: SELECT project using user JWT
+  P->>P: Evaluate row-level security policies
+  P-->>N: Authorized row or no visible row
+  N-->>B: Project JSON or 404/401
+```
+
+### Spatial assistant request
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant N as Next.js AI route
+  participant A as Supabase Auth
+  participant Q as Quota RPC
+  participant M as AI provider
+  B->>N: POST messages + bounded context
+  N->>N: Enforce body size and message count
+  N->>A: Verify user session
+  A-->>N: User identity
+  N->>Q: Consume daily quota using server-only service role
+  Q-->>N: Remaining quota or limit reached
+  alt quota available and provider configured
+    N->>M: Server-side chat-completions request
+    M-->>N: Assistant response
+    N-->>B: Answer + remaining quota
+  else quota/configuration/provider failure
+    N-->>B: 429 / 503 / 502 error response
+  end
+```
+
+These diagrams describe the intended current route flow. They do not imply that Supabase schema, provider credentials or every account-backed workflow has already been exercised in the deployed environment.
