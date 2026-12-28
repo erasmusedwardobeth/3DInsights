@@ -1,99 +1,75 @@
 # Development Workflow
 
-## 1. Branch strategy
+## 1. Permanent branches and ownership
 
-- `main`: production branch. Vercel production deployments are sourced from this branch. No direct commits and no routine development here.
-- `final-year-project`: preserved reference snapshot of the original final-year project. Do not develop on or rewrite this branch.
-- `ai-work`: integration branch for approved development work. Feature/task pull requests target this branch first.
-- `feature/*`, `fix/*`, `refactor/*`, `docs/*`, `test/*`, `chore/*`: short-lived task branches created from the latest `ai-work`.
+The repository has exactly five permanent branches:
 
-The existing legacy `dev` branch remains untouched until its divergence is reviewed.
+| Branch | Purpose | Owner / policy |
+|---|---|---|
+| `main` | Production release | Protected; no direct commits or routine development |
+| `dev` | Shared integration and user-testing branch | Completed agent work is merged here through reviewed PRs |
+| `chatgpt` | ChatGPT's working branch | ChatGPT commits only here |
+| `claude` | Claude's working branch | Claude commits only here |
+| `final-year-project` | Preserved historical project snapshot | Immutable; never develop, merge, or rebase here |
 
-## 2. Issue → branch → commits → pull request
+ChatGPT and Claude must not commit to each other's branches. Neither agent may commit directly to `dev` or `main`.
 
-Every unit of work must have a GitHub Issue before implementation.
+Temporary task branches are allowed when a change genuinely needs isolation. Create them from the owning agent's latest branch, merge them back into that owning branch through a PR, and delete them immediately after the merge. Do not leave merged task branches behind. Do not create permanent branches beyond the five listed above.
 
-1. Create an issue with a clear problem statement, scope, acceptance criteria, test plan, dependencies and risks.
-2. Label and prioritize it. Split work that cannot be reviewed as one coherent change.
-3. Create one branch from the latest `ai-work`, named with the issue number, for example:
-   - `feature/12-model-selection`
-   - `fix/18-viewer-cleanup`
-   - `docs/21-xr-architecture`
-   - `chore/24-nextjs-upgrade`
-4. Make small, focused commits. Each commit should represent one logical change and leave the branch in a coherent state.
-5. Use Conventional Commits:
-   - `feat(viewer): add model selection`
-   - `fix(viewer): dispose renderer resources`
-   - `docs(architecture): record XR runtime decision`
-   - `test(viewer): cover loader errors`
-   - `chore(deps): upgrade Next.js`
-6. Push the task branch and open a pull request targeting `ai-work`. Link the issue using `Closes #<issue-number>` when the PR is intended to complete it.
-7. The PR must explain why, what changed, how it was tested, known limitations, screenshots/video for UI changes, and any migration or deployment impact.
-8. Review the diff, resolve comments, and ensure required checks pass. Do not merge a PR with failing or skipped required checks unless an explicit, documented exception is approved.
-9. Merge the approved PR into `ai-work`; delete the short-lived branch after merge.
+## 2. Issue → implementation → review
 
-A task may require multiple commits. The rule is one task branch and one reviewable PR per independently deliverable task—not necessarily exactly one commit per task.
+1. Create or identify a GitHub issue with scope, acceptance criteria, verification steps, dependencies and risks.
+2. Implement on the responsible agent's own permanent branch (`chatgpt` or `claude`). Use a temporary branch only when necessary.
+3. Use focused commits and Conventional Commit messages.
+4. Update affected documentation, tests, configuration and project references in the same change.
+5. Open a PR from the owning branch into `dev`. Include the issue link, problem, implementation, test commands/results, limitations and deployment impact.
+6. Resolve review comments and require the CI check to pass. Do not merge stale snapshots or conflict-heavy branches just to close a PR.
+7. Merge completed work into `dev`; delete any temporary branch after its merge.
+8. The user validates the integrated `dev` deployment. Defects return to the responsible agent's branch and follow the same PR process.
+
+An issue is closed only after its acceptance criteria are implemented and verified. If work is superseded or intentionally deferred, record that decision and close it with the appropriate reason rather than claiming implementation.
 
 ## 3. Integration and production release
 
-- Integrate completed task PRs into `ai-work`.
-- Verify the integrated application on a Vercel Preview Deployment and run the release test suite.
-- When a coherent release is ready, open a separate release PR from `ai-work` into `main`.
-- The repository owner must explicitly approve the release PR before it is merged.
-- Vercel production deployment should occur only from the approved `main` branch. Do not manually deploy an unapproved feature branch to production.
-- Keep Vercel Preview Deployments enabled for task and integration PRs where the Vercel Git integration supports them.
+- `dev` is the integration branch and the user-testing target.
+- ChatGPT and Claude work independently on `chatgpt` and `claude`, then submit PRs into `dev`.
+- Release candidates are prepared from `dev`.
+- Production changes require a separate PR from `dev` into `main`.
+- The repository owner must explicitly approve and authorize the production merge.
+- Never merge directly into `main`, force-push protected branches, or deploy an unapproved release.
 
 ## 4. Definition of Done
 
-A task is Done only when all applicable conditions are met:
+A work item is complete only when applicable acceptance criteria are satisfied, implementation and documentation are synchronized, relevant tests exist, and lint/typecheck/build plus relevant browser tests pass. Record exact commands and outcomes. Mark checks NOT RUN or BLOCKED when evidence is unavailable; never report them as passing.
 
-- Acceptance criteria in the issue are satisfied.
-- Implementation follows the agreed architecture and coding standards.
-- Relevant automated tests are added or updated.
-- Lint, type checks, and production build pass.
-- No known critical regression is introduced.
-- Documentation, configuration and migration notes are updated where needed.
-- PR review comments are resolved.
-- Vercel Preview Deployment is checked for user-facing changes.
-- The PR is merged into `ai-work` and the issue is closed.
-
-For work that cannot yet be executed in a local/CI environment, mark verification as BLOCKED or NOT RUN. Never report it as passing.
+For user-facing changes, verify the `dev` Vercel deployment. Close the linked issue only after the merged implementation has been verified or the issue has been explicitly classified as superseded/not planned.
 
 ## 5. CI quality gates
 
-Set up GitHub Actions to run on pull requests and pushes to `ai-work` and `main`. Start with:
+GitHub Actions runs for:
+- Pull requests targeting `dev` or `main`.
+- Pushes to `dev`, `chatgpt`, `claude` or `main`.
 
-- dependency installation using the lockfile (`npm ci`);
-- lint;
-- TypeScript validation;
-- production build;
-- automated tests as the test suite is introduced.
+The required job is named `Lint, typecheck and build` and runs locked dependency installation, asset-manifest validation, ESLint, TypeScript validation, production build and Playwright browser tests.
 
-Use the repository's actual package scripts and supported Node.js version. Do not invent a passing test result. Configure branch rules so required checks must pass before merging.
+`final-year-project` is deliberately excluded from routine CI and development automation.
 
-## 6. Pull request template
+## 6. Pull request requirements
 
-Every PR should include:
+Every PR must include:
+- Linked issue and acceptance criteria.
+- Problem / motivation and scope.
+- Implementation notes and affected files.
+- How to test, with exact commands and actual outcomes.
+- Screenshots or recordings for UI changes.
+- Risks, limitations, migration and deployment impact.
+- Documentation and test updates.
+- Confirmation that no secrets or generated artifacts were committed.
 
-- **Linked issue**
-- **Problem / motivation**
-- **Scope of changes**
-- **Implementation notes**
-- **How to test**
-- **Test results** (include command and outcome)
-- **Screenshots / recording** (for UI or visual changes)
-- **Risks / limitations**
-- **Documentation / migration impact**
-- **Checklist**: acceptance criteria met; tests updated; lint/type/build checked; docs updated; no secrets or generated artifacts committed.
+## 7. Safety and change control
 
-## 7. Task and commit sizing
-
-Prefer small PRs that reviewers can understand without reconstructing a large feature. Avoid mixing dependency upgrades, refactors, feature work and formatting in one PR. Keep commits descriptive and logically grouped; do not create meaningless commits merely to satisfy a commit count. Squash merge is acceptable when the PR's individual commits are only implementation steps; retain separate commits when they communicate useful reviewable history.
-
-## 8. Production safety
-
-- Never commit secrets, API keys, private environment files, or production data.
-- Never change production Vercel settings or environment variables as part of an unrelated task.
-- Database migrations and destructive data changes require explicit review and a rollback plan.
-- Do not merge to `main`, trigger a production deployment, or change production configuration without the repository owner's approval.
-- Record architectural decisions as ADRs when a decision has lasting impact.
+- Never commit credentials, access tokens, private keys, environment files or production data.
+- Database migrations and destructive data changes require a reviewable migration and rollback plan.
+- Do not change production settings, merge to `main`, or trigger a production release without owner authorization.
+- Record lasting architecture decisions as ADRs.
+- Repository documentation and handoff notes are the shared source of truth across ChatGPT and Claude; neither agent can assume access to the other's private conversation.

@@ -25,11 +25,15 @@
 10. No merge to `main` or production deployment without explicit owner approval.
 
 ## Git workflow
-- `main`: approved release/deployment branch.
-- `final-year-project`: preserved snapshot of the original final-year project at kickoff.
-- `ai-work`: working branch for approved development tasks.
-- `dev`: legacy divergent branch; retain until its unique history is assessed.
-- Changes flow through issues and pull requests. No direct push to `main`.
+
+The five permanent branches are:
+- `main`: production release branch; protected and never used for direct development.
+- `dev`: shared integration and user-testing branch.
+- `chatgpt`: ChatGPT's exclusive working branch.
+- `claude`: Claude's exclusive working branch.
+- `final-year-project`: immutable historical snapshot; never modify or merge into it.
+
+ChatGPT and Claude commit only to their own branches and submit pull requests into `dev`. Temporary task branches are allowed when necessary, must be merged back through a PR, and must be deleted after merge. Production releases require a separate `dev` to `main` PR and explicit owner approval.
 
 ## Definition of done
 A work item is complete only when its scope and acceptance criteria are met, code/documentation is committed, relevant tests or verification evidence are recorded, risks are noted, and the linked PR is reviewed. A release is approved only after the repository owner explicitly approves and merges it.

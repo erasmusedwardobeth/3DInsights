@@ -385,3 +385,52 @@ The dependency remediation work on `chore/dependency-security-cleanup` has been 
 - Asset validation, zero-warning ESLint, TypeScript validation and the production build pass.
 
 React/React DOM 19.3.1 and React 19 typings are installed. ESLint 10 is deferred: the current eslint-config-next plugin chain declares peer ranges only through ESLint 9, so ESLint 9.39.5 is temporarily retained without peer override warnings. The course editor is browser-only to avoid Quill SSR access to `document`; the course builder uses one shared drag context. Local Chromium smoke tests passed for route rendering, editor input and drag event delivery. Dropped component insertion/persistence remains a separate feature tracked in #40.
+
+
+---
+
+## Current integration status — 28 December 2026
+
+This section supersedes earlier branch and implementation status statements above. Historical audit entries are retained as an evidence trail.
+
+### Branch and integration state
+- Permanent branches: `main`, `dev`, `chatgpt`, `claude`, `final-year-project`.
+- `main` remains the production branch; no production merge or deployment was performed in this update.
+- `dev` is the shared integration and user-testing branch.
+- ChatGPT and Claude use separate working branches and submit PRs into `dev`.
+- Temporary task branches are deleted after merge; `final-year-project` remains immutable.
+- PR #58 integrated the major spatial platform work into `dev`; PR #70 selectively integrated the Three.js lifecycle cleanup.
+- Superseded reconciliation PRs #60–69 and incompatible/unneeded dependency PRs #55–57 were closed with explanations. They were not merged.
+
+### Current code and documentation baseline
+- `dev` head at the start of this update: `1dccb85a8d83f04fd925e6dfcb3796e33eaeef4c`.
+- The asset manifest contains 13 model records with computed geometry bounds; the validator checks referenced files, licence fields and bound metadata.
+- The course builder uses Tiptap and browser-local IndexedDB drafts. Server-side course publishing and cross-device draft sync are not implemented.
+- The Supabase schema defines projects, membership, comments, invitations, course/model links, AI usage quotas and saved/recent model activity. Account-backed workflows require the schema and environment configuration to be verified in the target deployment.
+- The spatial simulation is an educational spring–mass–damper solver, not a general-purpose validated simulation engine.
+- The spatial assistant endpoint requires a verified user, service-role quota accounting and server-side provider configuration.
+- Collaboration comments refresh by polling; realtime presence/co-editing is not implemented.
+
+### Requirements and architecture artifacts
+The current requirements and engineering baseline is documented in:
+- `PRODUCT_REQUIREMENTS_SPECIFICATION.md`
+- `SOFTWARE_REQUIREMENTS_SPECIFICATION.md`
+- `SOFTWARE_ARCHITECTURE_DOCUMENT.md`
+- `DATA_MODEL_AND_ERD.md`
+- `API_AND_MODULE_CONTRACTS.md`
+- `ARCHITECTURE_DECISIONS.md`
+- `RISK_AND_TECHNICAL_DEBT_REGISTER.md`
+- `PRIORITIZED_PRODUCT_BACKLOG.md`
+- `TEST_AND_RELEASE_PLAN.md`
+
+These documents describe the current implementation and clearly distinguish conditional or future capabilities from delivered functionality. They remain subject to owner review.
+
+### CI, Vercel and remaining release gates
+- GitHub Actions was updated in PR #72 to run on PRs targeting `dev` and `main`, and pushes to `dev`, `chatgpt`, `claude` and `main`.
+- Vercel's ignored-build-step setting was changed to permit builds on `main` and `dev`, while skipping agent working branches. A successful new `dev` deployment must still be observed after the workflow PR merges.
+- PR #72 exposed missing viewer load-state DOM instrumentation and insufficient rich-text persistence assertions; both were addressed in follow-up commits. The resulting CI browser suite must pass before PR #72 is merged.
+- The repository's `main` ruleset currently reports `enforcement=disabled`; branch protection read-back is blocked by the GitHub integration's permissions. Issue #13 remains an owner/admin action.
+- The production course-builder runtime incident remains open until the route is verified on the new `dev` deployment and after any owner-approved production release. No production changes were made.
+- Course draft persistence remains browser-local. Owner acceptance or an approved server-side persistence implementation is still required.
+
+**Current production status:** unchanged. Do not interpret documentation or CI changes on `chatgpt` as a production release.

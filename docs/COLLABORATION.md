@@ -2,20 +2,23 @@
 
 **Repository:** `erasmusedwardobeth/3DInsights`
 
-## Branch ownership and deployment policy
+## Permanent branches
 
-There are two independent agent working branches and two shared integration/release branches:
+The repository maintains exactly five permanent branches:
 
-| Branch | Owner / purpose | Vercel preview |
+| Branch | Owner / purpose | Vercel |
 |---|---|---|
-| `chatgpt` | ChatGPT's exclusive working branch | Disabled |
-| `claude` | Claude's exclusive working branch | Disabled |
-| `dev` | Shared integration and user testing | Enabled |
-| `main` | Production | Enabled |
+| `main` | Production release | Production deployments |
+| `dev` | Shared integration and user testing | Preview deployments |
+| `chatgpt` | ChatGPT's exclusive working branch | Builds ignored |
+| `claude` | Claude's exclusive working branch | Builds ignored |
+| `final-year-project` | Preserved historical snapshot | Never deploy |
 
-Each agent must commit implementation work only to its own branch. Do not commit to the other agent's branch. Do not create additional working branches.
+ChatGPT commits only to `chatgpt`; Claude commits only to `claude`. Neither agent commits directly to the other's branch, `dev`, or `main`.
 
-Only `main` and `dev` may produce Vercel deployments/previews. Configure the Vercel Git production branch as `main`, and restrict Preview deployments to `dev` only. Verify the actual Vercel project settings; repository branch names alone do not enforce this.
+Temporary task branches are permitted when isolation is necessary. They must be created from the owning agent's latest branch, merged back through a PR, and deleted after merge. No temporary branch should remain after its work is integrated.
+
+Only `main` and `dev` are intended to deploy through Vercel. The Git production branch is `main`; Preview deployment builds are enabled for `dev` only.
 
 ## Responsibilities
 
@@ -33,35 +36,33 @@ Only `main` and `dev` may produce Vercel deployments/previews. Configure the Ver
 - Backend tests, observability, performance and operational reliability.
 - Document backend contracts and communicate interface changes to ChatGPT.
 
-Both agents may review the other's work, but must not commit to the other's branch.
+Both agents may review each other's work, but must not commit to the other's branch.
 
-## Feature/fix integration workflow
+## Integration workflow
 
-1. Work independently on the owned branch (`chatgpt` or `claude`).
-2. Before implementing a cross-boundary change, agree on the API/data contract and record it in repository-visible documentation or the PR.
-3. Finish a meaningful feature or fix with focused commits, tests and an updated handoff.
-4. Open a pull request from the owning branch into `dev`. Do not merge incomplete work.
-5. Merge completed feature/fix PRs into `dev` for integration and user testing. Coordinate dependent frontend/backend PRs so `dev` remains buildable.
-6. The user tests the `dev` deployment and reports acceptance or defects. Fixes return to the responsible agent's own branch and follow the same PR process.
-7. For release, the candidate on `dev` must be reviewed by ChatGPT, Claude and the user. Record each approval/findings in the release PR.
-8. Merge `dev` into `main` only after all three parties approve and the user explicitly authorizes the production merge.
+1. Inspect the latest head of the branch you own before editing.
+2. Work on `chatgpt` or `claude`; use a temporary task branch only when needed.
+3. Agree on API/data contracts before cross-boundary changes and record them in the PR or repository documentation.
+4. Add tests and update all affected project folders, references and documentation.
+5. Open a PR from the owning branch into `dev`. Do not merge incomplete work.
+6. Require CI to pass and resolve review comments before merging.
+7. Merge completed work into `dev` for integration and user testing. Delete temporary task branches after merge.
+8. The user tests the `dev` deployment and reports acceptance or defects.
+9. Prepare a separate release PR from `dev` into `main`.
+10. Merge to `main` only after the user explicitly approves the production release.
 
-No agent may independently merge to `main`, deploy production, or bypass the three-party approval gate.
+No agent may independently merge to `main`, deploy production, or bypass the owner's release approval.
 
-## Collaboration and handoff requirements
+## Shared source of truth and handoffs
 
-- GitHub commits, PRs, issues and documentation are the shared source of truth. Do not assume either agent can see the other's private chat.
-- Inspect the latest branch head before editing. Never overwrite the other agent's work or rewrite shared history.
+- GitHub commits, PRs, issues and repository documentation are the shared source of truth. Do not assume either agent can see the other's private chat.
+- Never overwrite the other agent's work or rewrite shared history.
 - Keep commits focused and descriptive; avoid force pushes.
 - Document decisions, changed files, migrations, API/data contract changes, environment variable names (never values), test commands/results, risks and next actions.
 - Keep project documentation synchronized with implementation.
 - Never commit credentials, access tokens, private keys, production data or populated secret files.
 
-## Existing branch divergence
-
-At protocol setup, GitHub reported `dev` and `main` as diverged: `dev` was 1 commit ahead and 18 commits behind `main`. Reconcile this deliberately before relying on `dev` as the complete integration baseline. Do not blindly reset either branch or merge without reviewing the changes.
-
-## Session handoff template
+## Handoff template
 
 - **Owner / date**
 - **Objective and decisions**
@@ -72,4 +73,4 @@ At protocol setup, GitHub reported `dev` and `main` as diverged: `dev` was 1 com
 - **Known defects, risks or blockers**
 - **Next action / owner**
 
-This protocol supersedes any earlier shared-agent-branch arrangement.
+This protocol supersedes earlier branch arrangements that used `ai-work`, `ai-work-ui-ux-redesign`, or a shared AI working branch.
