@@ -2,7 +2,7 @@
 
 ## Implementation status
 
-This document tracks the work following the public landing-page redesign. The implementation branch is `ai-work-ui-ux-redesign`; production remains unchanged until review and merge.
+This document tracks the spatial platform work following the public landing-page redesign. The integrated platform work was merged into `dev` through PR #58; the Three.js lifecycle cleanup was selectively reconciled through PR #70. `main` remains the production branch and has not been changed by this development work. Current branch ownership and release policy are defined in `DEVELOPMENT_WORKFLOW.md` and `COLLABORATION.md`.
 
 ### 1. Spatial inspection workspace
 
