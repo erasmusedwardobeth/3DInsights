@@ -1,61 +1,190 @@
-// /app/courses/[id]/page.tsx
-"use client"
-import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { courses } from "@/app/data/db";
+"use client";
+import React, { useState } from "react";
 import Image from "next/image";
+import courseData from "./data.json"; // Import the JSON file directly
 
-// Define the Course type
-type Course = {
-  id: string;
-  name: string;
-  description: string;
-  level: string;
-  duration: string;
-  category: string;
-  tags: string[];
-  price: number;
-  image: string;
+// Simulated user data (e.g., could be fetched from auth context)
+const simulatedUserId = "user123";
+
+// Simulated enrollment database
+const enrolledUsers: { [key: string]: number[] } = {
+  // User ID mapped to an array of course IDs they are enrolled in
+  user123: [1], // Example user already enrolled in course with ID 1
 };
 
-export default function Page() {
-  // const pathname = usePathname();
-  const searchParams = useSearchParams();
+export default function AboutPage() {
+  // Course data is bundled locally, so no effect is needed to load it.
+  const course = courseData[0] ?? null;
+  const [isEnrolled, setIsEnrolled] = useState<boolean>(() =>
+    Boolean(course && enrolledUsers[simulatedUserId]?.includes(course.id))
+  );
 
-  const id = searchParams.get("id");
-
-  const [course, setCourse] = useState<Course | undefined>(undefined);
-
-  useEffect(() => {
-    if (id) {
-      const foundCourse = courses.find((c) => c.id === id);
-      setCourse(foundCourse);
+  const handleEnroll = () => {
+    // Enroll the user in the course
+    if (course && !isEnrolled) {
+      if (!enrolledUsers[simulatedUserId]) {
+        enrolledUsers[simulatedUserId] = [];
+      }
+      enrolledUsers[simulatedUserId].push(course.id);
+      setIsEnrolled(true);
+      alert("You have successfully enrolled in the course!");
     }
-  }, [id]);
-
-  if (!id) {
-    return <div>Loading...</div>; // Handle case where id is undefined
-  }
+  };
 
   if (!course) {
-    return <div>Course not found</div>;
+    return (
+      <div className="flex items-center justify-center bg-slate-300 w-full h-screen text-4xl mt-8 rounded-lg text-lms-green p-32">
+        Loading...
+      </div>
+    );
   }
 
   return (
-    <div className="p-8 pt-18 min-h-screen">
-      <div className="max-w-4xl mx-auto">
+    <div className="container mx-auto p-6 pt-3 mt-8">
+      {/* Header Section */}
+      <div className="flex flex-col items-center text-center mb-8">
         <Image
           src={course.image}
-          alt={course.name}
-          className="w-full h-64 object-cover rounded-lg mb-6"
+          alt={course.title}
+          className="w-full h-64 object-cover rounded-lg shadow-md"
+          width={800}
+          height={300}
         />
-        <h1 className="text-4xl font-bold mb-4">{course.name}</h1>
-        <p className="text-lg mb-4">{course.description}</p>
-        <p className="text-black">Level: {course.level}</p>
-        <p className="text-black">Duration: {course.duration}</p>
-        <p className="text-black">Category: {course.category}</p>
-        <p className="text-black">Tags: {course.tags.join(", ")}</p>
-        <p className="text-2xl font-bold mt-6">${course.price}</p>
+        <h1 className="text-4xl font-bold mt-6 text-lms-green">
+          {course.title}
+        </h1>
+        <p className="text-lg mt-4 text-gray-700">{course.description}</p>
+      </div>
+
+      {/* Enrollment Section */}
+      <div className="flex justify-center mb-10">
+        {isEnrolled ? (
+          <button className="bg-lms-green text-white px-6 py-3 rounded-lg text-lg">
+            Continue Learning
+          </button>
+        ) : (
+          <button
+            onClick={handleEnroll}
+            className="bg-blue-500 text-white px-6 py-3 rounded-lg text-lg"
+          >
+            Enroll Now
+          </button>
+        )}
+      </div>
+
+      {/* Course Info Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Level</h2>
+          <p className="text-gray-600">{course.level}</p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Category</h2>
+          <p className="text-gray-600">{course.category}</p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Duration</h2>
+          <p className="text-gray-600">{course.duration}</p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Start Time</h2>
+          <p className="text-gray-600">
+            {new Date(course.startTime).toLocaleDateString()}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Deadline</h2>
+          <p className="text-gray-600">
+            {new Date(course.deadline).toLocaleDateString()}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold text-gray-800">Tags</h2>
+          <div className="flex flex-wrap gap-2 mt-1">
+            {course.tags.map((tag: string, index: number) => (
+              <span
+                key={index}
+                className="text-sm bg-lms-green text-white px-3 py-1 rounded-full"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Instructors Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">
+          Instructors
+        </h2>
+        <div className="flex flex-wrap gap-6">
+          {course.instructors.map((instructor) => (
+            <div key={instructor.name} className="w-full md:w-1/2 lg:w-1/3">
+              <div className="bg-white rounded-lg shadow-md p-4 text-center">
+                <Image
+                  src={instructor.image}
+                  alt={instructor.name}
+                  className="w-24 h-24 rounded-full mx-auto"
+                  width={96}
+                  height={96}
+                />
+                <h3 className="text-xl font-bold mt-4">{instructor.name}</h3>
+                <p className="text-gray-600 mt-2">{instructor.bio}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Overview Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Overview</h2>
+        <p className="text-gray-700 leading-relaxed">{course.overview}</p>
+      </div>
+
+      {/* Summary Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Summary</h2>
+        <p className="text-gray-700 leading-relaxed">{course.summary}</p>
+      </div>
+
+      {/* Course Outline Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">
+          Course Outline
+        </h2>
+        <ul className="list-disc list-inside text-gray-700 leading-relaxed">
+          {course.courseOutline.map((item) => (
+            <li key={`${item.week}-${item.topic}`}>
+              <strong>Week {item.week}:</strong> {item.topic}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Learning Outcomes Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">
+          What You Will Learn
+        </h2>
+        <ul className="list-disc list-inside text-gray-700 leading-relaxed">
+          {course.learningOutcomes.map((outcome: string, index: number) => (
+            <li key={index}>{outcome}</li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Assessments Section */}
+      <div className="mb-10">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-4">
+          Assessments
+        </h2>
+        <ul className="list-disc list-inside text-gray-700 leading-relaxed">
+          {course.assessments.map((assessment: string, index: number) => (
+            <li key={index}>{assessment}</li>
+          ))}
+        </ul>
       </div>
     </div>
   );
