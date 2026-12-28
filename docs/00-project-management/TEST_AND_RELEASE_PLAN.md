@@ -58,7 +58,7 @@ Before closing a release-related issue:
 - [ ] Vercel `main` is the production branch; `dev` is the preview/user-test branch.
 - [ ] Dev deployment reaches READY and route/browser QA is recorded.
 - [ ] Supabase schema and required environment variables are verified without exposing secret values.
-- [ ] Course draft local-only limitation is explicitly accepted or server persistence is implemented.
+- [x] For the current internal evaluation, browser-local course drafts are accepted under ADR-004; server-side persistence is required before multi-user course publishing or external access.
 - [ ] Asset provenance/licence restrictions are respected.
 - [ ] Production runtime logs are reviewed after the owner-approved release.
 - [ ] Owner explicitly approves the PR from `dev` to `main`.
