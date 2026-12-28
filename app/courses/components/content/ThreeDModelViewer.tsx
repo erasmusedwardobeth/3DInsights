@@ -131,10 +131,8 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
     let disposed = false;
     let loadedObject: THREE.Object3D | null = null;
     let controls: OrbitControls | null = null;
-    let onControlsStart: (() => void) | null = null;
     let renderer: THREE.WebGLRenderer | null = null;
     let resizeObserver: ResizeObserver | null = null;
-    let hasUserInteracted = false;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(
@@ -148,79 +146,28 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
       camera.position.set(0, 0, 5);
 
-      const webglRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-      renderer = webglRenderer;
-      webglRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      webglRenderer.setSize(width, height);
-      container.appendChild(webglRenderer.domElement);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      container.appendChild(renderer.domElement);
 
       scene.add(new THREE.AmbientLight(0x404040));
       const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
       directionalLight.position.set(5, 5, 5);
       scene.add(directionalLight);
 
-      const orbitControls = new OrbitControls(camera, renderer.domElement);
-      controls = orbitControls;
-      orbitControls.enableDamping = true;
-      orbitControls.dampingFactor = 0.08;
-      orbitControls.enableZoom = true;
-      orbitControls.enablePan = true;
-
-      const fitToObject = (object: THREE.Object3D, preserveView: boolean) => {
-        object.updateWorldMatrix(true, true);
-        const bounds = new THREE.Box3().setFromObject(object);
-        if (bounds.isEmpty()) return;
-
-        const sphere = bounds.getBoundingSphere(new THREE.Sphere());
-        const radius = Math.max(sphere.radius, 0.001);
-        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-        const horizontalFov = 2 * Math.atan(
-          Math.tan(verticalFov / 2) * Math.max(camera.aspect, 0.0001)
-        );
-        const limitingHalfFov = Math.min(verticalFov, horizontalFov) / 2;
-        const fitDistance = (radius / Math.sin(limitingHalfFov)) * 1.2;
-
-        const currentTarget = orbitControls.target.clone();
-        const targetOffset = preserveView
-          ? currentTarget.clone().sub(sphere.center)
-          : new THREE.Vector3();
-        const nextTarget = sphere.center.clone().add(targetOffset);
-        const currentOffset = camera.position.clone().sub(currentTarget);
-        const currentDistance = currentOffset.length();
-        const direction =
-          preserveView && currentDistance > 0
-            ? currentOffset.normalize()
-            : new THREE.Vector3(1, 0.8, 1).normalize();
-        const distance = preserveView
-          ? Math.max(currentDistance, fitDistance)
-          : fitDistance;
-
-        camera.position.copy(nextTarget).addScaledVector(direction, distance);
-        orbitControls.target.copy(nextTarget);
-        orbitControls.minDistance = Math.max(radius * 0.005, 0.0001);
-        orbitControls.maxDistance = Math.max(radius * 100, fitDistance * 20);
-        camera.near = Math.max(radius * 0.0001, 0.0001);
-        camera.far = Math.max(distance + radius * 100, camera.near + 1);
-        camera.updateProjectionMatrix();
-        orbitControls.update();
-      };
-
-      const handleControlsStart = () => {
-        hasUserInteracted = true;
-      };
-      onControlsStart = handleControlsStart;
-      orbitControls.addEventListener("start", handleControlsStart);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.enableZoom = true;
+      controls.enablePan = true;
 
       const resize = () => {
         if (disposed || !renderer) return;
         const nextWidth = Math.max(container.clientWidth, 1);
         const nextHeight = Math.max(container.clientHeight, 1);
         camera.aspect = nextWidth / nextHeight;
-        if (loadedObject) {
-          fitToObject(loadedObject, hasUserInteracted);
-        } else {
-          camera.updateProjectionMatrix();
-        }
+        camera.updateProjectionMatrix();
         renderer.setSize(nextWidth, nextHeight);
       };
 
@@ -231,9 +178,9 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         window.addEventListener("resize", resize);
       }
 
-      webglRenderer.setAnimationLoop(() => {
-        orbitControls.update();
-        webglRenderer.render(scene, camera);
+      renderer.setAnimationLoop(() => {
+        controls?.update();
+        renderer?.render(scene, camera);
       });
 
       const onLoad = (object: THREE.Object3D) => {
@@ -243,8 +190,6 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
         }
         loadedObject = object;
         scene.add(object);
-        hasUserInteracted = false;
-        fitToObject(object, false);
         setLoadState({
           url: model.url,
           status: "loaded",
@@ -301,8 +246,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
           window.removeEventListener("resize", resize);
         }
         renderer?.setAnimationLoop(null);
-        orbitControls.removeEventListener("start", handleControlsStart);
-        orbitControls.dispose();
+        controls?.dispose();
 
         if (loadedObject) {
           scene.remove(loadedObject);
@@ -334,9 +278,6 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
       return () => {
         disposed = true;
         resizeObserver?.disconnect();
-        if (onControlsStart) {
-          controls?.removeEventListener("start", onControlsStart);
-        }
         controls?.dispose();
         renderer?.setAnimationLoop(null);
         renderer?.dispose();
@@ -351,7 +292,7 @@ const ThreeDModelViewer: React.FC<ThreeDModelViewerProps> = ({ model }) => {
   }, [model.url, extension]);
 
   return (
-    <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200" data-load-state={currentLoadState.status}>
+    <div className="three-d-model-viewer h-[70vh] w-full rounded bg-slate-200">
       <div className="relative h-full w-full" ref={containerRef}>
         {currentLoadState.status === "loading" && !error && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-gray-800/75 text-white">
