@@ -17,6 +17,9 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   const editor = page.locator('[contenteditable="true"][aria-label="Course text content"]');
   await expect(editor).toBeVisible();
   await editor.fill("Course content survives a reload.");
+  await editor.press("Control+A");
+  await page.getByRole("button", { name: "Bold" }).click();
+  await expect(editor.locator("strong")).toHaveText("Course content survives a reload.");
 
   await expect(page.getByText("Saving draft...")).toBeVisible();
   await expect(page.getByText("Saved on this device")).toBeVisible({ timeout: 10_000 });
@@ -42,9 +45,9 @@ test("course builder edits, persists, restores and previews a draft", async ({ p
   await page.reload();
 
   await expect(page.getByLabel("Course title")).toHaveValue("Playwright QA Course");
-  await expect(page.locator('[contenteditable="true"][aria-label="Course text content"]')).toContainText(
-    "Course content survives a reload.",
-  );
+  const restoredEditor = page.locator('[contenteditable="true"][aria-label="Course text content"]');
+  await expect(restoredEditor).toContainText("Course content survives a reload.");
+  await expect(restoredEditor.locator("strong")).toHaveText("Course content survives a reload.");
   await expect(page.locator("[data-block-order]")).toHaveAttribute("data-block-order", `${initialOrder[1]},${initialOrder[0]}`);
 
   await page.getByRole("button", { name: "Preview" }).click();
