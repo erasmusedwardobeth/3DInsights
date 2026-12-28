@@ -110,7 +110,7 @@ export const courses = [
     categoryId: "8",
     tags: ["Forestry", "Ecology"],
     price: 49.99,
-    image: "h73.jpeg",
+    image: "/h73.jpeg",
   },
   {
     id: "10",

@@ -11,6 +11,35 @@ const errors = [];
 const warnings = [];
 let manifest;
 
+
+const courseDataPath = join(root, "app/data/db.ts");
+
+function validateCourseImageReferences() {
+  if (!existsSync(courseDataPath)) {
+    fail("Course catalogue source is missing: app/data/db.ts");
+    return;
+  }
+
+  const source = readFileSync(courseDataPath, "utf8");
+  const imageReferences = [...source.matchAll(/\bimage\s*:\s*(["'])(.*?)\1/g)];
+
+  if (imageReferences.length === 0) {
+    warnings.push("No static course image references were found in app/data/db.ts");
+    return;
+  }
+
+  for (const match of imageReferences) {
+    const imagePath = match[2];
+    if (/^https?:\/\//i.test(imagePath)) {
+      warnings.push("External course image is not checked locally: " + imagePath);
+      continue;
+    }
+
+    const relativeImagePath = imagePath.replace(/^\/+/, "");
+    safeRepositoryPath("public/" + relativeImagePath, "course image " + imagePath);
+  }
+}
+
 const licences = {
   "CC-BY-4.0": { commercialUse: true, shareAlike: false },
   "CC-BY-NC-4.0": { commercialUse: false, shareAlike: false },
@@ -55,6 +84,8 @@ function walkFiles(directory) {
       : [relative(root, fullPath).split(sep).join("/")];
   });
 }
+
+validateCourseImageReferences();
 
 if (!existsSync(manifestPath)) {
   fail("Asset manifest is missing: public/models/asset-manifest.json");
