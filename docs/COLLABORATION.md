@@ -49,9 +49,9 @@ Both agents may review each other's work, but must not commit to the other's bra
 7. Merge completed work into `dev` for integration and user testing. Delete temporary task branches after merge.
 8. The user tests the `dev` deployment and reports acceptance or defects.
 9. Prepare a separate release PR from `dev` into `main`.
-10. Merge to `main` only after the user explicitly approves the production release.
+10. Merge to `main` only after Erasmus (repository owner), ChatGPT, and Claude have each explicitly approved the specific release PR. Each approval must be recorded on that PR as an approving review or an unambiguous approval comment from that party. All three approvals are mandatory, and CI must be green.
 
-No agent may independently merge to `main`, deploy production, or bypass the owner's release approval.
+No agent may independently merge to `main`, deploy production, or bypass any of the three required approvals. A single approval does not represent or imply approval from either of the other two.
 
 ## Shared source of truth and handoffs
 
